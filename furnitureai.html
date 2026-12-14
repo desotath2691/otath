@@ -353,6 +353,18 @@
                         </div>
                     </div>
 
+                    <!-- رسالة تشخيص في حال وجود تنبيه تقني من المحرك -->
+                    <div id="ai-diagnostic-banner" class="hidden mb-4 p-4 rounded-2xl bg-red-950/60 border border-red-500/40 text-xs text-red-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="alert-triangle" class="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5"></i>
+                            <span id="ai-diagnostic-text">تعذر الاتصال بمحرك التوليد</span>
+                        </div>
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <input type="password" id="inline-api-key" placeholder="أدخل Gemini API Key" class="px-3 py-1.5 rounded-xl bg-black/60 border border-white/15 text-xs text-white focus:outline-none focus:border-awtath-orange" dir="ltr">
+                            <button onclick="applyInlineApiKey()" class="px-3 py-1.5 rounded-xl bg-awtath-orange text-awtath-darkBg font-extrabold text-xs whitespace-nowrap">تفعيل</button>
+                        </div>
+                    </div>
+
                     <!-- صورة التصميم النهائي المدمج -->
                     <div class="relative rounded-3xl overflow-hidden border border-awtath-border bg-black mb-6">
                         <img id="generated-design-img" src="" alt="التصميم المولد" class="w-full max-h-[560px] object-contain mx-auto block">
@@ -594,8 +606,17 @@
         let pendingNewProducts = [];
         let selectedStudioProductIds = ['awt-1'];
         let cart = [];
-        // المفتاح يُمرّر تلقائياً بواسطة بيئة التشغيل (أو يمكنك وضع مفتاحك الخاص بين علامتي التنصيص عند النشر الخارجي)
-        const EMBEDDED_GEMINI_API_KEY = "";
+        // المفتاح يُمرّر تلقائياً بواسطة بيئة التشغيل عند تركه فارغاً
+        let EMBEDDED_GEMINI_API_KEY = localStorage.getItem('awtath_gemini_key') || "";
+
+        window.applyInlineApiKey = function() {
+            const val = document.getElementById('inline-api-key').value.trim();
+            if (val) {
+                EMBEDDED_GEMINI_API_KEY = val;
+                localStorage.setItem('awtath_gemini_key', val);
+                window.generateRoomDesign();
+            }
+        };
 
         // =========================================================================
         // التنقل بين الكتالوج والاستوديو
@@ -991,6 +1012,8 @@
             window.goToStep(3);
             document.getElementById('ai-loading-state').classList.remove('hidden');
             document.getElementById('ai-result-state').classList.add('hidden');
+            const diagBanner = document.getElementById('ai-diagnostic-banner');
+            if (diagBanner) diagBanner.classList.add('hidden');
 
             const selectedProducts = selectedStudioProductIds
                 .map(id => PRODUCTS.find(p => p.id === id))
@@ -1036,8 +1059,10 @@
             const productNamesList = selectedProducts.map((p, idx) => `Image ${uploadedRoomBase64 ? idx + 2 : idx + 1}: "${p.name}"`).join(', ');
 
             const apiKey = EMBEDDED_GEMINI_API_KEY;
-            const modelsToTry = ['gemini-3.1-flash-image', 'gemini-3.1-flash-lite-image'];
+            // استخدام النماذج الرسمية المعتمدة لتوليد ودمج الصور في Gemini API
+            const modelsToTry = ['gemini-2.5-flash-image', 'gemini-2.0-flash-exp-image-generation'];
             let generatedSuccess = false;
+            let lastErrorMessage = '';
 
             for (const modelName of modelsToTry) {
                 if (generatedSuccess) break;
@@ -1080,13 +1105,18 @@
                         }
                     };
 
-                    const response = await fetchWithRetry(apiUrl, {
+                    const response = await fetch(apiUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
                     });
 
                     const result = await response.json();
+                    if (!response.ok) {
+                        lastErrorMessage = result?.error?.message || `خطأ من الخادم (${response.status})`;
+                        continue;
+                    }
+
                     const imgPart = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
 
                     if (imgPart && imgPart.inlineData) {
@@ -1094,13 +1124,20 @@
                         document.getElementById('generated-design-img').src = generatedUrl;
                         generatedSuccess = true;
                         window.showToast(`تم دمج ${selectedProducts.length} قطع داخل غرفتك بواقعية وتناسق تام!`);
+                    } else {
+                        lastErrorMessage = 'لم يُرجع النموذج صورة في الاستجابة.';
                     }
-                } catch (err) {}
+                } catch (err) {
+                    lastErrorMessage = err.message || 'تعذر الاتصال بخادم التوليد';
+                }
             }
 
             if (!generatedSuccess) {
                 document.getElementById('generated-design-img').src = uploadedRoomDataUrl || 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85';
-                window.showToast('تعذر إكمال التوليد حالياً، يرجى الضغط على "إعادة التوليد"');
+                if (diagBanner) {
+                    diagBanner.classList.remove('hidden');
+                    document.getElementById('ai-diagnostic-text').textContent = `سبب عدم التوليد: ${lastErrorMessage}`;
+                }
             }
 
             document.getElementById('ai-loading-state').classList.add('hidden');
