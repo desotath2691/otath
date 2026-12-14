@@ -110,19 +110,16 @@
 
             <!-- إجراءات اليسار -->
             <div class="flex items-center gap-2 sm:gap-3">
-                <!-- زر رفع منتج جديد -->
                 <button onclick="openAddProductModal()" class="px-3.5 py-2.5 rounded-xl bg-awtath-cardBg hover:bg-awtath-border text-awtath-orange border border-awtath-orange/40 text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5">
                     <i data-lucide="plus-circle" class="w-4 h-4"></i>
                     <span>رفع منتجات</span>
                 </button>
 
-                <!-- زر بدء التصميم السريع -->
                 <button onclick="switchView('studio')" class="md:hidden px-3.5 py-2.5 rounded-xl bg-awtath-orange text-awtath-darkBg text-xs font-extrabold flex items-center gap-1.5">
                     <i data-lucide="sparkles" class="w-4 h-4"></i>
                     <span>صمم غرفتك</span>
                 </button>
 
-                <!-- سلة التسوق -->
                 <button onclick="toggleCartDrawer(true)" class="relative p-2.5 rounded-xl bg-awtath-cardBg hover:bg-awtath-border border border-awtath-border text-white transition-all">
                     <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                     <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-awtath-orange text-awtath-darkBg text-[11px] font-black flex items-center justify-center">0</span>
@@ -345,10 +342,6 @@
                             <h2 class="text-2xl font-black text-white">معاينة غرفتك مع أثاث أوتاث</h2>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="openApiKeyModal()" class="px-3.5 py-2.5 rounded-xl bg-awtath-darkBg hover:bg-awtath-border text-awtath-orange border border-awtath-orange/40 text-xs font-bold flex items-center gap-1.5">
-                                <i data-lucide="key" class="w-3.5 h-3.5"></i>
-                                <span>مفتاح Gemini AI</span>
-                            </button>
                             <button onclick="goToStep(2)" class="px-4 py-2.5 rounded-xl bg-awtath-darkBg hover:bg-awtath-border text-white border border-awtath-border text-xs font-bold flex items-center gap-1.5">
                                 <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
                                 <span>تغيير القطع أو الغرفة</span>
@@ -423,10 +416,7 @@
                     </div>
                 </div>
 
-                <!-- قائمة تعديل بيانات كل قطعة مرفوعة -->
-                <div id="pending-products-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
-                    <!-- تُملأ تلقائياً عند اختيار الصور -->
-                </div>
+                <div id="pending-products-list" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
 
                 <div class="pt-2 flex items-center gap-3">
                     <button type="submit" class="flex-1 py-3.5 rounded-2xl bg-awtath-orange hover:bg-awtath-orangeHover text-awtath-darkBg font-extrabold text-sm transition-all">
@@ -437,32 +427,6 @@
                     </button>
                 </div>
             </form>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- نافذة إعداد مفتاح Gemini API للتوليد السحابي المتقدم                  -->
-    <!-- ===================================================================== -->
-    <div id="api-key-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-awtath-cardBg border border-awtath-border rounded-3xl max-w-md w-full p-6">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-black text-white">إعداد مفتاح Gemini AI</h3>
-                <button onclick="closeApiKeyModal()" class="p-1.5 rounded-xl bg-awtath-darkBg text-awtath-muted hover:text-white">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <p class="text-xs text-awtath-muted leading-relaxed mb-4">
-                يستخدم التطبيق نموذج <strong class="text-white">Gemini 3.1 Flash Image (Nano Banana)</strong> المدمج تلقائياً. في حال فتحت الصفحة خارج بيئة المعاينة، يمكنك إدخال مفتاح <strong class="text-white">Gemini API Key</strong> هنا:
-            </p>
-            <input type="password" id="gemini-api-key-input" placeholder="AIzaSy..." class="w-full px-4 py-3 rounded-xl bg-awtath-darkBg border border-awtath-border text-sm text-white mb-4 focus:outline-none focus:border-awtath-orange" dir="ltr">
-            <div class="flex items-center gap-2">
-                <button onclick="saveApiKey()" class="flex-1 py-2.5 rounded-xl bg-awtath-orange hover:bg-awtath-orangeHover text-awtath-darkBg font-extrabold text-xs">
-                    حفظ وإعادة التوليد
-                </button>
-                <button onclick="closeApiKeyModal()" class="px-4 py-2.5 rounded-xl bg-awtath-darkBg text-awtath-muted border border-awtath-border text-xs font-bold">
-                    إغلاق
-                </button>
-            </div>
         </div>
     </div>
 
@@ -481,9 +445,7 @@
                 </button>
             </div>
 
-            <div id="cart-items-container" class="flex-1 overflow-y-auto py-4 space-y-3">
-                <!-- عناصر السلة -->
-            </div>
+            <div id="cart-items-container" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
 
             <div class="pt-4 border-t border-awtath-border">
                 <div class="flex items-center justify-between mb-4">
@@ -518,7 +480,6 @@
     <!-- منطق التطبيق والبرمجة التفاعلية                                        -->
     <!-- ===================================================================== -->
     <script>
-        // قاعدة بيانات منتجات أوتاث (تُحفظ تلقائياً في متصفحك عند رفع صورك الحقيقية)
         const DEFAULT_PRODUCTS = [
             {
                 id: 'awt-1',
@@ -588,9 +549,7 @@
             try {
                 const customOnly = PRODUCTS.filter(p => p.isCustom);
                 localStorage.setItem('awtath_custom_products', JSON.stringify(customOnly));
-            } catch (e) {
-                console.warn('تعذر الحفظ في التخزين المحلي بسبب حجم الصورة');
-            }
+            } catch (e) {}
         }
 
         function compressImagePreservingQuality(dataUrl, maxDimension = 1100) {
@@ -626,7 +585,6 @@
             { id: 'بوهيمي', label: 'بوهيمي', desc: 'خامات طبيعية ونباتات دافئة' }
         ];
 
-        // متغيرات الحالة
         let currentCategory = 'الكل';
         let selectedRoomType = 'مجلس';
         let selectedStyle = 'مودرن دافئ';
@@ -636,7 +594,8 @@
         let pendingNewProducts = [];
         let selectedStudioProductIds = ['awt-1'];
         let cart = [];
-        let userApiKey = localStorage.getItem('awtath_gemini_api_key') || '';
+        // المفتاح يُمرّر تلقائياً بواسطة بيئة التشغيل (أو يمكنك وضع مفتاحك الخاص بين علامتي التنصيص عند النشر الخارجي)
+        const EMBEDDED_GEMINI_API_KEY = "";
 
         // =========================================================================
         // التنقل بين الكتالوج والاستوديو
@@ -662,9 +621,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
-        // =========================================================================
-        // عرض وتصفية الكتالوج
-        // =========================================================================
         window.setCategoryFilter = function(category) {
             currentCategory = category;
             document.querySelectorAll('.cat-btn').forEach(btn => {
@@ -750,9 +706,6 @@
             window.showToast('تم تحديد القطعة — يمكنك اختيار قطع إضافية معها في الخطوة الثانية');
         };
 
-        // =========================================================================
-        // التنقل بين خطوات الاستوديو ورفع الغرفة
-        // =========================================================================
         window.goToStep = function(step) {
             const s1 = document.getElementById('studio-step-1');
             const s2 = document.getElementById('studio-step-2');
@@ -841,9 +794,6 @@
             window.renderStyles();
         };
 
-        // =========================================================================
-        // الاختيار المتعدد لقطع الأثاث داخل الاستوديو
-        // =========================================================================
         window.populateFeaturedProductSelect = function(selectedId = null, resetSelection = false) {
             const grid = document.getElementById('studio-products-grid');
             const countBadge = document.getElementById('selected-studio-count');
@@ -903,9 +853,6 @@
             window.populateFeaturedProductSelect();
         };
 
-        // =========================================================================
-        // رفع وإضافة منتجات جديدة
-        // =========================================================================
         window.openAddProductModal = function() {
             pendingNewProducts = [];
             document.getElementById('pending-products-list').innerHTML = '';
@@ -1001,26 +948,8 @@
         };
 
         // =========================================================================
-        // نافذة مفتاح Gemini API وتحميل الصورة المولدة
+        // تحميل الصورة المولدة وتحويل الصور إلى Base64
         // =========================================================================
-        window.openApiKeyModal = function() {
-            document.getElementById('gemini-api-key-input').value = userApiKey;
-            document.getElementById('api-key-modal').classList.remove('hidden');
-            if (window.lucide) window.lucide.createIcons();
-        };
-
-        window.closeApiKeyModal = function() {
-            document.getElementById('api-key-modal').classList.add('hidden');
-        };
-
-        window.saveApiKey = function() {
-            userApiKey = document.getElementById('gemini-api-key-input').value.trim();
-            localStorage.setItem('awtath_gemini_api_key', userApiKey);
-            window.closeApiKeyModal();
-            window.showToast('تم حفظ المفتاح بنجاح');
-            window.generateRoomDesign();
-        };
-
         window.downloadGeneratedImage = function() {
             const img = document.getElementById('generated-design-img');
             if (!img || !img.src) return;
@@ -1058,9 +987,6 @@
             }
         }
 
-        // =========================================================================
-        // توليد التصميم الواقعي بالذكاء الاصطناعي (يدعم دمج قطعة واحدة أو عدة قطع معاً)
-        // =========================================================================
         window.generateRoomDesign = async function() {
             window.goToStep(3);
             document.getElementById('ai-loading-state').classList.remove('hidden');
@@ -1079,7 +1005,6 @@
             const length = document.getElementById('dim-length').value || '5';
             document.getElementById('summary-dims').textContent = `${width} × ${length} متر (${selectedProducts.length} قطع)`;
 
-            // عرض جميع القطع المدمجة في التصميم للشراء المباشر
             renderRecommendedItems(selectedProducts);
 
             const roomMap = {
@@ -1100,7 +1025,6 @@
             const roomEn = roomMap[selectedRoomType] || 'living room';
             const styleEn = styleMap[selectedStyle] || 'warm modern luxury interior design';
 
-            // تحويل جميع صور القطع المختارة إلى Base64
             const validProductImages = [];
             for (const prod of selectedProducts) {
                 const imgData = await getImageBase64Safe(prod.image);
@@ -1111,7 +1035,7 @@
 
             const productNamesList = selectedProducts.map((p, idx) => `Image ${uploadedRoomBase64 ? idx + 2 : idx + 1}: "${p.name}"`).join(', ');
 
-            const apiKey = userApiKey || "";
+            const apiKey = EMBEDDED_GEMINI_API_KEY;
             const modelsToTry = ['gemini-3.1-flash-image', 'gemini-3.1-flash-lite-image'];
             let generatedSuccess = false;
 
@@ -1171,14 +1095,12 @@
                         generatedSuccess = true;
                         window.showToast(`تم دمج ${selectedProducts.length} قطع داخل غرفتك بواقعية وتناسق تام!`);
                     }
-                } catch (err) {
-                    // تجربة النموذج الاحتياطي
-                }
+                } catch (err) {}
             }
 
             if (!generatedSuccess) {
                 document.getElementById('generated-design-img').src = uploadedRoomDataUrl || 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85';
-                window.showToast('يرجى إدخال مفتاح Gemini API من زر "مفتاح Gemini AI" لتفعيل التوليد في هذا المتصفح');
+                window.showToast('تعذر إكمال التوليد حالياً، يرجى الضغط على "إعادة التوليد"');
             }
 
             document.getElementById('ai-loading-state').classList.add('hidden');
@@ -1212,9 +1134,6 @@
             `).join('');
         }
 
-        // =========================================================================
-        // إدارة سلة التسوق
-        // =========================================================================
         window.addToCart = function(productId) {
             const prod = PRODUCTS.find(p => p.id === productId);
             if (!prod) return;
@@ -1305,7 +1224,6 @@
             }, 3500);
         };
 
-        // تهيئة التطبيق عند التحميل
         function initApp() {
             window.renderProducts();
             window.renderRoomTypes();
