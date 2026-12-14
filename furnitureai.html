@@ -185,7 +185,7 @@
             <!-- عنوان وعدد المنتجات -->
             <div class="flex items-center justify-between mb-6">
                 <h2 class="text-xl font-extrabold text-white">تشكيلة أوتاث المتاحة للتجربة</h2>
-                <span id="products-count" class="text-xs font-bold text-awtath-muted bg-awtath-cardBg px-3 py-1.5 rounded-xl border border-awtath-border">4 قطع</span>
+                <span id="products-count" class="text-xs font-bold text-awtath-muted bg-awtath-cardBg px-3 py-1.5 rounded-xl border border-awtath-border">6 قطع</span>
             </div>
 
             <!-- شبكة المنتجات -->
@@ -251,11 +251,11 @@
                 </div>
             </div>
 
-            <!-- الخطوة 2: نوع الغرفة + الطراز + اختيار قطعة الأثاث -->
+            <!-- الخطوة 2: نوع الغرفة + الطراز + اختيار قطع الأثاث -->
             <div id="studio-step-2" class="hidden bg-awtath-cardBg border border-awtath-border rounded-3xl p-6 sm:p-10">
                 <div class="mb-8">
-                    <h2 class="text-2xl font-black text-white mb-1">خصّص مساحتك واختر قطعة الأثاث</h2>
-                    <p class="text-sm text-awtath-muted">حدد نوع الغرفة والطراز المفضل، واختر قطعة من أوتاث لدمجها في التصميم</p>
+                    <h2 class="text-2xl font-black text-white mb-1">خصّص مساحتك واختر قطع الأثاث</h2>
+                    <p class="text-sm text-awtath-muted">حدد نوع الغرفة والطراز المفضل، واختر قطعة أو عدة قطع من أوتاث لدمجها معاً في التصميم</p>
                 </div>
 
                 <!-- 1. نوع الغرفة -->
@@ -293,15 +293,16 @@
                     </div>
                 </div>
 
-                <!-- 3. اختيار قطعة أثاث من أوتاث -->
+                <!-- 3. اختيار قطع أثاث متعددة من أوتاث -->
                 <div class="mb-8 p-5 rounded-2xl bg-awtath-darkBg border border-awtath-border">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <div>
-                            <label class="text-sm font-bold text-white flex items-center gap-2">
+                            <label class="text-sm font-bold text-white flex flex-wrap items-center gap-2">
                                 <i data-lucide="armchair" class="w-4 h-4 text-awtath-orange"></i>
-                                <span>3. اختر قطعة أثاث لتجربتها في الغرفة:</span>
+                                <span>3. اختر قطعة أو أكثر لدمجها معاً في الغرفة:</span>
+                                <span id="selected-studio-count" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-awtath-orange/20 text-awtath-orange border border-awtath-orange/40">قطعة واحدة محددة</span>
                             </label>
-                            <p class="text-xs text-awtath-muted mt-1">اختر من منتجات أوتاث أدناه أو ارفع صور قطع أثاث جديدة من جهازك</p>
+                            <p class="text-xs text-awtath-muted mt-1">اضغط على القطع لتحديد أكثر من منتج (مثلاً: كنب + طاولة + إضاءة) وسيتم تنسيقها معاً في مساحتك</p>
                         </div>
                         <button type="button" onclick="openAddProductModal()" class="px-3.5 py-2 rounded-xl bg-awtath-orange/15 hover:bg-awtath-orange text-awtath-orange hover:text-awtath-darkBg border border-awtath-orange/40 text-xs font-bold transition-all flex items-center gap-1.5">
                             <i data-lucide="upload" class="w-3.5 h-3.5"></i>
@@ -312,7 +313,6 @@
                     <div id="studio-products-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-h-72 overflow-y-auto pl-1">
                         <!-- تُملأ عبر JS -->
                     </div>
-                    <input type="hidden" id="featured-product-select" value="awt-1">
                 </div>
 
                 <!-- أزرار التنقل -->
@@ -323,35 +323,35 @@
                     </button>
                     <button onclick="generateRoomDesign()" class="flex-1 sm:flex-initial px-8 py-3.5 rounded-2xl bg-awtath-orange hover:bg-awtath-orangeHover text-awtath-darkBg font-extrabold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-awtath-orange/20">
                         <i data-lucide="sparkles" class="w-4 h-4"></i>
-                        <span>معاينة وتوليد التصميم</span>
+                        <span>دمج القطع وتوليد التصميم الواقعي</span>
                     </button>
                 </div>
             </div>
 
-            <!-- الخطوة 3: النتيجة والمعاينة التفاعلية -->
+            <!-- الخطوة 3: النتيجة الواقعية المولدة -->
             <div id="studio-step-3" class="hidden bg-awtath-cardBg border border-awtath-border rounded-3xl p-6 sm:p-10">
                 <!-- حالة التحميل -->
                 <div id="ai-loading-state" class="py-16 text-center">
                     <div class="w-14 h-14 loader-ring mx-auto mb-5"></div>
-                    <h3 class="text-xl font-black text-white mb-2">جاري تنسيق غرفتك بأثاث أوتاث...</h3>
-                    <p class="text-sm text-awtath-muted max-w-md mx-auto">جاري تفريغ قطعة الأثاث وتجهيز المساحة لدمجها بواقعية داخل غرفتك</p>
+                    <h3 class="text-xl font-black text-white mb-2">جاري دمج القطع المختارة داخل غرفتك بواقعية...</h3>
+                    <p class="text-sm text-awtath-muted max-w-md mx-auto">يقوم محرك Gemini AI بضبط المنظور والإضاءة والظلال الطبيعية لجميع القطع المختارة في مساحتك</p>
                 </div>
 
                 <!-- حالة ظهور النتيجة -->
                 <div id="ai-result-state" class="hidden">
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
                         <div>
-                            <span class="text-xs font-bold text-awtath-orange">اكتمل التجهيز بنجاح</span>
+                            <span class="text-xs font-bold text-awtath-orange">اكتمل الدمج الواقعي بنجاح</span>
                             <h2 class="text-2xl font-black text-white">معاينة غرفتك مع أثاث أوتاث</h2>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="openApiKeyModal()" class="px-3.5 py-2.5 rounded-xl bg-awtath-darkBg hover:bg-awtath-border text-awtath-muted hover:text-awtath-orange border border-awtath-border text-xs font-bold flex items-center gap-1.5">
+                            <button onclick="openApiKeyModal()" class="px-3.5 py-2.5 rounded-xl bg-awtath-darkBg hover:bg-awtath-border text-awtath-orange border border-awtath-orange/40 text-xs font-bold flex items-center gap-1.5">
                                 <i data-lucide="key" class="w-3.5 h-3.5"></i>
-                                <span>مفتاح AI</span>
+                                <span>مفتاح Gemini AI</span>
                             </button>
                             <button onclick="goToStep(2)" class="px-4 py-2.5 rounded-xl bg-awtath-darkBg hover:bg-awtath-border text-white border border-awtath-border text-xs font-bold flex items-center gap-1.5">
                                 <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-                                <span>تغيير القطعة أو الغرفة</span>
+                                <span>تغيير القطع أو الغرفة</span>
                             </button>
                             <button onclick="generateRoomDesign()" class="px-4 py-2.5 rounded-xl bg-awtath-orange/15 hover:bg-awtath-orange text-awtath-orange hover:text-awtath-darkBg border border-awtath-orange/40 text-xs font-bold flex items-center gap-1.5 transition-all">
                                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
@@ -360,47 +360,28 @@
                         </div>
                     </div>
 
-                    <!-- منطقة المعاينة التفاعلية (صورة الغرفة + قطعة الأثاث المفرغة) -->
-                    <div id="interactive-stage" class="relative rounded-3xl overflow-hidden border border-awtath-border bg-black mb-6 select-none">
-                        <img id="generated-design-img" src="" alt="التصميم المولد" class="w-full max-h-[540px] object-contain mx-auto block">
-
-                        <!-- طبقة قطعة الأثاث المفرغة القابلة للسحب والتحجيم -->
-                        <div id="movable-furniture-layer" class="hidden absolute inset-0 overflow-hidden">
-                            <div id="draggable-furniture" style="top: 48%; left: 32%; width: 280px;" class="absolute cursor-move group touch-none">
-                                <img id="draggable-furniture-img" src="" alt="قطعة الأثاث" class="w-full h-auto pointer-events-none drop-shadow-[0_22px_18px_rgba(0,0,0,0.85)]">
-                                <div class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-7 right-0 bg-awtath-orange text-awtath-darkBg text-[10px] font-black px-2.5 py-0.5 rounded-full whitespace-nowrap shadow">
-                                    اسحب لتحريك القطعة
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- شريط التحكم السريع في حجم القطعة وموضعها -->
-                        <div id="composer-controls" class="hidden bg-awtath-darkBg/95 border-t border-awtath-border px-4 py-3 flex flex-wrap items-center justify-between gap-4">
-                            <div class="flex items-center gap-3 flex-1 min-w-[200px]">
-                                <span class="text-xs font-bold text-white whitespace-nowrap">حجم قطعة الأثاث:</span>
-                                <input type="range" id="furniture-scale-slider" min="120" max="550" value="280" oninput="resizeFurnitureOverlay(this.value)" class="w-full accent-[#EA8E26] cursor-pointer">
-                            </div>
-                            <span class="text-[11px] text-awtath-muted">تم تفريغ خلفية القطعة تلقائياً • اسحبها لوضعها في المكان المناسب</span>
-                        </div>
+                    <!-- صورة التصميم النهائي المدمج -->
+                    <div class="relative rounded-3xl overflow-hidden border border-awtath-border bg-black mb-6">
+                        <img id="generated-design-img" src="" alt="التصميم المولد" class="w-full max-h-[560px] object-contain mx-auto block">
 
                         <div class="bg-black/85 backdrop-blur-md px-4 py-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-4 text-xs">
                                 <span>الغرفة: <strong id="summary-room-type" class="text-awtath-orange">مجلس</strong></span>
                                 <span>الطراز: <strong id="summary-style" class="text-white">مودرن دافئ</strong></span>
-                                <span>الأبعاد: <strong id="summary-dims" class="text-awtath-muted">4 × 5 متر</strong></span>
+                                <span>التفاصيل: <strong id="summary-dims" class="text-awtath-muted">4 × 5 متر</strong></span>
                             </div>
-                            <button onclick="downloadFinalComposite()" class="px-4 py-2 rounded-xl bg-awtath-orange hover:bg-awtath-orangeHover text-awtath-darkBg text-xs font-extrabold flex items-center gap-1.5 transition-all">
+                            <button onclick="downloadGeneratedImage()" class="px-4 py-2 rounded-xl bg-awtath-orange hover:bg-awtath-orangeHover text-awtath-darkBg text-xs font-extrabold flex items-center gap-1.5 transition-all">
                                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
                                 <span>حفظ صورة التصميم</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- قطع الأثاث المستخدمة والمقترحة للشراء -->
+                    <!-- قطع الأثاث المستخدمة للشراء -->
                     <div>
                         <h3 class="text-base font-extrabold text-white mb-4 flex items-center gap-2">
                             <i data-lucide="shopping-bag" class="w-4 h-4 text-awtath-orange"></i>
-                            <span>قطع أوتاث في هذا التصميم — اطلبها مباشرة:</span>
+                            <span>قطع أوتاث المدمجة في هذا التصميم — اطلبها مباشرة:</span>
                         </h3>
                         <div id="recommended-products-list" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <!-- تُملأ عبر JS -->
@@ -465,13 +446,13 @@
     <div id="api-key-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-awtath-cardBg border border-awtath-border rounded-3xl max-w-md w-full p-6">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-black text-white">إعداد مفتاح الذكاء الاصطناعي</h3>
+                <h3 class="text-lg font-black text-white">إعداد مفتاح Gemini AI</h3>
                 <button onclick="closeApiKeyModal()" class="p-1.5 rounded-xl bg-awtath-darkBg text-awtath-muted hover:text-white">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
             <p class="text-xs text-awtath-muted leading-relaxed mb-4">
-                أدخل مفتاح <strong class="text-white">Gemini API Key</strong> لتفعيل دمج الإضاءة والظلال السحابي الكامل، أو اتركه فارغاً لاستخدام التفريغ التلقائي الفوري.
+                يستخدم التطبيق نموذج <strong class="text-white">Gemini 3.1 Flash Image (Nano Banana)</strong> المدمج تلقائياً. في حال فتحت الصفحة خارج بيئة المعاينة، يمكنك إدخال مفتاح <strong class="text-white">Gemini API Key</strong> هنا:
             </p>
             <input type="password" id="gemini-api-key-input" placeholder="AIzaSy..." class="w-full px-4 py-3 rounded-xl bg-awtath-darkBg border border-awtath-border text-sm text-white mb-4 focus:outline-none focus:border-awtath-orange" dir="ltr">
             <div class="flex items-center gap-2">
@@ -612,7 +593,6 @@
             }
         }
 
-        // ضغط ذكي للصورة المرفوعة مع الحفاظ التام على شكلها وألوانها الأصلية
         function compressImagePreservingQuality(dataUrl, maxDimension = 1100) {
             return new Promise((resolve) => {
                 const img = new Image();
@@ -654,9 +634,9 @@
         let uploadedRoomDataUrl = null;
         let uploadedRoomMimeType = 'image/jpeg';
         let pendingNewProducts = [];
+        let selectedStudioProductIds = ['awt-1'];
         let cart = [];
         let userApiKey = localStorage.getItem('awtath_gemini_api_key') || '';
-        let isInteractiveCompositeMode = false;
 
         // =========================================================================
         // التنقل بين الكتالوج والاستوديو
@@ -680,135 +660,6 @@
                 window.goToStep(1);
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-
-        // =========================================================================
-        // إضافة منتج أو مجموعة منتجات دفعة واحدة من قبل المستخدم / المتجر
-        // =========================================================================
-        window.openAddProductModal = function() {
-            document.getElementById('add-product-modal').classList.remove('hidden');
-            if (window.lucide) window.lucide.createIcons();
-        };
-
-        window.closeAddProductModal = function() {
-            document.getElementById('add-product-modal').classList.add('hidden');
-        };
-
-        window.previewNewProductImage = async function(event) {
-            const files = Array.from(event.target.files || []);
-            if (files.length === 0) return;
-
-            for (const file of files) {
-                const rawDataUrl = await new Promise((resolve) => {
-                    const reader = new FileReader();
-                    reader.onload = (e) => resolve(e.target.result);
-                    reader.readAsDataURL(file);
-                });
-                const compressedUrl = await compressImagePreservingQuality(rawDataUrl);
-                const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'قطعة أثاث أوتاث';
-
-                pendingNewProducts.push({
-                    tempId: 'tmp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-                    image: compressedUrl,
-                    name: cleanName,
-                    category: 'كنب ومجالس',
-                    price: 1500,
-                    dims: 'مقاس قياسي'
-                });
-            }
-
-            renderPendingProductsForm();
-            event.target.value = '';
-        };
-
-        window.updatePendingField = function(index, field, value) {
-            if (pendingNewProducts[index]) {
-                pendingNewProducts[index][field] = field === 'price' ? Number(value) : value;
-            }
-        };
-
-        window.removePendingProduct = function(index) {
-            pendingNewProducts.splice(index, 1);
-            renderPendingProductsForm();
-        };
-
-        function renderPendingProductsForm() {
-            const listEl = document.getElementById('pending-products-list');
-            const placeholder = document.getElementById('new-prod-img-placeholder');
-            const multiBadge = document.getElementById('new-prod-multi-badge');
-            const countSpan = document.getElementById('selected-files-count');
-
-            if (pendingNewProducts.length === 0) {
-                placeholder.classList.remove('hidden');
-                multiBadge.classList.add('hidden');
-                listEl.innerHTML = '';
-                return;
-            }
-
-            placeholder.classList.add('hidden');
-            multiBadge.classList.remove('hidden');
-            countSpan.textContent = pendingNewProducts.length;
-
-            listEl.innerHTML = pendingNewProducts.map((item, idx) => `
-                <div class="p-3.5 rounded-2xl bg-awtath-darkBg border border-awtath-border flex flex-col sm:flex-row items-center gap-3">
-                    <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-xl object-contain bg-white/5 flex-shrink-0 border border-awtath-border">
-                    <div class="flex-1 w-full grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        <div class="sm:col-span-3 flex items-center justify-between gap-2">
-                            <input type="text" value="${item.name}" oninput="updatePendingField(${idx}, 'name', this.value)" required placeholder="اسم القطعة" class="w-full px-3 py-1.5 rounded-xl bg-awtath-cardBg border border-awtath-border text-xs font-bold text-white focus:outline-none focus:border-awtath-orange">
-                            <button type="button" onclick="removePendingProduct(${idx})" class="p-1.5 rounded-lg text-awtath-muted hover:text-red-400" title="حذف">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                        <select onchange="updatePendingField(${idx}, 'category', this.value)" class="px-2.5 py-1.5 rounded-xl bg-awtath-cardBg border border-awtath-border text-[11px] text-white focus:outline-none focus:border-awtath-orange">
-                            <option value="كنب ومجالس" ${item.category === 'كنب ومجالس' ? 'selected' : ''}>كنب ومجالس</option>
-                            <option value="جلسات خارجية" ${item.category === 'جلسات خارجية' ? 'selected' : ''}>جلسات خارجية</option>
-                            <option value="غرفة النوم" ${item.category === 'غرفة النوم' ? 'selected' : ''}>غرفة النوم</option>
-                            <option value="كراسي" ${item.category === 'كراسي' ? 'selected' : ''}>كراسي</option>
-                            <option value="طاولات" ${item.category === 'طاولات' ? 'selected' : ''}>طاولات</option>
-                            <option value="إضاءة وديكور" ${item.category === 'إضاءة وديكور' ? 'selected' : ''}>إضاءة وديكور</option>
-                        </select>
-                        <input type="number" value="${item.price}" oninput="updatePendingField(${idx}, 'price', this.value)" min="1" required placeholder="السعر (ر.س.)" class="px-2.5 py-1.5 rounded-xl bg-awtath-cardBg border border-awtath-border text-[11px] text-white focus:outline-none focus:border-awtath-orange">
-                        <input type="text" value="${item.dims}" oninput="updatePendingField(${idx}, 'dims', this.value)" placeholder="الأبعاد (مثال: 200×90)" class="px-2.5 py-1.5 rounded-xl bg-awtath-cardBg border border-awtath-border text-[11px] text-white focus:outline-none focus:border-awtath-orange">
-                    </div>
-                </div>
-            `).join('');
-
-            if (window.lucide) window.lucide.createIcons();
-        }
-
-        window.submitNewProduct = function(event) {
-            event.preventDefault();
-            if (pendingNewProducts.length === 0) {
-                window.showToast('يرجى اختيار صورة منتج واحد على الأقل أولاً');
-                return;
-            }
-
-            let lastAddedId = null;
-            pendingNewProducts.forEach((item, idx) => {
-                const newId = 'awt-custom-' + Date.now() + '-' + idx;
-                lastAddedId = newId;
-                PRODUCTS.unshift({
-                    id: newId,
-                    name: item.name.trim() || 'قطعة أثاث أوتاث',
-                    category: item.category,
-                    price: Number(item.price) || 1500,
-                    dims: item.dims.trim() || 'مقاس قياسي',
-                    desc: 'قطعة من تشكيلة أوتاث الأصلية متاحة للتجربة الافتراضية في مساحتك.',
-                    image: item.image,
-                    isCustom: true
-                });
-            });
-
-            saveCustomProductsToStorage();
-            window.renderProducts();
-            if (lastAddedId) window.populateFeaturedProductSelect(lastAddedId);
-
-            const addedCount = pendingNewProducts.length;
-            pendingNewProducts = [];
-            renderPendingProductsForm();
-            window.closeAddProductModal();
-
-            window.showToast(`تمت إضافة ${addedCount} ${addedCount === 1 ? 'منتج' : 'منتجات'} بنجاح وتظهر الآن للتجربة!`);
         };
 
         // =========================================================================
@@ -894,22 +745,33 @@
 
         window.tryProductInRoom = function(productId) {
             window.switchView('studio');
-            window.populateFeaturedProductSelect(productId);
-            window.showToast('ارفع صورة غرفتك الآن لمعاينة القطعة بداخلها');
+            selectedStudioProductIds = [productId];
+            window.populateFeaturedProductSelect(productId, true);
+            window.showToast('تم تحديد القطعة — يمكنك اختيار قطع إضافية معها في الخطوة الثانية');
         };
 
         // =========================================================================
-        // منطق استوديو التصميم الذكي (الخطوات 1 -> 2 -> 3)
+        // التنقل بين خطوات الاستوديو ورفع الغرفة
         // =========================================================================
         window.goToStep = function(step) {
-            document.getElementById('studio-step-1').classList.toggle('hidden', step !== 1);
-            document.getElementById('studio-step-2').classList.toggle('hidden', step !== 2);
-            document.getElementById('studio-step-3').classList.toggle('hidden', step !== 3);
+            const s1 = document.getElementById('studio-step-1');
+            const s2 = document.getElementById('studio-step-2');
+            const s3 = document.getElementById('studio-step-3');
+            if (!s1 || !s2 || !s3) return;
 
-            document.getElementById('step-indicator-text').textContent = `الخطوة ${step} من 3`;
-            document.getElementById('prog-1').className = `h-1.5 rounded-full transition-all ${step >= 1 ? 'bg-awtath-orange' : 'bg-awtath-border'}`;
-            document.getElementById('prog-2').className = `h-1.5 rounded-full transition-all ${step >= 2 ? 'bg-awtath-orange' : 'bg-awtath-border'}`;
-            document.getElementById('prog-3').className = `h-1.5 rounded-full transition-all ${step >= 3 ? 'bg-awtath-orange' : 'bg-awtath-border'}`;
+            s1.classList.toggle('hidden', step !== 1);
+            s2.classList.toggle('hidden', step !== 2);
+            s3.classList.toggle('hidden', step !== 3);
+
+            const indText = document.getElementById('step-indicator-text');
+            if (indText) indText.textContent = `الخطوة ${step} من 3`;
+
+            const p1 = document.getElementById('prog-1');
+            const p2 = document.getElementById('prog-2');
+            const p3 = document.getElementById('prog-3');
+            if (p1) p1.className = `h-1.5 rounded-full transition-all ${step >= 1 ? 'bg-awtath-orange' : 'bg-awtath-border'}`;
+            if (p2) p2.className = `h-1.5 rounded-full transition-all ${step >= 2 ? 'bg-awtath-orange' : 'bg-awtath-border'}`;
+            if (p3) p3.className = `h-1.5 rounded-full transition-all ${step >= 3 ? 'bg-awtath-orange' : 'bg-awtath-border'}`;
 
             if (step === 2) {
                 window.populateFeaturedProductSelect();
@@ -979,21 +841,40 @@
             window.renderStyles();
         };
 
-        window.populateFeaturedProductSelect = function(selectedId = null) {
-            const hiddenInput = document.getElementById('featured-product-select');
+        // =========================================================================
+        // الاختيار المتعدد لقطع الأثاث داخل الاستوديو
+        // =========================================================================
+        window.populateFeaturedProductSelect = function(selectedId = null, resetSelection = false) {
             const grid = document.getElementById('studio-products-grid');
-            if (!hiddenInput || !grid) return;
+            const countBadge = document.getElementById('selected-studio-count');
+            if (!grid) return;
 
-            const currentVal = selectedId || hiddenInput.value || (PRODUCTS[0] ? PRODUCTS[0].id : '');
-            hiddenInput.value = currentVal;
+            if (selectedId) {
+                if (resetSelection) {
+                    selectedStudioProductIds = [selectedId];
+                } else if (!selectedStudioProductIds.includes(selectedId)) {
+                    selectedStudioProductIds.push(selectedId);
+                }
+            }
+
+            selectedStudioProductIds = selectedStudioProductIds.filter(id => PRODUCTS.some(p => p.id === id));
+            if (selectedStudioProductIds.length === 0 && PRODUCTS[0]) {
+                selectedStudioProductIds = [PRODUCTS[0].id];
+            }
+
+            if (countBadge) {
+                const cnt = selectedStudioProductIds.length;
+                countBadge.textContent = cnt === 1 ? 'قطعة واحدة محددة' : `${cnt} قطع محددة للدمج`;
+            }
 
             grid.innerHTML = PRODUCTS.map(p => {
-                const isSelected = p.id === currentVal;
+                const selectionIndex = selectedStudioProductIds.indexOf(p.id);
+                const isSelected = selectionIndex !== -1;
                 return `
                     <div onclick="selectStudioProduct('${p.id}')" class="cursor-pointer rounded-2xl border p-2 transition-all flex flex-col ${isSelected ? 'bg-awtath-orange/15 border-awtath-orange ring-1 ring-awtath-orange' : 'bg-awtath-cardBg border-awtath-border hover:border-awtath-muted'}">
                         <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-white/5 mb-2">
                             <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/400x300/181310/EA8E26?text=Awtath'" class="w-full h-full object-contain">
-                            ${isSelected ? '<span class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-awtath-orange text-awtath-darkBg flex items-center justify-center shadow"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>' : ''}
+                            ${isSelected ? `<span class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-awtath-orange text-awtath-darkBg text-[11px] font-black flex items-center justify-center shadow">${selectionIndex + 1}</span>` : ''}
                         </div>
                         <p class="text-[11px] font-bold text-white line-clamp-1">${p.name}</p>
                         <span class="text-[10px] font-extrabold text-awtath-orange mt-0.5">${p.price.toLocaleString('ar-SA')} ر.س.</span>
@@ -1005,12 +886,122 @@
         };
 
         window.selectStudioProduct = function(productId) {
-            document.getElementById('featured-product-select').value = productId;
-            window.populateFeaturedProductSelect(productId);
+            const idx = selectedStudioProductIds.indexOf(productId);
+            if (idx !== -1) {
+                if (selectedStudioProductIds.length === 1) {
+                    window.showToast('يجب تحديد قطعة أثاث واحدة على الأقل');
+                    return;
+                }
+                selectedStudioProductIds.splice(idx, 1);
+            } else {
+                if (selectedStudioProductIds.length >= 5) {
+                    window.showToast('الحد الأقصى 5 قطع في التصميم الواحد لضمان دقة الدمج');
+                    return;
+                }
+                selectedStudioProductIds.push(productId);
+            }
+            window.populateFeaturedProductSelect();
         };
 
         // =========================================================================
-        // نافذة مفتاح API
+        // رفع وإضافة منتجات جديدة
+        // =========================================================================
+        window.openAddProductModal = function() {
+            pendingNewProducts = [];
+            document.getElementById('pending-products-list').innerHTML = '';
+            document.getElementById('new-prod-img-placeholder').classList.remove('hidden');
+            document.getElementById('new-prod-multi-badge').classList.add('hidden');
+            document.getElementById('new-prod-image-input').value = '';
+            document.getElementById('add-product-modal').classList.remove('hidden');
+            if (window.lucide) window.lucide.createIcons();
+        };
+
+        window.closeAddProductModal = function() {
+            document.getElementById('add-product-modal').classList.add('hidden');
+        };
+
+        window.previewNewProductImage = async function(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            for (const file of files) {
+                const rawDataUrl = await new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => resolve(e.target.result);
+                    reader.readAsDataURL(file);
+                });
+                const cleanDataUrl = await compressImagePreservingQuality(rawDataUrl, 1100);
+                const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+
+                pendingNewProducts.push({
+                    tempId: 'tmp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                    name: cleanName || 'قطعة أثاث أوتاث',
+                    category: 'كنب ومجالس',
+                    price: 1850,
+                    dims: 'مقاس قياسي',
+                    image: cleanDataUrl
+                });
+            }
+
+            document.getElementById('new-prod-img-placeholder').classList.add('hidden');
+            document.getElementById('new-prod-multi-badge').classList.remove('hidden');
+            document.getElementById('selected-files-count').textContent = pendingNewProducts.length;
+            renderPendingProductsList();
+        };
+
+        function renderPendingProductsList() {
+            const listEl = document.getElementById('pending-products-list');
+            listEl.innerHTML = pendingNewProducts.map((item, idx) => `
+                <div class="p-3.5 rounded-2xl bg-awtath-darkBg border border-awtath-border flex flex-col sm:flex-row items-center gap-3">
+                    <img src="${item.image}" alt="معاينة" class="w-20 h-20 rounded-xl object-contain bg-white/5 flex-shrink-0 border border-awtath-border">
+                    <div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
+                        <input type="text" value="${item.name}" oninput="pendingNewProducts[${idx}].name = this.value" placeholder="اسم القطعة" class="px-3 py-2 rounded-xl bg-awtath-cardBg border border-awtath-border text-xs text-white focus:outline-none focus:border-awtath-orange">
+                        <select onchange="pendingNewProducts[${idx}].category = this.value" class="px-3 py-2 rounded-xl bg-awtath-cardBg border border-awtath-border text-xs text-white focus:outline-none focus:border-awtath-orange">
+                            <option value="كنب ومجالس" ${item.category === 'كنب ومجالس' ? 'selected' : ''}>كنب ومجالس</option>
+                            <option value="جلسات خارجية" ${item.category === 'جلسات خارجية' ? 'selected' : ''}>جلسات خارجية</option>
+                            <option value="غرفة النوم" ${item.category === 'غرفة النوم' ? 'selected' : ''}>غرفة النوم</option>
+                            <option value="كراسي" ${item.category === 'كراسي' ? 'selected' : ''}>كراسي</option>
+                            <option value="طاولات" ${item.category === 'طاولات' ? 'selected' : ''}>طاولات</option>
+                            <option value="إضاءة وديكور" ${item.category === 'إضاءة وديكور' ? 'selected' : ''}>إضاءة وديكور</option>
+                        </select>
+                        <input type="number" value="${item.price}" oninput="pendingNewProducts[${idx}].price = Number(this.value)" placeholder="السعر ر.س." class="px-3 py-2 rounded-xl bg-awtath-cardBg border border-awtath-border text-xs text-white focus:outline-none focus:border-awtath-orange">
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.submitNewProduct = function(event) {
+            event.preventDefault();
+            if (pendingNewProducts.length === 0) {
+                window.showToast('يرجى تحديد صورة واحدة على الأقل');
+                return;
+            }
+
+            let firstAddedId = null;
+            pendingNewProducts.reverse().forEach((item) => {
+                const newProd = {
+                    id: 'awt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+                    name: item.name.trim() || 'قطعة أثاث أوتاث',
+                    category: item.category,
+                    price: item.price || 1500,
+                    dims: item.dims,
+                    desc: 'قطعة أثاث مضافة إلى كتالوج أوتاث بنفس لونها وشكلها الأصلي.',
+                    image: item.image,
+                    isCustom: true
+                };
+                if (!firstAddedId) firstAddedId = newProd.id;
+                PRODUCTS.unshift(newProd);
+            });
+
+            saveCustomProductsToStorage();
+            window.renderProducts();
+            window.populateFeaturedProductSelect(firstAddedId);
+            window.closeAddProductModal();
+            window.showToast(`تم حفظ وإضافة ${pendingNewProducts.length} منتجات للكتالوج والاستوديو!`);
+        };
+
+        // =========================================================================
+        // نافذة مفتاح Gemini API وتحميل الصورة المولدة
         // =========================================================================
         window.openApiKeyModal = function() {
             document.getElementById('gemini-api-key-input').value = userApiKey;
@@ -1026,111 +1017,20 @@
             userApiKey = document.getElementById('gemini-api-key-input').value.trim();
             localStorage.setItem('awtath_gemini_api_key', userApiKey);
             window.closeApiKeyModal();
-            window.showToast('تم حفظ الإعدادات بنجاح');
+            window.showToast('تم حفظ المفتاح بنجاح');
             window.generateRoomDesign();
         };
 
-        // =========================================================================
-        // تحريك وتحجيم وحفظ قطعة الأثاث فوق صورة الغرفة
-        // =========================================================================
-        function initDraggableFurniture() {
-            const el = document.getElementById('draggable-furniture');
-            const stage = document.getElementById('interactive-stage');
-            if (!el || !stage) return;
-
-            let isDragging = false;
-            let startX = 0, startY = 0, origLeft = 0, origTop = 0;
-
-            const onStart = (clientX, clientY) => {
-                isDragging = true;
-                startX = clientX;
-                startY = clientY;
-                origLeft = el.offsetLeft;
-                origTop = el.offsetTop;
-            };
-
-            const onMove = (clientX, clientY) => {
-                if (!isDragging) return;
-                const dx = clientX - startX;
-                const dy = clientY - startY;
-                el.style.left = `${origLeft + dx}px`;
-                el.style.top = `${origTop + dy}px`;
-            };
-
-            const onEnd = () => {
-                isDragging = false;
-            };
-
-            el.addEventListener('mousedown', (e) => {
-                e.preventDefault();
-                onStart(e.clientX, e.clientY);
-            });
-            window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
-            window.addEventListener('mouseup', onEnd);
-
-            el.addEventListener('touchstart', (e) => {
-                if (e.touches.length === 1) {
-                    onStart(e.touches[0].clientX, e.touches[0].clientY);
-                }
-            }, { passive: true });
-            window.addEventListener('touchmove', (e) => {
-                if (isDragging && e.touches.length === 1) {
-                    onMove(e.touches[0].clientX, e.touches[0].clientY);
-                }
-            }, { passive: true });
-            window.addEventListener('touchend', onEnd);
-        }
-
-        window.resizeFurnitureOverlay = function(widthPx) {
-            const el = document.getElementById('draggable-furniture');
-            if (el) el.style.width = `${widthPx}px`;
+        window.downloadGeneratedImage = function() {
+            const img = document.getElementById('generated-design-img');
+            if (!img || !img.src) return;
+            const link = document.createElement('a');
+            link.download = `awtath-room-design-${Date.now()}.png`;
+            link.href = img.src;
+            link.click();
+            window.showToast('تم حفظ صورة التصميم بنجاح');
         };
 
-        window.downloadFinalComposite = function() {
-            const bgImg = document.getElementById('generated-design-img');
-            if (!isInteractiveCompositeMode) {
-                const link = document.createElement('a');
-                link.download = `awtath-room-${Date.now()}.png`;
-                link.href = bgImg.src;
-                link.click();
-                return;
-            }
-
-            try {
-                const canvas = document.createElement('canvas');
-                const rect = bgImg.getBoundingClientRect();
-                canvas.width = bgImg.naturalWidth || rect.width;
-                canvas.height = bgImg.naturalHeight || rect.height;
-                const ctx = canvas.getContext('2d');
-
-                ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
-
-                const furnWrapper = document.getElementById('draggable-furniture');
-                const furnImg = document.getElementById('draggable-furniture-img');
-                const scaleX = canvas.width / rect.width;
-                const scaleY = canvas.height / rect.height;
-
-                const fx = furnWrapper.offsetLeft * scaleX;
-                const fy = furnWrapper.offsetTop * scaleY;
-                const fw = furnWrapper.offsetWidth * scaleX;
-                const fh = furnWrapper.offsetHeight * scaleY;
-
-                ctx.shadowColor = 'rgba(0,0,0,0.65)';
-                ctx.shadowBlur = 24;
-                ctx.shadowOffsetY = 14;
-                ctx.drawImage(furnImg, fx, fy, fw, fh);
-
-                const link = document.createElement('a');
-                link.download = `awtath-room-${Date.now()}.png`;
-                link.href = canvas.toDataURL('image/png');
-                link.click();
-                window.showToast('تم حفظ صورة غرفتك مع قطعة الأثاث بنجاح!');
-            } catch (e) {
-                window.showToast('تعذر تصدير الصورة مباشرة، يمكنك أخذ لقطة شاشة للمعاينة');
-            }
-        };
-
-        // تحويل صورة المنتج إلى Base64 عند الحاجة
         async function getImageBase64Safe(imgUrl) {
             try {
                 if (imgUrl.startsWith('data:')) {
@@ -1158,103 +1058,29 @@
             }
         }
 
-        // خوارزمية تفريغ خلفية قطعة الأثاث تلقائياً (Flood-Fill من الحواف) لإزالة المربع الأبيض/الرمادي
-        async function removeFurnitureBackground(imgUrl) {
-            return new Promise((resolve) => {
-                const img = new Image();
-                img.crossOrigin = 'anonymous';
-                img.onload = () => {
-                    try {
-                        const canvas = document.createElement('canvas');
-                        const maxDim = 650;
-                        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-                        canvas.width = Math.round(img.width * scale);
-                        canvas.height = Math.round(img.height * scale);
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-                        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                        const data = imgData.data;
-                        const w = canvas.width;
-                        const h = canvas.height;
-
-                        const corners = [
-                            0,
-                            (w - 1) * 4,
-                            ((h - 1) * w) * 4,
-                            ((h - 1) * w + (w - 1)) * 4
-                        ];
-                        let bgR = 0, bgG = 0, bgB = 0;
-                        corners.forEach(idx => {
-                            bgR += data[idx];
-                            bgG += data[idx + 1];
-                            bgB += data[idx + 2];
-                        });
-                        bgR /= 4; bgG /= 4; bgB /= 4;
-
-                        const visited = new Uint8Array(w * h);
-                        const stack = [];
-                        for (let x = 0; x < w; x++) {
-                            stack.push(x, (h - 1) * w + x);
-                        }
-                        for (let y = 0; y < h; y++) {
-                            stack.push(y * w, y * w + (w - 1));
-                        }
-
-                        const tolerance = 58;
-                        while (stack.length > 0) {
-                            const pos = stack.pop();
-                            if (visited[pos]) continue;
-                            visited[pos] = 1;
-
-                            const idx = pos * 4;
-                            const r = data[idx], g = data[idx + 1], b = data[idx + 2];
-                            const dist = Math.sqrt((r - bgR) ** 2 + (g - bgG) ** 2 + (b - bgB) ** 2);
-
-                            if (dist < tolerance) {
-                                data[idx + 3] = dist > tolerance - 15 ? Math.round(((dist - (tolerance - 15)) / 15) * 255) : 0;
-                                const x = pos % w;
-                                const y = (pos - x) / w;
-                                if (x > 0) stack.push(pos - 1);
-                                if (x < w - 1) stack.push(pos + 1);
-                                if (y > 0) stack.push(pos - w);
-                                if (y < h - 1) stack.push(pos + w);
-                            }
-                        }
-
-                        ctx.putImageData(imgData, 0, 0);
-                        resolve(canvas.toDataURL('image/png'));
-                    } catch (err) {
-                        resolve(imgUrl);
-                    }
-                };
-                img.onerror = () => resolve(imgUrl);
-                img.src = imgUrl;
-            });
-        }
-
         // =========================================================================
-        // توليد التصميم عبر Gemini API أو التركيب المفرغ المباشر
+        // توليد التصميم الواقعي بالذكاء الاصطناعي (يدعم دمج قطعة واحدة أو عدة قطع معاً)
         // =========================================================================
         window.generateRoomDesign = async function() {
             window.goToStep(3);
             document.getElementById('ai-loading-state').classList.remove('hidden');
             document.getElementById('ai-result-state').classList.add('hidden');
-            document.getElementById('movable-furniture-layer').classList.add('hidden');
-            document.getElementById('composer-controls').classList.add('hidden');
-            isInteractiveCompositeMode = false;
 
-            const featuredProdId = document.getElementById('featured-product-select').value;
-            const featuredProduct = PRODUCTS.find(p => p.id === featuredProdId) || PRODUCTS[0];
+            const selectedProducts = selectedStudioProductIds
+                .map(id => PRODUCTS.find(p => p.id === id))
+                .filter(Boolean);
+            if (selectedProducts.length === 0 && PRODUCTS[0]) {
+                selectedProducts.push(PRODUCTS[0]);
+            }
 
             document.getElementById('summary-room-type').textContent = selectedRoomType;
             document.getElementById('summary-style').textContent = selectedStyle;
             const width = document.getElementById('dim-width').value || '4';
             const length = document.getElementById('dim-length').value || '5';
-            document.getElementById('summary-dims').textContent = `${width} × ${length} متر`;
+            document.getElementById('summary-dims').textContent = `${width} × ${length} متر (${selectedProducts.length} قطع)`;
 
-            const otherProducts = PRODUCTS.filter(p => p.id !== featuredProduct.id).slice(0, 2);
-            renderRecommendedItems([featuredProduct, ...otherProducts]);
+            // عرض جميع القطع المدمجة في التصميم للشراء المباشر
+            renderRecommendedItems(selectedProducts);
 
             const roomMap = {
                 'مجلس': 'luxurious Arabian Majlis reception room',
@@ -1273,88 +1099,94 @@
 
             const roomEn = roomMap[selectedRoomType] || 'living room';
             const styleEn = styleMap[selectedStyle] || 'warm modern luxury interior design';
-            const prodImgData = await getImageBase64Safe(featuredProduct.image);
 
-            try {
-                const apiKeyToUse = userApiKey || "";
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKeyToUse}`;
-                const parts = [];
-
-                if (uploadedRoomBase64 && prodImgData) {
-                    parts.push({
-                        text: `Seamlessly place the exact piece of furniture from the second image (${featuredProduct.name}) into the room shown in the first image without changing its original color or shape. Remove any background around the furniture piece so it sits naturally on the room's floor with realistic contact shadows, proper perspective, and matching lighting. Keep the original room walls, windows, and floor intact, styled as a ${styleEn} ${roomEn}. Photorealistic interior photography.`
-                    });
-                    parts.push({ inlineData: { mimeType: uploadedRoomMimeType, data: uploadedRoomBase64 } });
-                    parts.push({ inlineData: { mimeType: prodImgData.mimeType, data: prodImgData.base64 } });
-                } else if (uploadedRoomBase64) {
-                    parts.push({
-                        text: `Redesign this exact room into a ${styleEn} ${roomEn}. Keep the room's original layout, walls, windows, and perspective intact, while furnishing it naturally with luxury furniture featuring ${featuredProduct.name} with realistic shadows and lighting. Photorealistic interior photography.`
-                    });
-                    parts.push({ inlineData: { mimeType: uploadedRoomMimeType, data: uploadedRoomBase64 } });
-                } else if (prodImgData) {
-                    parts.push({
-                        text: `Create a photorealistic interior design photograph of a spacious ${styleEn} ${roomEn} (${width}m x ${length}m) featuring the exact furniture piece shown in the attached image (${featuredProduct.name}) without changing its original color or shape, placed naturally in the room with realistic shadows and warm natural lighting.`
-                    });
-                    parts.push({ inlineData: { mimeType: prodImgData.mimeType, data: prodImgData.base64 } });
-                } else {
-                    parts.push({
-                        text: `A photorealistic interior design photograph of a spacious ${styleEn} ${roomEn} (${width}m x ${length}m), featuring a ${featuredProduct.name} as the centerpiece, harmonized luxury furniture, warm ambient lighting.`
-                    });
+            // تحويل جميع صور القطع المختارة إلى Base64
+            const validProductImages = [];
+            for (const prod of selectedProducts) {
+                const imgData = await getImageBase64Safe(prod.image);
+                if (imgData) {
+                    validProductImages.push({ product: prod, imgData });
                 }
-
-                const payload = {
-                    contents: [{ role: 'user', parts }],
-                    generationConfig: {
-                        responseModalities: ['IMAGE']
-                    }
-                };
-
-                const response = await fetchWithRetry(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const result = await response.json();
-                const imgPart = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
-
-                if (imgPart && imgPart.inlineData) {
-                    const generatedUrl = `data:${imgPart.inlineData.mimeType};base64,${imgPart.inlineData.data}`;
-                    document.getElementById('generated-design-img').src = generatedUrl;
-                    window.showToast('تم دمج قطعة الأثاث داخل غرفتك بالذكاء الاصطناعي بنجاح!');
-                } else {
-                    throw new Error('NO_IMAGE_RETURNED');
-                }
-            } catch (error) {
-                const defaultRoomByType = {
-                    'مجلس': 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=85',
-                    'معيشة': 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85',
-                    'نوم': 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1400&q=85',
-                    'طعام': 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=1400&q=85',
-                    'مكتب': 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1400&q=85',
-                    'مدخل': 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85'
-                };
-
-                const roomBackground = uploadedRoomDataUrl || defaultRoomByType[selectedRoomType] || defaultRoomByType['معيشة'];
-                document.getElementById('generated-design-img').src = roomBackground;
-
-                const transparentFurnitureUrl = await removeFurnitureBackground(featuredProduct.image);
-
-                isInteractiveCompositeMode = true;
-                const furnImg = document.getElementById('draggable-furniture-img');
-                furnImg.src = transparentFurnitureUrl;
-                document.getElementById('movable-furniture-layer').classList.remove('hidden');
-                document.getElementById('composer-controls').classList.remove('hidden');
-
-                window.showToast('تم تفريغ خلفية قطعة الأثاث ووضعها في غرفتك — اسحبها لضبط مكانها!');
-            } finally {
-                document.getElementById('ai-loading-state').classList.add('hidden');
-                document.getElementById('ai-result-state').classList.remove('hidden');
-                if (window.lucide) window.lucide.createIcons();
             }
+
+            const productNamesList = selectedProducts.map((p, idx) => `Image ${uploadedRoomBase64 ? idx + 2 : idx + 1}: "${p.name}"`).join(', ');
+
+            const apiKey = userApiKey || "";
+            const modelsToTry = ['gemini-3.1-flash-image', 'gemini-3.1-flash-lite-image'];
+            let generatedSuccess = false;
+
+            for (const modelName of modelsToTry) {
+                if (generatedSuccess) break;
+                try {
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+                    const parts = [];
+
+                    if (uploadedRoomBase64 && validProductImages.length > 0) {
+                        parts.push({
+                            text: `Perform a photorealistic interior design virtual staging. Take the exact room shown in Image 1 and harmoniously arrange and place ALL ${validProductImages.length} furniture pieces shown in the subsequent reference images (${productNamesList}) together inside this room. Preserve the exact color, fabric texture, material finish, and shape of every single furniture piece from the reference images without altering their design. Arrange them naturally with proper spatial layout, matching camera perspective, realistic scale, ambient lighting, and soft contact shadows on the floor. Keep the original room walls, windows, ceiling, and flooring intact, styled as a ${styleEn} ${roomEn}. High-resolution architectural interior photography.`
+                        });
+                        parts.push({ inlineData: { mimeType: uploadedRoomMimeType, data: uploadedRoomBase64 } });
+                        validProductImages.forEach(item => {
+                            parts.push({ inlineData: { mimeType: item.imgData.mimeType, data: item.imgData.base64 } });
+                        });
+                    } else if (uploadedRoomBase64) {
+                        const namesOnly = selectedProducts.map(p => p.name).join(', ');
+                        parts.push({
+                            text: `Redesign this exact room into a ${styleEn} ${roomEn}. Keep the room's original layout, walls, windows, and perspective intact, while furnishing it naturally with luxury furniture featuring: ${namesOnly}, with realistic shadows and lighting. Photorealistic interior photography.`
+                        });
+                        parts.push({ inlineData: { mimeType: uploadedRoomMimeType, data: uploadedRoomBase64 } });
+                    } else if (validProductImages.length > 0) {
+                        parts.push({
+                            text: `Create a photorealistic interior design photograph of a spacious ${styleEn} ${roomEn} (${width}m x ${length}m) harmoniously furnished with ALL ${validProductImages.length} exact furniture pieces shown in the attached reference images (${productNamesList}) arranged together naturally without changing their original colors, materials, or shapes, with realistic perspective, soft contact shadows, and warm natural lighting.`
+                        });
+                        validProductImages.forEach(item => {
+                            parts.push({ inlineData: { mimeType: item.imgData.mimeType, data: item.imgData.base64 } });
+                        });
+                    } else {
+                        const namesOnly = selectedProducts.map(p => p.name).join(', ');
+                        parts.push({
+                            text: `A photorealistic architectural interior design photograph of a spacious ${styleEn} ${roomEn} (${width}m x ${length}m), harmoniously arranged with: ${namesOnly}, placed naturally on the floor with realistic shadows and warm ambient lighting.`
+                        });
+                    }
+
+                    const payload = {
+                        contents: [{ role: 'user', parts }],
+                        generationConfig: {
+                            responseModalities: ['TEXT', 'IMAGE']
+                        }
+                    };
+
+                    const response = await fetchWithRetry(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+                    const imgPart = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+
+                    if (imgPart && imgPart.inlineData) {
+                        const generatedUrl = `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
+                        document.getElementById('generated-design-img').src = generatedUrl;
+                        generatedSuccess = true;
+                        window.showToast(`تم دمج ${selectedProducts.length} قطع داخل غرفتك بواقعية وتناسق تام!`);
+                    }
+                } catch (err) {
+                    // تجربة النموذج الاحتياطي
+                }
+            }
+
+            if (!generatedSuccess) {
+                document.getElementById('generated-design-img').src = uploadedRoomDataUrl || 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85';
+                window.showToast('يرجى إدخال مفتاح Gemini API من زر "مفتاح Gemini AI" لتفعيل التوليد في هذا المتصفح');
+            }
+
+            document.getElementById('ai-loading-state').classList.add('hidden');
+            document.getElementById('ai-result-state').classList.remove('hidden');
+            if (window.lucide) window.lucide.createIcons();
         };
 
-        async function fetchWithRetry(url, options, retries = 2, delay = 800) {
+        async function fetchWithRetry(url, options, retries = 2, delay = 1000) {
             for (let i = 0; i < retries; i++) {
                 const res = await fetch(url, options);
                 if (res.ok) return res;
@@ -1479,7 +1311,6 @@
             window.renderRoomTypes();
             window.renderStyles();
             window.populateFeaturedProductSelect();
-            initDraggableFurniture();
             if (window.lucide) window.lucide.createIcons();
         }
 
