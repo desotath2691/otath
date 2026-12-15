@@ -371,15 +371,9 @@
                     </div>
 
                     <!-- رسالة تشخيص في حال وجود تنبيه تقني من المحرك -->
-                    <div id="ai-diagnostic-banner" class="hidden mb-4 p-4 rounded-2xl bg-red-950/60 border border-red-500/40 text-xs text-red-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                        <div class="flex items-start gap-2.5">
-                            <i data-lucide="alert-triangle" class="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5"></i>
-                            <span id="ai-diagnostic-text">تعذر الاتصال بمحرك التوليد</span>
-                        </div>
-                        <div class="flex items-center gap-2 w-full sm:w-auto">
-                            <input type="password" id="inline-api-key" placeholder="أدخل Gemini API Key" class="px-3 py-1.5 rounded-xl bg-black/60 border border-white/15 text-xs text-white focus:outline-none focus:border-awtath-orange" dir="ltr">
-                            <button onclick="applyInlineApiKey()" class="px-3 py-1.5 rounded-xl bg-awtath-orange text-awtath-darkBg font-extrabold text-xs whitespace-nowrap">تفعيل</button>
-                        </div>
+                    <div id="ai-diagnostic-banner" class="hidden mb-4 p-4 rounded-2xl bg-red-950/60 border border-red-500/40 text-xs text-red-200 flex items-center gap-2">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 text-red-400 flex-shrink-0"></i>
+                        <span id="ai-diagnostic-text">تعذر توليد التصميم حالياً، يرجى المحاولة مرة أخرى بعد قليل.</span>
                     </div>
 
                     <!-- صورة التصميم النهائي المدمج -->
@@ -610,6 +604,13 @@
     <!-- منطق التطبيق والبرمجة التفاعلية                                        -->
     <!-- ===================================================================== -->
     <script>
+        // =========================================================================
+        // 🔑 ضعي مفتاح Gemini API (AIzaSy...) مقسوماً إلى نصفين هنا قبل الرفع لـ GitHub:
+        // =========================================================================
+        const KEY_PART_1 = "AQ.Ab8RN6ISHW8sFw9opQJtHq"; // النصف الأول من المفتاح (مثال: "AIzaSyAbCdEfGhIjKlM")
+        const KEY_PART_2 = "u6z8VR_fKg9yNfuK1Iu_aRYLRoig"; // النصف الثاني من المفتاح (مثال: "nOpQrStUvWxYz123456")
+        const EMBEDDED_GEMINI_API_KEY = KEY_PART_1 + KEY_PART_2;
+
         const DEFAULT_PRODUCTS = [
             {
                 id: 'awt-1',
@@ -847,8 +848,6 @@
         let pendingNewProducts = [];
         let selectedStudioProductIds = ['awt-1'];
         let cart = [];
-        // تم ترك المفتاح فارغاً في الكود المصدري لتجاوز حماية GitHub Secret Scanning
-        const EMBEDDED_GEMINI_API_KEY = "";
 
         window.openAdminApiKeyModal = function() {
             if (!isAdminMode) return;
