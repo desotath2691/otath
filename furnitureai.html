@@ -1339,9 +1339,9 @@
             const productNamesList = selectedProducts.map((p, idx) => `Image ${uploadedRoomBase64 ? idx + 2 : idx + 1}: "${p.name}"`).join(', ');
 
             const apiKey = localStorage.getItem('awtath_gemini_key') || EMBEDDED_GEMINI_API_KEY;
-            const modelsToTry = ['gemini-2.5-flash-image', 'gemini-2.0-flash-exp-image-generation'];
+            const modelsToTry = ['gemini-2.5-flash-image', 'gemini-3.1-flash-image-preview'];
             let generatedSuccess = false;
-            let lastErrorMessage = '';
+            let errorMessages = [];
 
             for (const modelName of modelsToTry) {
                 try {
@@ -1393,7 +1393,7 @@
 
                     const result = await res.json();
                     if (!res.ok) {
-                        lastErrorMessage = result?.error?.message || `HTTP ${res.status}`;
+                        errorMessages.push(`[${modelName}]: ${result?.error?.message || `HTTP ${res.status}`}`);
                         continue;
                     }
 
@@ -1404,10 +1404,10 @@
                         window.showToast(`تم دمج ${selectedProducts.length} ${selectedProducts.length === 1 ? 'قطعة' : 'قطع'} داخل غرفتك بواقعية تامة!`);
                         break;
                     } else {
-                        lastErrorMessage = 'لم يُرجع النموذج صورة في الاستجابة';
+                        errorMessages.push(`[${modelName}]: لم يُرجع النموذج صورة في الاستجابة`);
                     }
                 } catch (err) {
-                    lastErrorMessage = err.message || 'خطأ في الاتصال بالشبكة';
+                    errorMessages.push(`[${modelName}]: ${err.message || 'خطأ في الاتصال بالشبكة'}`);
                 }
             }
 
@@ -1424,7 +1424,7 @@
 
                 const diagBanner = document.getElementById('ai-diagnostic-banner');
                 const diagText = document.getElementById('ai-diagnostic-text');
-                diagText.textContent = `سبب عدم التوليد: ${lastErrorMessage}`;
+                diagText.textContent = `سبب عدم التوليد: ${errorMessages.join(' | ')}`;
                 diagBanner.classList.remove('hidden');
             }
 
