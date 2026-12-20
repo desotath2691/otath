@@ -609,9 +609,7 @@
         // =========================================================================
         // 🔑 ضعي مفتاح Gemini API (AIzaSy...) مقسوماً إلى نصفين هنا قبل الرفع لـ GitHub:
         // =========================================================================
-        const KEY_PART_1 = ""; // النصف الأول من المفتاح (مثال: "AIzaSyAbCdEfGhIjKlM")
-        const KEY_PART_2 = ""; // النصف الثاني من المفتاح (مثال: "nOpQrStUvWxYz123456")
-        const EMBEDDED_GEMINI_API_KEY = KEY_PART_1 + KEY_PART_2;
+const CLOUDFLARE_WORKER_URL = "https://awtath-ai.des-otath.workers.dev";
 
         const DEFAULT_PRODUCTS = [
             {
@@ -1347,7 +1345,6 @@
 
             for (const modelName of modelsToTry) {
                 try {
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
                     const parts = [];
 
                     const validProdImages = productImagesData.filter(item => item.imgData !== null);
@@ -1387,11 +1384,14 @@
                         }
                     };
 
-                    const res = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
+                  const res = await fetch(CLOUDFLARE_WORKER_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+        model: modelName,
+        payload: payload
+    })
+});
 
                     const result = await res.json();
                     if (!res.ok) {
