@@ -1,11 +1,24 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ضاغط الصور الذكي - جودة عالية</title>
+<title>أوتاّث للأثاث - ضاغط الصور الذكي</title>
     <!-- تحميل مكتبة Tailwind CSS للتصميم المتجاوب والحديث -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            brown: '#3F2E28',
+                            brownDark: '#2D201B',
+                            orange: '#F29120',
+                            orangeHover: '#D97C12',
+                            cream: '#FAF7F4',
+                            sand: '#EFE9E1'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <!-- تحميل خط Cairo من Google Fonts لدعم اللغة العربية بشكل أنيق -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +35,7 @@
             cursor: pointer;
         }
         input[type="range"]::-webkit-slider-runnable-track {
-            background: #e2e8f0;
+            background: #E7DFD5;
             height: 0.5rem;
             border-radius: 9999px;
         }
@@ -30,41 +43,56 @@
             -webkit-appearance: none;
             appearance: none;
             margin-top: -6px;
-            background-color: #4f46e5;
+            background-color: #F29120;
             height: 1.25rem;
             width: 1.25rem;
             border-radius: 9999px;
             border: 3px solid #ffffff;
-            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.4);
+            box-shadow: 0 2px 6px rgba(242, 145, 32, 0.45);
             transition: transform 0.15s ease;
         }
         input[type="range"]::-webkit-slider-thumb:hover {
             transform: scale(1.15);
         }
         .drop-zone-active {
-            border-color: #4f46e5 !important;
-            background-color: #eef2ff !important;
+            border-color: #F29120 !important;
+            background-color: #FFF7ED !important;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-brand-cream text-brand-brown min-h-screen flex flex-col">
 
     <!-- الرأس -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-200">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                    </svg>
+    <header class="bg-white/95 backdrop-blur border-b border-brand-sand sticky top-0 z-20 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+                <!-- شعار أوتاّث للأثاث -->
+                <div class="h-14 flex items-center">
+                    <img src="Untitled design - 1_2.png" alt="شعار أوتاّث للأثاث" class="h-12 w-auto object-contain rounded-lg" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <!-- بديل SVG كامل لشعار أوتاّث للأثاث في حال عدم وجود ملف الصورة في نفس المجلد -->
+                    <div class="hidden h-12 flex items-center">
+                        <svg viewBox="0 0 260 90" class="h-12 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار أوتاّث للأثاث">
+                            <!-- حرف الألف (برتقالي) بتصميم الفانوس -->
+                            <g fill="none" stroke="#F29120" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="195" y="25" width="32" height="40" rx="14"/>
+                                <line x1="205" y1="25" x2="205" y2="65"/>
+                                <line x1="217" y1="25" x2="217" y2="65"/>
+                                <path d="M204 18 h14 M211 18 c-5-2 -5-9 2-9 c4 0 5 3 2 5"/>
+                            </g>
+                            <!-- كلمة أوتاّث (بني داكن) -->
+                            <text x="184" y="58" text-anchor="end" fill="#3F2E28" font-family="Cairo, sans-serif" font-weight="800" font-size="44">وتاث</text>
+                            <!-- كلمة للأثاث (بني داكن) -->
+                            <text x="227" y="82" text-anchor="end" fill="#3F2E28" font-family="Cairo, sans-serif" font-weight="700" font-size="14" letter-spacing="4">للأثــــــــاث</text>
+                        </svg>
+                    </div>
                 </div>
-                <div>
-                    <h1 class="text-lg font-bold text-slate-900 leading-tight">ضاغط الصور الذكي</h1>
-                    <p class="text-xs text-slate-500">ضغط محلي آمن 100% مع الحفاظ على دقة الصورة</p>
+                <div class="border-r border-brand-sand pr-3.5">
+                    <h1 class="text-lg font-extrabold text-brand-brown leading-tight">ضاغط الصور الذكي</h1>
+                    <p class="text-xs text-stone-500">أداة مخصصة لمعالجة وحفظ صور أوتاّث للأثاث</p>
                 </div>
             </div>
-            <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-brand-brown border border-amber-200">
+                <span class="w-2 h-2 rounded-full bg-brand-orange"></span>
                 خصوصية تامة: صورك لا تُرفع لأي خادم
             </span>
         </div>
@@ -74,16 +102,16 @@
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
         <!-- منطقة رفع الصور -->
-        <div id="dropZone" class="bg-white border-2 border-dashed border-slate-300 rounded-2xl p-8 sm:p-12 text-center transition-all duration-200 hover:border-indigo-400 hover:bg-slate-50/80 cursor-pointer shadow-sm">
+        <div id="dropZone" class="bg-white border-2 border-dashed border-stone-300 rounded-3xl p-8 sm:p-12 text-center transition-all duration-200 hover:border-brand-orange hover:bg-orange-50/40 cursor-pointer shadow-sm">
             <input type="file" id="fileInput" accept="image/png, image/jpeg, image/webp" class="hidden">
-            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-orange-50 text-brand-orange flex items-center justify-center">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
                 </svg>
             </div>
-            <h2 class="text-xl font-bold text-slate-800 mb-2">اسحب وأفلت الصورة هنا، أو اضغط للاختيار</h2>
-            <p class="text-sm text-slate-500 mb-6">يدعم صيغ PNG, JPG, WebP — نقوم بضغطها بذكاء دون التأثير الملحوظ على الجودة</p>
-            <button type="button" class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-md shadow-indigo-200 transition-colors">
+            <h2 class="text-xl font-bold text-brand-brown mb-2">اسحب وأفلت الصورة هنا، أو اضغط للاختيار</h2>
+            <p class="text-sm text-stone-500 mb-6">يدعم صيغ PNG, JPG, WebP — نقوم بضغطها بذكاء دون التأثير الملحوظ على الجودة</p>
+            <button type="button" class="inline-flex items-center gap-2 px-7 py-3 bg-brand-brown hover:bg-brand-brownDark text-white font-semibold rounded-xl shadow-md transition-colors">
                 <span>اختر صورة من جهازك</span>
             </button>
         </div>
@@ -92,17 +120,17 @@
         <div id="workspace" class="hidden mt-8 space-y-6">
 
             <!-- شريط التحكم والإعدادات -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="bg-white rounded-3xl border border-brand-sand p-5 sm:p-6 shadow-sm">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
                     
                     <!-- التحكم في الجودة -->
                     <div>
                         <div class="flex justify-between items-center mb-2">
-                            <label for="qualityRange" class="text-sm font-bold text-slate-700">مستوى الجودة البصرية</label>
-                            <span id="qualityValue" class="text-sm font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-lg">90%</span>
+                            <label for="qualityRange" class="text-sm font-bold text-brand-brown">مستوى الجودة البصرية</label>
+                            <span id="qualityValue" class="text-sm font-bold text-brand-orange bg-orange-50 px-2.5 py-0.5 rounded-lg">90%</span>
                         </div>
                         <input type="range" id="qualityRange" min="40" max="100" value="90" class="w-full">
-                        <div class="flex justify-between text-xs text-slate-400 mt-1">
+                        <div class="flex justify-between text-xs text-stone-400 mt-1">
                             <span>ضغط أعلى</span>
                             <span>متوازن (90% موصى به)</span>
                             <span>أقصى دقة</span>
@@ -111,8 +139,8 @@
 
                     <!-- اختيار صيغة الحفظ -->
                     <div>
-                        <label for="formatSelect" class="block text-sm font-bold text-slate-700 mb-2">صيغة التصدير (لأفضل ضغط)</label>
-                        <select id="formatSelect" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-indigo-500 focus:border-indigo-500 block p-2.5 font-medium">
+                        <label for="formatSelect" class="block text-sm font-bold text-brand-brown mb-2">صيغة التصدير (لأفضل ضغط)</label>
+                        <select id="formatSelect" class="w-full bg-brand-cream border border-stone-300 text-brand-brown text-sm rounded-xl focus:ring-brand-orange focus:border-brand-orange block p-2.5 font-medium">
                             <option value="image/png" selected>PNG (ينتهي بصيغة .png - جودة عالية)</option>
                             <option value="image/webp">WebP (الأفضل: حجم أصغر جداً بنفس الجودة)</option>
                             <option value="image/jpeg">JPEG (مناسب للصور الفوتوغرافية)</option>
@@ -121,13 +149,16 @@
 
                     <!-- أزرار الإجراءات -->
                     <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 md:justify-end">
-                        <button id="auto5MbBtn" type="button" class="px-4 py-3 text-sm font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition-colors">
+                        <button id="auto5MbBtn" type="button" class="px-4 py-3 text-sm font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition-colors">
                             ضغط أقل من 5 ميجا
                         </button>
-                        <button id="resetBtn" type="button" class="px-4 py-3 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+                        <button id="saveToCatalogBtn" type="button" class="px-4 py-3 text-sm font-bold text-brand-brown bg-orange-50 hover:bg-orange-100 border border-orange-200 rounded-xl transition-colors">
+                            حفظ في الكتالوج
+                        </button>
+                        <button id="resetBtn" type="button" class="px-4 py-3 text-sm font-semibold text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-xl transition-colors">
                             صورة أخرى
                         </button>
-                        <button id="downloadBtn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-xl shadow-md shadow-indigo-200 transition-colors">
+                        <button id="downloadBtn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-bold rounded-xl shadow-md shadow-orange-200 transition-colors">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                             </svg>
@@ -139,69 +170,86 @@
             </div>
 
             <!-- قسم روابط الصورة بصيغة PNG -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="bg-white rounded-3xl border border-brand-sand p-5 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
                     <div>
-                        <h3 class="text-sm font-bold text-slate-800">رابط / اسم الملف بصيغة PNG</h3>
-                        <p class="text-xs text-slate-500">الأداة تعمل محلياً لحماية خصوصيتك. للحصول على رابط إنترنت عام ينتهي بـ <span class="font-mono font-bold text-indigo-600">.png</span>، حمّل الصورة ثم ارفعها على موقع استضافة صور (مثل Imgur أو Postimages أو GitHub).</p>
+                        <h3 class="text-sm font-bold text-brand-brown">رابط / اسم الملف بصيغة PNG</h3>
+                        <p class="text-xs text-stone-500">الأداة تعمل محلياً لحماية خصوصيتك. للحصول على رابط إنترنت عام ينتهي بـ <span class="font-mono font-bold text-brand-orange">.png</span>، حمّل الصورة ثم ارفعها على موقع استضافة صور (مثل Imgur أو Postimages أو GitHub).</p>
                     </div>
-                    <button id="copyPngNameBtn" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl transition-colors">
+                    <button id="copyPngNameBtn" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 bg-brand-brown hover:bg-brand-brownDark text-white text-xs font-bold rounded-xl transition-colors">
                         <span>نسخ اسم الملف (.png)</span>
                     </button>
                 </div>
-                <input id="pngFileNameOutput" type="text" readonly class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono text-slate-700" value="image-compressed.png">
+                <input id="pngFileNameOutput" type="text" readonly class="w-full bg-brand-cream border border-brand-sand rounded-xl px-3 py-2 text-xs font-mono text-brand-brown" value="image-compressed.png">
             </div>
 
-            <!-- إحصائيات المقارنة -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-                    <p class="text-xs text-slate-500 mb-1">الحجم الأصلي</p>
-                    <p id="originalSize" class="text-lg sm:text-xl font-bold text-slate-800">-</p>
+            <!-- شريط الإحصائيات والمقارنة -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl border border-brand-sand p-4 text-center shadow-sm">
+                    <p class="text-xs text-stone-500 mb-1">الحجم الأصلي</p>
+                    <p id="originalSize" class="text-lg sm:text-xl font-bold text-brand-brown">-</p>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-                    <p class="text-xs text-slate-500 mb-1">الحجم بعد الضغط</p>
-                    <p id="compressedSize" class="text-lg sm:text-xl font-bold text-indigo-600">-</p>
+                <div class="bg-white rounded-2xl border border-brand-sand p-4 text-center shadow-sm">
+                    <p class="text-xs text-stone-500 mb-1">الحجم بعد الضغط</p>
+                    <p id="compressedSize" class="text-lg sm:text-xl font-bold text-brand-orange">-</p>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-                    <p class="text-xs text-slate-500 mb-1">نسبة التوفير</p>
+                <div class="bg-white rounded-2xl border border-brand-sand p-4 text-center shadow-sm">
+                    <p class="text-xs text-stone-500 mb-1">نسبة التوفير</p>
                     <p id="savedPercent" class="text-lg sm:text-xl font-bold text-emerald-600">-</p>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-                    <p class="text-xs text-slate-500 mb-1">الأبعاد (الدقة)</p>
-                    <p id="imageDimensions" class="text-lg sm:text-xl font-bold text-slate-800">-</p>
+                <div class="bg-white rounded-2xl border border-brand-sand p-4 text-center shadow-sm">
+                    <p class="text-xs text-stone-500 mb-1">الأبعاد (محفوظة 100%)</p>
+                    <p id="imageDimensions" class="text-lg sm:text-xl font-bold text-brand-brown" dir="ltr">-</p>
                 </div>
             </div>
 
-            <!-- معاينة المقارنة جنباً إلى جنب -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- الأصلية -->
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                    <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
-                        <span class="text-sm font-bold text-slate-700">الصورة الأصلية</span>
-                        <span id="originalBadge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">-</span>
+            <!-- معاينة الصورة قبل وبعد الضغط -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-3xl border border-brand-sand overflow-hidden shadow-sm">
+                    <div class="px-5 py-3 border-b border-brand-sand flex items-center justify-between bg-brand-cream/60">
+                        <span class="text-sm font-bold text-brand-brown">الصورة الأصلية</span>
+                        <span id="originalBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-stone-200 text-stone-700">-</span>
                     </div>
-                    <div class="p-4 flex items-center justify-center bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px] min-h-[280px] sm:min-h-[360px]">
-                        <img id="originalPreview" alt="معاينة الصورة الأصلية" class="max-h-[360px] w-auto rounded-lg shadow-sm object-contain">
+                    <div class="p-4 flex items-center justify-center bg-stone-50 min-h-[260px] max-h-[420px]">
+                        <img id="originalPreview" alt="الصورة الأصلية" class="max-h-[380px] max-w-full object-contain rounded-xl">
                     </div>
                 </div>
 
-                <!-- المضغوطة -->
-                <div class="bg-white rounded-2xl border border-indigo-200 overflow-hidden shadow-sm">
-                    <div class="px-5 py-3 bg-indigo-50 border-b border-indigo-100 flex justify-between items-center">
-                        <span class="text-sm font-bold text-indigo-900">الصورة بعد الضغط</span>
-                        <span id="compressedBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-600 text-white">-</span>
+                <div class="bg-white rounded-3xl border border-brand-sand overflow-hidden shadow-sm">
+                    <div class="px-5 py-3 border-b border-brand-sand flex items-center justify-between bg-orange-50/70">
+                        <span class="text-sm font-bold text-brand-brown">الصورة بعد الضغط</span>
+                        <span id="compressedBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-brand-orange/20 text-brand-brown">-</span>
                     </div>
-                    <div class="p-4 flex items-center justify-center bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px] min-h-[280px] sm:min-h-[360px]">
-                        <img id="compressedPreview" alt="معاينة الصورة المضغوطة" class="max-h-[360px] w-auto rounded-lg shadow-sm object-contain">
+                    <div class="p-4 flex items-center justify-center bg-stone-50 min-h-[260px] max-h-[420px]">
+                        <img id="compressedPreview" alt="الصورة بعد الضغط" class="max-h-[380px] max-w-full object-contain rounded-xl">
                     </div>
                 </div>
             </div>
 
         </div>
+
+        <!-- قسم الكتالوج (تُحفظ فيه الصور محلياً داخل المتصفح) -->
+        <section id="catalogSection" class="mt-12">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div>
+                    <h2 class="text-xl font-extrabold text-brand-brown">كتالوج الصور المحفوظة</h2>
+                    <p class="text-xs text-stone-500 mt-1">تُحفظ الصور هنا محلياً داخل متصفحك. للحصول على روابط إنترنت عامة فعالة تنتهي بـ <span class="font-mono font-bold text-brand-orange">.png</span>، حمّل الصورة وارفعها على استضافة صور (مثل Imgur أو Postimages).</p>
+                </div>
+                <button id="clearCatalogBtn" type="button" class="hidden shrink-0 px-4 py-2 text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition-colors">
+                    مسح الكتالوج
+                </button>
+            </div>
+
+            <div id="catalogEmpty" class="bg-white border border-dashed border-stone-300 rounded-3xl p-8 text-center text-sm text-stone-500">
+                لا توجد صور محفوظة في الكتالوج حتى الآن. ارفع صورة واضغط على <strong class="text-brand-brown">"حفظ في الكتالوج"</strong>.
+            </div>
+
+            <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
     </main>
 
     <!-- رسالة تنبيه مخصصة (بديل alert) -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-lg text-sm font-medium opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-brand-brown text-white px-5 py-3 rounded-xl shadow-lg text-sm font-medium opacity-0 pointer-events-none transition-opacity duration-300 z-50">
     </div>
 
     <script>
@@ -215,6 +263,10 @@
         const downloadBtn = document.getElementById('downloadBtn');
         const resetBtn = document.getElementById('resetBtn');
         const auto5MbBtn = document.getElementById('auto5MbBtn');
+        const saveToCatalogBtn = document.getElementById('saveToCatalogBtn');
+        const catalogGrid = document.getElementById('catalogGrid');
+        const catalogEmpty = document.getElementById('catalogEmpty');
+        const clearCatalogBtn = document.getElementById('clearCatalogBtn');
         const pngFileNameOutput = document.getElementById('pngFileNameOutput');
         const copyPngNameBtn = document.getElementById('copyPngNameBtn');
         const originalSizeEl = document.getElementById('originalSize');
@@ -475,6 +527,124 @@
             document.execCommand('copy');
             showToast('تم نسخ اسم الملف المنتهي بـ .png بنجاح!');
         });
+
+        // --- نظام الكتالوج المحلي (localStorage) ---
+        const CATALOG_KEY = 'smart_image_compressor_catalog_v1';
+
+        function getCatalog() {
+            try {
+                return JSON.parse(localStorage.getItem(CATALOG_KEY) || '[]');
+            } catch {
+                return [];
+            }
+        }
+
+        function saveCatalog(items) {
+            try {
+                localStorage.setItem(CATALOG_KEY, JSON.stringify(items));
+            } catch (e) {
+                showToast('مساحة التخزين المحلي للمتصفح ممتلئة. احذف بعض الصور القديمة أو قلل الجودة.');
+            }
+        }
+
+        function renderCatalog() {
+            const items = getCatalog();
+            catalogGrid.innerHTML = '';
+
+            if (items.length === 0) {
+                catalogEmpty.classList.remove('hidden');
+                clearCatalogBtn.classList.add('hidden');
+                return;
+            }
+
+            catalogEmpty.classList.add('hidden');
+            clearCatalogBtn.classList.remove('hidden');
+
+            items.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col';
+                card.innerHTML = `
+                    <div class="h-44 bg-slate-50 flex items-center justify-center p-2 border-b border-slate-100">
+                        <img src="${item.dataUrl}" alt="${item.name}" class="max-h-full max-w-full object-contain rounded-lg">
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <p class="text-sm font-bold text-slate-800 truncate" title="${item.name}">${item.name}</p>
+                            <p class="text-xs text-slate-500 mt-1">${item.size} • ${item.dimensions}</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="${item.dataUrl}" download="${item.name}" class="flex-1 text-center px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition-colors">تحميل</a>
+                            <button type="button" data-copy-name="${item.name}" class="flex-1 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors">نسخ الاسم</button>
+                            <button type="button" data-delete-id="${item.id}" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold rounded-xl transition-colors">حذف</button>
+                        </div>
+                    </div>
+                `;
+                catalogGrid.appendChild(card);
+            });
+
+            catalogGrid.querySelectorAll('[data-copy-name]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const temp = document.createElement('input');
+                    temp.value = btn.getAttribute('data-copy-name');
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                    showToast('تم نسخ اسم الصورة بنجاح!');
+                });
+            });
+
+            catalogGrid.querySelectorAll('[data-delete-id]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-delete-id');
+                    const updated = getCatalog().filter((i) => String(i.id) !== String(id));
+                    saveCatalog(updated);
+                    renderCatalog();
+                    showToast('تم حذف الصورة من الكتالوج.');
+                });
+            });
+        }
+
+        saveToCatalogBtn.addEventListener('click', () => {
+            if (!compressedBlob || !currentFile) {
+                showToast('الرجاء رفع صورة أولاً.');
+                return;
+            }
+
+            const extMap = {
+                'image/webp': 'webp',
+                'image/jpeg': 'jpg',
+                'image/png': 'png'
+            };
+            const ext = extMap[formatSelect.value] || 'png';
+            const baseName = currentFile.name.replace(/\.[^/.]+$/, '');
+            const fileName = `${baseName}-compressed.${ext}`;
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                const items = getCatalog();
+                items.unshift({
+                    id: Date.now(),
+                    name: fileName,
+                    size: formatBytes(compressedBlob.size),
+                    dimensions: `${currentImage.naturalWidth} × ${currentImage.naturalHeight}`,
+                    dataUrl: reader.result
+                });
+                saveCatalog(items);
+                renderCatalog();
+                showToast('تم حفظ الصورة في الكتالوج بنجاح!');
+            };
+            reader.readAsDataURL(compressedBlob);
+        });
+
+        clearCatalogBtn.addEventListener('click', () => {
+            localStorage.removeItem(CATALOG_KEY);
+            renderCatalog();
+            showToast('تم مسح الكتالوج بالكامل.');
+        });
+
+        // عرض الكتالوج المحفوظ عند فتح الصفحة
+        renderCatalog();
     </script>
 </body>
 </html>
