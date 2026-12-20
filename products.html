@@ -881,8 +881,27 @@
         function saveCatalog(items) {
             try {
                 localStorage.setItem(CATALOG_KEY, JSON.stringify(items));
+                return true;
             } catch (e) {
-                showToast('مساحة التخزين المحلية ممتلئة. احذف بعض الصور من الكتالوج.');
+                showToast('مساحة التخزين المحلية ممتلئة. احذف بعض الصور من الكتالوج أو استخدم رابط GitHub.');
+                return false;
+            }
+        }
+
+        // إنشاء صورة مصغّرة خفيفة جداً للكتالوج لتجنب امتلاء localStorage
+        function createCatalogThumbnail(imgEl, maxWidth = 480) {
+            try {
+                const canvas = document.createElement('canvas');
+                const scale = Math.min(1, maxWidth / (imgEl.naturalWidth || maxWidth));
+                canvas.width = Math.max(1, Math.round((imgEl.naturalWidth || maxWidth) * scale));
+                canvas.height = Math.max(1, Math.round((imgEl.naturalHeight || maxWidth) * scale));
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(imgEl, 0, 0, canvas.width, canvas.height);
+                return canvas.toDataURL('image/jpeg', 0.72);
+            } catch {
+                return '';
             }
         }
 
@@ -971,23 +990,34 @@
             }
 
             const fileName = getCleanFileName(currentFile.name, formatSelect.value);
+            const thumbDataUrl = createCatalogThumbnail(currentImage, 480);
 
-            const reader = new FileReader();
-            reader.onload = () => {
+            const finalizeSave = (previewUrl) => {
                 const items = getCatalog();
                 items.unshift({
                     id: Date.now(),
                     name: fileName,
                     size: formatBytes(compressedBlob.size),
                     dimensions: `${currentImage.naturalWidth} × ${currentImage.naturalHeight}`,
-                    dataUrl: reader.result,
+                    dataUrl: previewUrl,
                     directUrl: directImageUrl || ''
                 });
-                saveCatalog(items);
-                renderCatalog();
-                showToast('تم حفظ الصورة في الكتالوج بنجاح!');
+                if (saveCatalog(items)) {
+                    renderCatalog();
+                    showToast('تم حفظ الصورة في الكتالوج بنجاح!');
+                }
             };
-            reader.readAsDataURL(compressedBlob);
+
+            // إذا وُجد رابط GitHub مباشر أو تم إنشاء صورة مصغّرة خفيفة نحفظها مباشرة دون استهلاك مساحة التخزين
+            if (directImageUrl) {
+                finalizeSave(directImageUrl);
+            } else if (thumbDataUrl) {
+                finalizeSave(thumbDataUrl);
+            } else {
+                const reader = new FileReader();
+                reader.onload = () => finalizeSave(reader.result);
+                reader.readAsDataURL(compressedBlob);
+            }
         });
 
         clearCatalogBtn.addEventListener('click', () => {
