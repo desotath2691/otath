@@ -174,8 +174,25 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
                     <div>
                         <h3 class="text-sm font-bold text-brand-brown">رابط الصورة المباشر (ينتهي بصيغة الصورة)</h3>
-                        <p class="text-xs text-stone-500">للحصول على رابط إنترنت فعلي يعمل في أي مكان وينتهي بـ <span class="font-mono font-bold text-brand-orange">.png</span> أو <span class="font-mono font-bold text-brand-orange">.webp</span>، اضغط على زر الرفع ثم انسخ الرابط.</p>
+                        <p class="text-xs text-stone-500">للحصول على رابط صورة مباشر ينتهي بـ <span class="font-mono font-bold text-brand-orange">.png</span> أو <span class="font-mono font-bold text-brand-orange">.webp</span> (وليس رابط صفحة ويب)، اضغط على زر الرفع أو استخدم الاستضافة السريعة.</p>
                     </div>
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <button id="uploadLinkBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold rounded-xl transition-colors">
+                            <span>رفع وتوليد رابط مباشر</span>
+                        </button>
+                        <button id="copyPngNameBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-brand-brown hover:bg-brand-brownDark text-white text-xs font-bold rounded-xl transition-colors">
+                            <span>نسخ رابط الصورة</span>
+                        </button>
+                        <a href="https://postimages.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-stone-100 hover:bg-stone-200 text-brand-brown text-xs font-bold rounded-xl transition-colors border border-stone-200">
+                            <span>رفع يدوي (Postimages)</span>
+                        </a>
+                    </div>
+                </div>
+                <input id="pngFileNameOutput" type="text" readonly class="w-full bg-brand-cream border border-brand-sand rounded-xl px-3 py-2 text-xs font-mono text-brand-brown" dir="ltr" value="اضغط على (رفع وتوليد رابط مباشر) لاستخراج الرابط...">
+                <p id="directLinkHint" class="hidden text-xs text-emerald-700 font-semibold mt-2">
+                    ✅ تم التحقق: هذا رابط صورة مباشر ينتهي بصيغة الصورة ويمكن استخدامه في المتجر أو الكتالوج مباشرة.
+                </p>
+            </div>
                     <div class="flex flex-wrap gap-2 shrink-0">
                         <button id="uploadLinkBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold rounded-xl transition-colors">
                             <span>رفع وتوليد رابط مباشر</span>
@@ -275,6 +292,7 @@
         const pngFileNameOutput = document.getElementById('pngFileNameOutput');
         const copyPngNameBtn = document.getElementById('copyPngNameBtn');
         const uploadLinkBtn = document.getElementById('uploadLinkBtn');
+        const directLinkHint = document.getElementById('directLinkHint');
         const originalSizeEl = document.getElementById('originalSize');
         const compressedSizeEl = document.getElementById('compressedSize');
         const savedPercentEl = document.getElementById('savedPercent');
@@ -352,6 +370,7 @@
                 const baseName = file.name.replace(/\.[^/.]+$/, '');
                 pngFileNameOutput.value = 'اضغط على (رفع وتوليد رابط مباشر) لاستخراج الرابط...';
                 directImageUrl = '';
+                if (directLinkHint) directLinkHint.classList.add('hidden');
 
                 dropZone.classList.add('hidden');
                 workspace.classList.remove('hidden');
@@ -534,49 +553,7 @@
             showToast('تم بدء تحميل الصورة باسم نظيف وبدون رموز!');
         });
 
-        // زر التحميل
-        downloadBtn.addEventListener('click', () => {
-            if (!compressedBlob || !currentFile) return;
-
-            const extMap = {
-                'image/webp': 'webp',
-                'image/jpeg': 'jpg',
-                'image/png': 'png'
-            };
-            const ext = extMap[formatSelect.value] || 'webp';
-            const originalName = currentFile.name.replace(/\.[^/.]+$/, '');
-            const a = document.createElement('a');
-            a.href = compressedUrl;
-            a.download = `${originalName}-compressed.${ext}`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            showToast('تم بدء تحميل الصورة المضغوطة!');
-        });
-
-        // زر إعادة التعيين لاختيار صورة أخرى
-        resetBtn.addEventListener('click', () => {
-            fileInput.value = '';
-            currentFile = null;
-            workspace.classList.add('hidden');
-            dropZone.classList.remove('hidden');
-        });
-
-        // زر الضغط التلقائي أقل من 5 ميجا
-        auto5MbBtn.addEventListener('click', compressUnder5MB);
-
-        // زر نسخ اسم الملف بصيغة .png
-        copyPngNameBtn.addEventListener('click', () => {
-            if (!directImageUrl && (!pngFileNameOutput.value || pngFileNameOutput.value.startsWith('اضغط'))) {
-                showToast('الرجاء الضغط على "رفع وتوليد رابط مباشر" أولاً.');
-                return;
-            }
-            pngFileNameOutput.select();
-            document.execCommand('copy');
-            showToast('تم نسخ رابط الصورة بنجاح!');
-        });
-
-        // دالة رفع الصورة للحصول على رابط مباشر ينتهي بصيغة الصورة (عبر Litterbox / Catbox المؤقت أو الدائم)
+        // دالة رفع الصورة للحصول على رابط مباشر ينتهي بصيغة الصورة فقط (وليس رابط صفحة ويب)
         uploadLinkBtn.addEventListener('click', async () => {
             if (!compressedBlob || !currentFile) {
                 showToast('الرجاء رفع صورة أولاً.');
@@ -593,30 +570,62 @@
 
             uploadLinkBtn.disabled = true;
             uploadLinkBtn.textContent = 'جاري الرفع...';
+            if (directLinkHint) directLinkHint.classList.add('hidden');
 
             try {
+                // المحاولة الأولى: Catbox (يعطي رابط مباشر ينتهي بصيغة الصورة)
                 const formData = new FormData();
                 formData.append('reqtype', 'fileupload');
                 formData.append('fileToUpload', compressedBlob, cleanName);
 
-                const response = await fetch('https://catbox.moe/user/api.php', {
-                    method: 'POST',
-                    body: formData
-                });
+                let directUrl = '';
+                try {
+                    const response = await fetch('https://catbox.moe/user/api.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    if (response.ok) {
+                        const text = (await response.text()).trim();
+                        if (/^https?:\/\/.+\.(png|jpe?g|webp|gif)$/i.test(text)) {
+                            directUrl = text;
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Catbox blocked or failed:', e);
+                }
 
-                if (!response.ok) throw new Error('فشل الرفع');
+                // المحاولة الثانية: 0x0.st (يعطي رابط مباشر ينتهي بصيغة الصورة)
+                if (!directUrl) {
+                    try {
+                        const fd2 = new FormData();
+                        fd2.append('file', compressedBlob, cleanName);
+                        const res2 = await fetch('https://0x0.st', {
+                            method: 'POST',
+                            body: fd2
+                        });
+                        if (res2.ok) {
+                            const text2 = (await res2.text()).trim();
+                            if (/^https?:\/\/.+\.(png|jpe?g|webp|gif)$/i.test(text2)) {
+                                directUrl = text2;
+                            }
+                        }
+                    } catch (e2) {
+                        console.warn('0x0.st blocked or failed:', e2);
+                    }
+                }
 
-                const url = (await response.text()).trim();
-                if (url && url.startsWith('http')) {
-                    directImageUrl = url;
-                    pngFileNameOutput.value = url;
-                    showToast('تم توليد الرابط المباشر بنجاح! يمكنك نسخه الآن.');
+                if (directUrl) {
+                    directImageUrl = directUrl;
+                    pngFileNameOutput.value = directUrl;
+                    if (directLinkHint) directLinkHint.classList.remove('hidden');
+                    showToast('تم توليد رابط الصورة المباشر بنجاح! يمكنك نسخه الآن.');
                 } else {
-                    throw new Error('استجابة غير صالحة');
+                    throw new Error('لم يتم الحصول على رابط مباشر بسبب قيود المتصفح');
                 }
             } catch (err) {
                 console.error(err);
-                showToast('تعذر الرفع التلقائي بسبب قيود المتصفح (CORS). يمكنك تحميل الصورة ورفعها يدوياً على Postimages أو Imgur.');
+                pngFileNameOutput.value = 'تعذر الرفع التلقائي من المتصفح (CORS). حمّل الصورة وارفعها عبر زر (رفع يدوي Postimages) ثم انسخ Direct link.';
+                showToast('تعذر الرفع التلقائي بسبب قيود المتصفح (CORS). استخدم زر "رفع يدوي (Postimages)" وانسخ Direct link.');
             } finally {
                 uploadLinkBtn.disabled = false;
                 uploadLinkBtn.textContent = 'رفع وتوليد رابط مباشر';
@@ -669,7 +678,7 @@
                         </div>
                         <div class="flex flex-wrap gap-2">
                             <a href="${item.dataUrl}" download="${item.name}" class="flex-1 text-center px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition-colors">تحميل</a>
-                            <button type="button" data-copy-name="${item.directUrl || item.dataUrl}" class="flex-1 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors">نسخ الرابط</button>
+                            <button type="button" data-copy-url="${item.directUrl || ''}" class="flex-1 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors">نسخ الرابط</button>
                             <button type="button" data-delete-id="${item.id}" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold rounded-xl transition-colors">حذف</button>
                         </div>
                     </div>
@@ -677,15 +686,20 @@
                 catalogGrid.appendChild(card);
             });
 
-            catalogGrid.querySelectorAll('[data-copy-name]').forEach((btn) => {
+            catalogGrid.querySelectorAll('[data-copy-url]').forEach((btn) => {
                 btn.addEventListener('click', () => {
+                    const url = btn.getAttribute('data-copy-url');
+                    if (!url) {
+                        showToast('هذه الصورة محفوظة محلياً فقط بدون رابط إنترنت مباشر. اضغط "رفع وتوليد رابط مباشر" قبل حفظها في الكتالوج.');
+                        return;
+                    }
                     const temp = document.createElement('input');
-                    temp.value = btn.getAttribute('data-copy-name');
+                    temp.value = url;
                     document.body.appendChild(temp);
                     temp.select();
                     document.execCommand('copy');
                     document.body.removeChild(temp);
-                    showToast('تم نسخ رابط الصورة بنجاح!');
+                    showToast('تم نسخ رابط الصورة المباشر بنجاح!');
                 });
             });
 
