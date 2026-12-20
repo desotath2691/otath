@@ -173,36 +173,58 @@
             <div class="bg-white rounded-3xl border border-brand-sand p-5 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
                     <div>
-                        <h3 class="text-sm font-bold text-brand-brown">رابط الصورة المباشر (ينتهي بصيغة الصورة)</h3>
-                        <p class="text-xs text-stone-500">للحصول على رابط صورة مباشر ينتهي بـ <span class="font-mono font-bold text-brand-orange">.png</span> أو <span class="font-mono font-bold text-brand-orange">.webp</span> (وليس رابط صفحة ويب)، اضغط على زر الرفع أو استخدم الاستضافة السريعة.</p>
+                        <h3 class="text-sm font-bold text-brand-brown">ربط مباشر مع GitHub (رابط صورة ينتهي بـ .png / .webp / .jpg)</h3>
+                        <p class="text-xs text-stone-500">تُرفع الصورة مباشرة إلى مستودعك على GitHub ويعطيك رابطاً مباشراً فعالاً دائماً بصيغة الصورة.</p>
                     </div>
                     <div class="flex flex-wrap gap-2 shrink-0">
+                        <button id="toggleGithubSettingsBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-stone-100 hover:bg-stone-200 text-brand-brown text-xs font-bold rounded-xl transition-colors border border-stone-200">
+                            <span>إعدادات GitHub</span>
+                        </button>
                         <button id="uploadLinkBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold rounded-xl transition-colors">
-                            <span>رفع وتوليد رابط مباشر</span>
+                            <span>رفع إلى GitHub وتوليد الرابط</span>
                         </button>
                         <button id="copyPngNameBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-brand-brown hover:bg-brand-brownDark text-white text-xs font-bold rounded-xl transition-colors">
                             <span>نسخ رابط الصورة</span>
                         </button>
-                        <a href="https://postimages.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-stone-100 hover:bg-stone-200 text-brand-brown text-xs font-bold rounded-xl transition-colors border border-stone-200">
-                            <span>رفع يدوي (Postimages)</span>
-                        </a>
                     </div>
                 </div>
-                <input id="pngFileNameOutput" type="text" readonly class="w-full bg-brand-cream border border-brand-sand rounded-xl px-3 py-2 text-xs font-mono text-brand-brown" dir="ltr" value="اضغط على (رفع وتوليد رابط مباشر) لاستخراج الرابط...">
+
+                <!-- إعدادات الربط مع GitHub (تُحفظ محلياً في متصفحك فقط) -->
+                <div id="githubSettingsPanel" class="hidden mb-4 p-4 bg-brand-cream rounded-2xl border border-brand-sand space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div>
+                            <label for="ghOwner" class="block text-xs font-bold text-brand-brown mb-1">اسم المستخدم (Username)</label>
+                            <input id="ghOwner" type="text" value="desotath2691" placeholder="desotath2691" dir="ltr" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono">
+                        </div>
+                        <div>
+                            <label for="ghRepo" class="block text-xs font-bold text-brand-brown mb-1">اسم المستودع (Repo)</label>
+                            <input id="ghRepo" type="text" value="otath" placeholder="otath" dir="ltr" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono">
+                        </div>
+                        <div>
+                            <label for="ghBranch" class="block text-xs font-bold text-brand-brown mb-1">الفرع (Branch)</label>
+                            <input id="ghBranch" type="text" value="main" dir="ltr" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono">
+                        </div>
+                        <div>
+                            <label for="ghFolder" class="block text-xs font-bold text-brand-brown mb-1">المجلد (اختياري)</label>
+                            <input id="ghFolder" type="text" placeholder="مثال: products" dir="ltr" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono">
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+                        <div class="flex-1">
+                            <label for="ghToken" class="block text-xs font-bold text-brand-brown mb-1">GitHub Personal Access Token (صلاحية repo أو contents:write)</label>
+                            <input id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxx" dir="ltr" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono">
+                        </div>
+                        <button id="saveGithubSettingsBtn" type="button" class="px-5 py-2 bg-brand-brown hover:bg-brand-brownDark text-white text-xs font-bold rounded-xl transition-colors shrink-0">
+                            حفظ الإعدادات
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-stone-500">تُحفظ هذه البيانات في متصفحك فقط (localStorage) ولا تُرسل لأي جهة غير GitHub API الرسمي.</p>
+                </div>
+
+                <input id="pngFileNameOutput" type="text" readonly class="w-full bg-brand-cream border border-brand-sand rounded-xl px-3 py-2 text-xs font-mono text-brand-brown" dir="ltr" value="اضغط على (رفع إلى GitHub وتوليد الرابط) لاستخراج الرابط المباشر...">
                 <p id="directLinkHint" class="hidden text-xs text-emerald-700 font-semibold mt-2">
-                    ✅ تم التحقق: هذا رابط صورة مباشر ينتهي بصيغة الصورة ويمكن استخدامه في المتجر أو الكتالوج مباشرة.
+                    ✅ تم الرفع إلى GitHub! هذا رابط صورة مباشر ينتهي بصيغة الصورة ويمكن استخدامه في المتجر أو الكتالوج مباشرة.
                 </p>
-            </div>
-                    <div class="flex flex-wrap gap-2 shrink-0">
-                        <button id="uploadLinkBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold rounded-xl transition-colors">
-                            <span>رفع وتوليد رابط مباشر</span>
-                        </button>
-                        <button id="copyPngNameBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-brand-brown hover:bg-brand-brownDark text-white text-xs font-bold rounded-xl transition-colors">
-                            <span>نسخ رابط الصورة</span>
-                        </button>
-                    </div>
-                </div>
-                <input id="pngFileNameOutput" type="text" readonly class="w-full bg-brand-cream border border-brand-sand rounded-xl px-3 py-2 text-xs font-mono text-brand-brown" dir="ltr" value="اضغط على (رفع وتوليد رابط مباشر) لاستخراج الرابط...">
             </div>
 
             <!-- شريط الإحصائيات والمقارنة -->
@@ -255,7 +277,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                 <div>
                     <h2 class="text-xl font-extrabold text-brand-brown">كتالوج الصور المحفوظة</h2>
-                    <p class="text-xs text-stone-500 mt-1">تُحفظ الصور هنا محلياً داخل متصفحك. للحصول على روابط إنترنت عامة فعالة تنتهي بـ <span class="font-mono font-bold text-brand-orange">.png</span>، حمّل الصورة وارفعها على استضافة صور (مثل Imgur أو Postimages).</p>
+                    <p class="text-xs text-stone-500 mt-1">تُحفظ الصور هنا محلياً داخل متصفحك مع روابطها المباشرة إن تم توليدها عبر زر <strong class="text-brand-brown">"رفع وتوليد رابط مباشر"</strong>.</p>
                 </div>
                 <button id="clearCatalogBtn" type="button" class="hidden shrink-0 px-4 py-2 text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition-colors">
                     مسح الكتالوج
@@ -293,15 +315,23 @@
         const copyPngNameBtn = document.getElementById('copyPngNameBtn');
         const uploadLinkBtn = document.getElementById('uploadLinkBtn');
         const directLinkHint = document.getElementById('directLinkHint');
+        const toggleGithubSettingsBtn = document.getElementById('toggleGithubSettingsBtn');
+        const githubSettingsPanel = document.getElementById('githubSettingsPanel');
+        const saveGithubSettingsBtn = document.getElementById('saveGithubSettingsBtn');
+        const ghOwnerInput = document.getElementById('ghOwner');
+        const ghRepoInput = document.getElementById('ghRepo');
+        const ghBranchInput = document.getElementById('ghBranch');
+        const ghFolderInput = document.getElementById('ghFolder');
+        const ghTokenInput = document.getElementById('ghToken');
+        const toast = document.getElementById('toast');
+        const originalPreview = document.getElementById('originalPreview');
+        const compressedPreview = document.getElementById('compressedPreview');
         const originalSizeEl = document.getElementById('originalSize');
         const compressedSizeEl = document.getElementById('compressedSize');
         const savedPercentEl = document.getElementById('savedPercent');
-        const imageDimensionsEl = document.getElementById('imageDimensions');
-        const originalPreview = document.getElementById('originalPreview');
-        const compressedPreview = document.getElementById('compressedPreview');
+        const imageDimensions = document.getElementById('imageDimensions');
         const originalBadge = document.getElementById('originalBadge');
         const compressedBadge = document.getElementById('compressedBadge');
-        const toast = document.getElementById('toast');
 
         let currentFile = null;
         let currentImage = new Image();
@@ -367,6 +397,7 @@
                 originalPreview.src = originalUrl;
                 originalSizeEl.textContent = formatBytes(file.size);
                 originalBadge.textContent = file.type.split('/')[1].toUpperCase();
+                imageDimensions.textContent = `${currentImage.naturalWidth} × ${currentImage.naturalHeight}`;
                 const baseName = file.name.replace(/\.[^/.]+$/, '');
                 pngFileNameOutput.value = 'اضغط على (رفع وتوليد رابط مباشر) لاستخراج الرابط...';
                 directImageUrl = '';
@@ -553,87 +584,169 @@
             showToast('تم بدء تحميل الصورة باسم نظيف وبدون رموز!');
         });
 
-        // دالة رفع الصورة للحصول على رابط مباشر ينتهي بصيغة الصورة فقط (وليس رابط صفحة ويب)
+        // زر ضغط أقل من 5 ميجا
+        auto5MbBtn.addEventListener('click', compressUnder5MB);
+
+        // زر اختيار صورة أخرى
+        resetBtn.addEventListener('click', () => {
+            workspace.classList.add('hidden');
+            dropZone.classList.remove('hidden');
+            fileInput.value = '';
+            currentFile = null;
+            compressedBlob = null;
+            directImageUrl = '';
+        });
+
+        // زر نسخ رابط الصورة المباشر فقط (يمنع نسخ رابط صفحة ويب أو نص عادي)
+        copyPngNameBtn.addEventListener('click', () => {
+            const url = (directImageUrl || pngFileNameOutput.value || '').trim();
+            if (!/^https?:\/\/.+\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(url)) {
+                showToast('لا يوجد رابط صورة مباشر بعد. اضغط "رفع إلى GitHub وتوليد الرابط" أولاً.');
+                return;
+            }
+            const temp = document.createElement('input');
+            temp.value = url;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('تم نسخ رابط الصورة المباشر بنجاح!');
+        });
+
+        // --- إعدادات وربط GitHub API ---
+        const GITHUB_SETTINGS_KEY = 'awtaath_github_settings_v1';
+
+        function loadGithubSettings() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(GITHUB_SETTINGS_KEY) || '{}');
+                ghOwnerInput.value = saved.owner || 'desotath2691';
+                ghRepoInput.value = saved.repo || 'otath';
+                ghBranchInput.value = saved.branch || 'main';
+                ghFolderInput.value = saved.folder || '';
+                ghTokenInput.value = saved.token || '';
+                return saved;
+            } catch {
+                return {};
+            }
+        }
+
+        toggleGithubSettingsBtn.addEventListener('click', () => {
+            githubSettingsPanel.classList.toggle('hidden');
+        });
+
+        saveGithubSettingsBtn.addEventListener('click', () => {
+            const settings = {
+                owner: ghOwnerInput.value.trim(),
+                repo: ghRepoInput.value.trim(),
+                branch: (ghBranchInput.value.trim() || 'main'),
+                folder: ghFolderInput.value.trim().replace(/^\/+|\/+$/g, ''),
+                token: ghTokenInput.value.trim()
+            };
+            if (!settings.owner || !settings.repo || !settings.token) {
+                showToast('الرجاء تعبئة اسم المستخدم واسم المستودع والـ Token.');
+                return;
+            }
+            localStorage.setItem(GITHUB_SETTINGS_KEY, JSON.stringify(settings));
+            githubSettingsPanel.classList.add('hidden');
+            showToast('تم حفظ إعدادات GitHub بنجاح!');
+        });
+
+        // تحويل Blob إلى Base64 صافي (بدون data:image/...;base64,)
+        function blobToBase64(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => {
+                    const result = String(reader.result || '');
+                    const base64 = result.split(',')[1] || '';
+                    resolve(base64);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        // دالة رفع الصورة مباشرة إلى GitHub للحصول على رابط مباشر ينتهي بصيغة الصورة
         uploadLinkBtn.addEventListener('click', async () => {
             if (!compressedBlob || !currentFile) {
                 showToast('الرجاء رفع صورة أولاً.');
                 return;
             }
 
-            const extMap = {
-                'image/webp': 'webp',
-                'image/jpeg': 'jpg',
-                'image/png': 'png'
-            };
-            const ext = extMap[formatSelect.value] || 'png';
-            const cleanName = `awtaath-img-${Date.now()}.${ext}`;
+            const settings = loadGithubSettings();
+            if (!settings.owner || !settings.repo || !settings.token) {
+                githubSettingsPanel.classList.remove('hidden');
+                showToast('أدخل بيانات GitHub (Username, Repo, Token) واضغط "حفظ الإعدادات" أولاً.');
+                return;
+            }
+
+            const cleanName = getCleanFileName(currentFile.name, formatSelect.value);
+            const path = settings.folder ? `${settings.folder}/${cleanName}` : cleanName;
+            const branch = settings.branch || 'main';
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(settings.owner)}/${encodeURIComponent(settings.repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
 
             uploadLinkBtn.disabled = true;
-            uploadLinkBtn.textContent = 'جاري الرفع...';
+            uploadLinkBtn.textContent = 'جاري الرفع إلى GitHub...';
             if (directLinkHint) directLinkHint.classList.add('hidden');
 
             try {
-                // المحاولة الأولى: Catbox (يعطي رابط مباشر ينتهي بصيغة الصورة)
-                const formData = new FormData();
-                formData.append('reqtype', 'fileupload');
-                formData.append('fileToUpload', compressedBlob, cleanName);
+                const base64Content = await blobToBase64(compressedBlob);
 
-                let directUrl = '';
-                try {
-                    const response = await fetch('https://catbox.moe/user/api.php', {
-                        method: 'POST',
-                        body: formData
-                    });
-                    if (response.ok) {
-                        const text = (await response.text()).trim();
-                        if (/^https?:\/\/.+\.(png|jpe?g|webp|gif)$/i.test(text)) {
-                            directUrl = text;
-                        }
+                // التحقق إذا كان الملف موجوداً مسبقاً للحصول على sha (لتحديثه دون خطأ)
+                let sha = undefined;
+                const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+                    headers: {
+                        'Authorization': `Bearer ${settings.token}`,
+                        'Accept': 'application/vnd.github+json'
                     }
-                } catch (e) {
-                    console.warn('Catbox blocked or failed:', e);
+                });
+                if (checkRes.ok) {
+                    const existing = await checkRes.json();
+                    sha = existing.sha;
                 }
 
-                // المحاولة الثانية: 0x0.st (يعطي رابط مباشر ينتهي بصيغة الصورة)
-                if (!directUrl) {
-                    try {
-                        const fd2 = new FormData();
-                        fd2.append('file', compressedBlob, cleanName);
-                        const res2 = await fetch('https://0x0.st', {
-                            method: 'POST',
-                            body: fd2
-                        });
-                        if (res2.ok) {
-                            const text2 = (await res2.text()).trim();
-                            if (/^https?:\/\/.+\.(png|jpe?g|webp|gif)$/i.test(text2)) {
-                                directUrl = text2;
-                            }
-                        }
-                    } catch (e2) {
-                        console.warn('0x0.st blocked or failed:', e2);
-                    }
+                const body = {
+                    message: `Upload ${cleanName}`,
+                    content: base64Content,
+                    branch: branch
+                };
+                if (sha) body.sha = sha;
+
+                const uploadRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${settings.token}`,
+                        'Accept': 'application/vnd.github+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(body)
+                });
+
+                if (!uploadRes.ok) {
+                    const errData = await uploadRes.json().catch(() => ({}));
+                    throw new Error(errData.message || `HTTP ${uploadRes.status}`);
                 }
 
-                if (directUrl) {
-                    directImageUrl = directUrl;
-                    pngFileNameOutput.value = directUrl;
-                    if (directLinkHint) directLinkHint.classList.remove('hidden');
-                    showToast('تم توليد رابط الصورة المباشر بنجاح! يمكنك نسخه الآن.');
-                } else {
-                    throw new Error('لم يتم الحصول على رابط مباشر بسبب قيود المتصفح');
-                }
+                // الرابط المباشر الصافي للصورة على GitHub
+                const rawUrl = `https://raw.githubusercontent.com/${settings.owner}/${settings.repo}/${branch}/${path}`;
+                directImageUrl = rawUrl;
+                pngFileNameOutput.value = rawUrl;
+                if (directLinkHint) directLinkHint.classList.remove('hidden');
+                showToast('تم رفع الصورة إلى GitHub وتوليد الرابط المباشر بنجاح!');
             } catch (err) {
                 console.error(err);
-                pngFileNameOutput.value = 'تعذر الرفع التلقائي من المتصفح (CORS). حمّل الصورة وارفعها عبر زر (رفع يدوي Postimages) ثم انسخ Direct link.';
-                showToast('تعذر الرفع التلقائي بسبب قيود المتصفح (CORS). استخدم زر "رفع يدوي (Postimages)" وانسخ Direct link.');
+                pngFileNameOutput.value = `تعذر الرفع إلى GitHub: ${err.message}`;
+                showToast(`خطأ في الرفع إلى GitHub: ${err.message}`);
             } finally {
                 uploadLinkBtn.disabled = false;
-                uploadLinkBtn.textContent = 'رفع وتوليد رابط مباشر';
+                uploadLinkBtn.textContent = 'رفع إلى GitHub وتوليد الرابط';
             }
         });
 
-        // --- نظام الكتالوج المحلي (localStorage) ---
-        const CATALOG_KEY = 'smart_image_compressor_catalog_v1';
+        // تحميل إعدادات GitHub عند فتح الصفحة
+        loadGithubSettings();
+
+        // --- إدارة الكتالوج المحلي (localStorage) ---
+        const CATALOG_KEY = 'awtaath_image_catalog_v1';
 
         function getCatalog() {
             try {
@@ -647,7 +760,7 @@
             try {
                 localStorage.setItem(CATALOG_KEY, JSON.stringify(items));
             } catch (e) {
-                showToast('مساحة التخزين المحلي للمتصفح ممتلئة. احذف بعض الصور القديمة أو قلل الجودة.');
+                showToast('مساحة التخزين المحلية ممتلئة. احذف بعض الصور من الكتالوج.');
             }
         }
 
@@ -666,20 +779,30 @@
 
             items.forEach((item) => {
                 const card = document.createElement('div');
-                card.className = 'bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col';
+                card.className = 'bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col';
+                const hasDirectUrl = Boolean(item.directUrl && /^https?:\/\//i.test(item.directUrl));
                 card.innerHTML = `
-                    <div class="h-44 bg-slate-50 flex items-center justify-center p-2 border-b border-slate-100">
+                    <div class="h-44 bg-stone-50 flex items-center justify-center p-3 border-b border-brand-sand">
                         <img src="${item.dataUrl}" alt="${item.name}" class="max-h-full max-w-full object-contain rounded-lg">
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                         <div>
-                            <p class="text-sm font-bold text-slate-800 truncate" title="${item.name}">${item.name}</p>
-                            <p class="text-xs text-slate-500 mt-1">${item.size} • ${item.dimensions}</p>
+                            <p class="text-xs font-bold text-brand-brown truncate" dir="ltr" title="${item.name}">${item.name}</p>
+                            <p class="text-[11px] text-stone-500 mt-1">${item.size} • <span dir="ltr">${item.dimensions}</span></p>
+                            <p class="text-[11px] mt-1 font-semibold ${hasDirectUrl ? 'text-emerald-600' : 'text-amber-600'}">
+                                ${hasDirectUrl ? 'رابط مباشر جاهز (GitHub)' : 'محفوظة محلياً فقط'}
+                            </p>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <a href="${item.dataUrl}" download="${item.name}" class="flex-1 text-center px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition-colors">تحميل</a>
-                            <button type="button" data-copy-url="${item.directUrl || ''}" class="flex-1 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors">نسخ الرابط</button>
-                            <button type="button" data-delete-id="${item.id}" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold rounded-xl transition-colors">حذف</button>
+                            <button type="button" data-copy-url="${item.directUrl || ''}" class="flex-1 px-3 py-1.5 bg-brand-brown hover:bg-brand-brownDark text-white text-xs font-bold rounded-lg transition-colors">
+                                نسخ الرابط
+                            </button>
+                            <a href="${item.dataUrl}" download="${item.name}" class="px-3 py-1.5 bg-orange-50 hover:bg-orange-100 text-brand-brown text-xs font-bold rounded-lg border border-orange-200 transition-colors">
+                                تحميل
+                            </a>
+                            <button type="button" data-delete-id="${item.id}" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold rounded-lg border border-rose-200 transition-colors">
+                                حذف
+                            </button>
                         </div>
                     </div>
                 `;
