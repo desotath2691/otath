@@ -87,19 +87,62 @@
                     </div>
                 </div>
                 <div class="border-r border-brand-sand pr-3.5">
-                    <h1 class="text-lg font-extrabold text-brand-brown leading-tight">ضاغط الصور الذكي</h1>
-                    <p class="text-xs text-stone-500">أداة مخصصة لمعالجة وحفظ صور أوتاّث للأثاث</p>
+                    <h1 class="text-lg font-extrabold text-brand-brown leading-tight">أوتاّث للأثاث - الكتالوج</h1>
+                    <p class="text-xs text-stone-500">عرض الصور وروابطها المباشرة</p>
                 </div>
             </div>
-            <span class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-brand-brown border border-amber-200">
-                <span class="w-2 h-2 rounded-full bg-brand-orange"></span>
-                خصوصية تامة: صورك لا تُرفع لأي خادم
-            </span>
+            <button id="toggleAdminBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-brand-brown hover:bg-brand-brownDark text-white shadow-sm transition-colors">
+                <span>🔒 إدارة الكتالوج</span>
+            </button>
         </div>
     </header>
 
+    <!-- نافذة رمز الدخول لإدارة الكتالوج -->
+    <div id="pinModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-brand-sand shadow-2xl max-w-sm w-full p-6 space-y-4">
+            <div class="text-center">
+                <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-orange-50 text-brand-orange flex items-center justify-center text-xl">
+                    🔒
+                </div>
+                <h3 class="text-lg font-extrabold text-brand-brown">دخول إدارة الكتالوج</h3>
+                <p class="text-xs text-stone-500 mt-1">أدخل رمز الدخول للوصول إلى رفع الصور وإعدادات المستودع والتحكم.</p>
+            </div>
+            <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل الرمز (الافتراضي: 1234)" class="w-full bg-brand-cream border border-stone-300 rounded-xl px-4 py-3 text-center text-sm font-bold tracking-widest focus:outline-none focus:border-brand-orange">
+            <p id="pinError" class="hidden text-xs text-rose-600 font-bold text-center">رمز الدخول غير صحيح، حاول مرة أخرى.</p>
+            <div class="flex gap-2">
+                <button id="pinCancelBtn" type="button" class="flex-1 px-4 py-2.5 text-xs font-bold text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-xl transition-colors">
+                    إلغاء
+                </button>
+                <button id="pinSubmitBtn" type="button" class="flex-1 px-4 py-2.5 text-xs font-bold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-xl transition-colors">
+                    دخول
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- المحتوى الرئيسي -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- لوحة إدارة الكتالوج (تظهر فقط بعد إدخال رمز الدخول) -->
+        <div id="adminPanel" class="hidden mb-10 space-y-6">
+            <div class="bg-white rounded-3xl border border-brand-sand p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base font-extrabold text-brand-brown">لوحة إدارة الكتالوج</h2>
+                    <p class="text-xs text-stone-500">يمكنك هنا رفع الصور وضغطها وحفظها في الكتالوج والتحكم برمز الدخول.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <input id="newPinInput" type="password" placeholder="رمز جديد..." class="w-28 bg-brand-cream border border-stone-300 rounded-xl px-3 py-2 text-xs text-center">
+                    <button id="savePinBtn" type="button" class="px-3.5 py-2 text-xs font-bold bg-stone-100 hover:bg-stone-200 text-brand-brown rounded-xl border border-stone-200 transition-colors">
+                        تغيير الرمز
+                    </button>
+                    <button id="clearCatalogBtn" type="button" class="hidden px-3.5 py-2 text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-xl border border-amber-200 transition-colors">
+                        مسح الكتالوج
+                    </button>
+                    <button id="lockAdminBtn" type="button" class="px-3.5 py-2 text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl border border-rose-200 transition-colors">
+                        قفل الإدارة
+                    </button>
+                </div>
+            </div>
 
         <!-- منطقة رفع الصور -->
         <div id="dropZone" class="bg-white border-2 border-dashed border-stone-300 rounded-3xl p-8 sm:p-12 text-center transition-all duration-200 hover:border-brand-orange hover:bg-orange-50/40 cursor-pointer shadow-sm">
@@ -271,21 +314,22 @@
             </div>
 
         </div>
+        </div><!-- نهاية لوحة الإدارة -->
 
         <!-- قسم الكتالوج (تُحفظ فيه الصور محلياً داخل المتصفح) -->
-        <section id="catalogSection" class="mt-12">
+        <section id="catalogSection">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                 <div>
-                    <h2 class="text-xl font-extrabold text-brand-brown">كتالوج الصور المحفوظة</h2>
-                    <p class="text-xs text-stone-500 mt-1">تُحفظ الصور هنا محلياً داخل متصفحك مع روابطها المباشرة إن تم توليدها عبر زر <strong class="text-brand-brown">"رفع وتوليد رابط مباشر"</strong>.</p>
+                    <h2 class="text-xl font-extrabold text-brand-brown">كتالوج الصور</h2>
+                    <p class="text-xs text-stone-500 mt-1">عرض صور المنتجات مع إمكانية نسخ الرابط المباشر لكل صورة.</p>
                 </div>
-                <button id="clearCatalogBtn" type="button" class="hidden shrink-0 px-4 py-2 text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition-colors">
-                    مسح الكتالوج
-                </button>
+                <span id="catalogCountBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-brand-brown border border-orange-200 self-start sm:self-auto">
+                    0 صورة
+                </span>
             </div>
 
-            <div id="catalogEmpty" class="bg-white border border-dashed border-stone-300 rounded-3xl p-8 text-center text-sm text-stone-500">
-                لا توجد صور محفوظة في الكتالوج حتى الآن. ارفع صورة واضغط على <strong class="text-brand-brown">"حفظ في الكتالوج"</strong>.
+            <div id="catalogEmpty" class="bg-white border border-dashed border-stone-300 rounded-3xl p-10 text-center text-sm text-stone-500">
+                لا توجد صور معروضة في الكتالوج حالياً. يمكن للمسؤول إضافة الصور عبر زر <strong class="text-brand-brown">"إدارة الكتالوج"</strong> بالأعلى.
             </div>
 
             <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -311,6 +355,10 @@
         const catalogGrid = document.getElementById('catalogGrid');
         const catalogEmpty = document.getElementById('catalogEmpty');
         const clearCatalogBtn = document.getElementById('clearCatalogBtn');
+        const toggleAdminBtn = document.getElementById('toggleAdminBtn');
+        const toggleAdminLabel = document.getElementById('toggleAdminLabel');
+        const adminPanel = document.getElementById('adminPanel');
+        const catalogCountBadge = document.getElementById('catalogCountBadge');
         const pngFileNameOutput = document.getElementById('pngFileNameOutput');
         const copyPngNameBtn = document.getElementById('copyPngNameBtn');
         const uploadLinkBtn = document.getElementById('uploadLinkBtn');
@@ -318,6 +366,14 @@
         const toggleGithubSettingsBtn = document.getElementById('toggleGithubSettingsBtn');
         const githubSettingsPanel = document.getElementById('githubSettingsPanel');
         const saveGithubSettingsBtn = document.getElementById('saveGithubSettingsBtn');
+        const pinModal = document.getElementById('pinModal');
+        const pinInput = document.getElementById('pinInput');
+        const pinError = document.getElementById('pinError');
+        const pinCancelBtn = document.getElementById('pinCancelBtn');
+        const pinSubmitBtn = document.getElementById('pinSubmitBtn');
+        const newPinInput = document.getElementById('newPinInput');
+        const savePinBtn = document.getElementById('savePinBtn');
+        const lockAdminBtn = document.getElementById('lockAdminBtn');
         const ghOwnerInput = document.getElementById('ghOwner');
         const ghRepoInput = document.getElementById('ghRepo');
         const ghBranchInput = document.getElementById('ghBranch');
@@ -745,6 +801,72 @@
         // تحميل إعدادات GitHub عند فتح الصفحة
         loadGithubSettings();
 
+        // --- نظام رمز الدخول لإدارة الكتالوج ---
+        const ADMIN_PIN_KEY = 'awtaath_admin_pin_v1';
+        let isAdminUnlocked = false;
+
+        function getAdminPin() {
+            return localStorage.getItem(ADMIN_PIN_KEY) || '1234';
+        }
+
+        function openPinModal() {
+            pinInput.value = '';
+            pinError.classList.add('hidden');
+            pinModal.classList.remove('hidden');
+            setTimeout(() => pinInput.focus(), 50);
+        }
+
+        function closePinModal() {
+            pinModal.classList.add('hidden');
+        }
+
+        function unlockAdmin() {
+            if (pinInput.value.trim() === getAdminPin()) {
+                isAdminUnlocked = true;
+                adminPanel.classList.remove('hidden');
+                toggleAdminBtn.innerHTML = '<span>إخفاء الإدارة</span>';
+                closePinModal();
+                renderCatalog();
+                showToast('تم فتح لوحة إدارة الكتالوج.');
+            } else {
+                pinError.classList.remove('hidden');
+            }
+        }
+
+        function lockAdmin() {
+            isAdminUnlocked = false;
+            adminPanel.classList.add('hidden');
+            toggleAdminBtn.innerHTML = '<span>🔒 إدارة الكتالوج</span>';
+            renderCatalog();
+            showToast('تم قفل لوحة الإدارة.');
+        }
+
+        toggleAdminBtn.addEventListener('click', () => {
+            if (isAdminUnlocked) {
+                lockAdmin();
+            } else {
+                openPinModal();
+            }
+        });
+
+        pinCancelBtn.addEventListener('click', closePinModal);
+        pinSubmitBtn.addEventListener('click', unlockAdmin);
+        pinInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') unlockAdmin();
+        });
+        lockAdminBtn.addEventListener('click', lockAdmin);
+
+        savePinBtn.addEventListener('click', () => {
+            const newPin = newPinInput.value.trim();
+            if (newPin.length < 4) {
+                showToast('الرجاء إدخال رمز من 4 أرقام أو أحرف على الأقل.');
+                return;
+            }
+            localStorage.setItem(ADMIN_PIN_KEY, newPin);
+            newPinInput.value = '';
+            showToast('تم تحديث رمز الدخول بنجاح!');
+        });
+
         // --- إدارة الكتالوج المحلي (localStorage) ---
         const CATALOG_KEY = 'awtaath_image_catalog_v1';
 
@@ -767,6 +889,9 @@
         function renderCatalog() {
             const items = getCatalog();
             catalogGrid.innerHTML = '';
+            if (catalogCountBadge) {
+                catalogCountBadge.textContent = `${items.length} صورة`;
+            }
 
             if (items.length === 0) {
                 catalogEmpty.classList.remove('hidden');
@@ -775,7 +900,7 @@
             }
 
             catalogEmpty.classList.add('hidden');
-            clearCatalogBtn.classList.remove('hidden');
+            clearCatalogBtn.classList.toggle('hidden', !isAdminUnlocked);
 
             items.forEach((item) => {
                 const card = document.createElement('div');
@@ -797,12 +922,14 @@
                             <button type="button" data-copy-url="${item.directUrl || ''}" class="flex-1 px-3 py-1.5 bg-brand-brown hover:bg-brand-brownDark text-white text-xs font-bold rounded-lg transition-colors">
                                 نسخ الرابط
                             </button>
+                            ${isAdminUnlocked ? `
                             <a href="${item.dataUrl}" download="${item.name}" class="px-3 py-1.5 bg-orange-50 hover:bg-orange-100 text-brand-brown text-xs font-bold rounded-lg border border-orange-200 transition-colors">
                                 تحميل
                             </a>
                             <button type="button" data-delete-id="${item.id}" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold rounded-lg border border-rose-200 transition-colors">
                                 حذف
                             </button>
+                            ` : ''}
                         </div>
                     </div>
                 `;
