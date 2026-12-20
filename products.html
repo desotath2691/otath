@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصتي الخاصة لرفع صور المنتجات</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+        }
+        .drop-zone--over {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-600 text-white p-2.5 rounded-xl shadow-sm">
+                    <i data-lucide="image" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900">استوديو المنتجات الخاص</h1>
+                    <p class="text-xs text-slate-500">استضافة خاصة 100% • روابط مباشرة • جودة أصلية</p>
+                </div>
+            </div>
+
+            <!-- مؤشر المساحة التخزينية (5 جيجا) -->
+            <div class="bg-slate-100 px-4 py-2 rounded-xl border border-slate-200 flex items-center gap-4 w-full sm:w-auto">
+                <div class="flex-1 sm:w-48">
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                        <span class="text-slate-600">المساحة المستخدمة</span>
+                        <span class="text-blue-600" id="storageText">0 MB / 5 GB</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                        <div id="storageBar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="openSetupModal()" class="text-xs bg-slate-800 hover:bg-slate-900 text-white px-3 py-2 rounded-lg font-medium transition flex items-center gap-1.5 shrink-0">
+                    <i data-lucide="server" class="w-3.5 h-3.5"></i>
+                    <span>ربط الاستضافة</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-8">
+
+        <!-- تنبيه توضيحي -->
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 flex items-start gap-3">
+            <i data-lucide="shield-check" class="w-6 h-6 text-blue-600 shrink-0 mt-0.5"></i>
+            <div class="text-sm text-blue-900">
+                <p class="font-bold mb-1">هذه الواجهة مصممة لتكون لوحة التحكم الخاصة بك!</p>
+                <p class="text-blue-800 leading-relaxed">
+                    يمكنك تجربة رفع الصور الآن لمعاينة كيفية استخراج الروابط المباشرة (التي تنتهي بـ <code class="bg-blue-100 px-1.5 py-0.5 rounded font-mono text-xs">.png</code> أو <code class="bg-blue-100 px-1.5 py-0.5 rounded font-mono text-xs">.jpg</code>). ولجعل الروابط تعمل على الإنترنت بشكل دائم وبمساحة <strong>10 جيجابايت مجاناً</strong>، اضغط على زر <strong>"ربط الاستضافة"</strong> بالأعلى لربطها بحساب Cloudflare R2 أو أي استضافة خاصة بك.
+                </p>
+            </div>
+        </div>
+
+        <!-- منطقة رفع الصور -->
+        <div id="dropZone" class="bg-white border-2 border-dashed border-slate-300 rounded-2xl p-8 sm:p-12 text-center transition-all cursor-pointer hover:border-blue-500 hover:bg-slate-50/50">
+            <input type="file" id="fileInput" class="hidden" multiple accept="image/png, image/jpeg, image/webp, image/gif">
+            
+            <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="upload-cloud" class="w-8 h-8"></i>
+            </div>
+            <h2 class="text-lg font-bold text-slate-800 mb-2">اسحب صور منتجاتك وأفلتها هنا، أو اضغط للاختيار</h2>
+            <p class="text-sm text-slate-500 mb-6">يدعم PNG, JPG, WEBP • يحافظ على الدقة الأصلية بنسبة 100% دون ضغط يفسد الجودة</p>
+            
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-600">
+                <label class="flex items-center gap-2 bg-slate-100 px-3 py-2 rounded-lg cursor-pointer">
+                    <input type="checkbox" id="keepOriginalName" class="rounded text-blue-600 focus:ring-blue-500" checked>
+                    <span>الحفاظ على اسم المنتج في الرابط</span>
+                </label>
+                <div class="flex items-center gap-2 bg-slate-100 px-3 py-2 rounded-lg">
+                    <span>نطاق الرابط المخصص:</span>
+                    <input type="text" id="customDomain" value="https://img.mystore.com" class="bg-white border border-slate-300 rounded px-2 py-0.5 text-left font-mono text-slate-700 w-44 focus:outline-none focus:border-blue-500" dir="ltr">
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم الصور المرفوعة -->
+        <div id="gallerySection" class="hidden space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <i data-lucide="layers" class="w-5 h-5 text-blue-600"></i>
+                    <span>صور المنتجات المرفوعة (<span id="imageCount">0</span>)</span>
+                </h3>
+                <button onclick="clearAll()" class="text-xs text-red-600 hover:text-red-700 font-medium flex items-center gap-1">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    <span>مسح القائمة</span>
+                </button>
+            </div>
+
+            <!-- شبكة الصور -->
+            <div id="imagesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- ستضاف البطاقات هنا برمجياً -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- نافذة شرح الربط الفعلي للاستضافة -->
+    <div id="setupModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="hard-drive" class="w-5 h-5 text-blue-600"></i>
+                    <span>كيف تحصل على مساحة 10 جيجا مجانية وروابط تنتهي بـ .png؟</span>
+                </h3>
+                <button onclick="closeSetupModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+                <p>لأن مواقع الرفع المجانية تعرض إعلانات مزعجة، أفضل حل احترافي ومجاني لأصحاب المتاجر هو استخدام <strong>Cloudflare R2</strong> أو <strong>GitHub + jsDelivr</strong>. إليك أسهل طريقتين:</p>
+                
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                    <h4 class="font-bold text-slate-900 text-base">الخيار الأول (الأكثر احترافية): Cloudflare R2</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>يعطيك <strong>10 جيجابايت مجاناً</strong> كل شهر، وسرعة صاروخية عالمية.</li>
+                        <li>بدون أي إعلانات أو صور خارجية (مساحة معزولة لك وحدك).</li>
+                        <li>يعطيك رابطاً مباشراً ينتهي بصيغة الصورة تماماً مثل: <br><code class="bg-white px-2 py-0.5 rounded border text-xs font-mono text-blue-600 block mt-1" dir="ltr">https://pub-xxxx.r2.dev/product-1.png</code></li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                    <h4 class="font-bold text-slate-900 text-base">الخيار الثاني (الأسهل بدون بطاقة بنكية): GitHub + CDN</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>أنشئ حساباً مجانياً في موقع <strong>GitHub.com</strong> وأنشئ مستودعاً (Repository) باسم <code class="text-xs font-mono bg-white px-1 border">my-products</code>.</li>
+                        <li>ارفع صور منتجاتك داخله مباشرة.</li>
+                        <li>استبدل رابط الصورة ليصبح عبر شبكة التوزيع السريعة jsDelivr بهذا الشكل: <br><code class="bg-white px-2 py-0.5 rounded border text-xs font-mono text-emerald-600 block mt-1" dir="ltr">https://cdn.jsdelivr.net/gh/اسم-حسابك/my-products/shirt.png</code></li>
+                        <li>النتيجة: رابط مباشر ينتهي بـ <code class="font-mono">.png</code> أو <code class="font-mono">.jpg</code>، مجاني مدى الحياة، وبدون أي إعلانات!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeSetupModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-xl font-medium transition">
+                    فهمت، شكراً لك
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار النسخ -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastMsg">تم نسخ الرابط المباشر بنجاح!</span>
+    </div>
+
+    <script>
+        // تهيئة الأيقونات
+        lucide.createIcons();
+
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const gallerySection = document.getElementById('gallerySection');
+        const imagesGrid = document.getElementById('imagesGrid');
+        const imageCountEl = document.getElementById('imageCount');
+        const storageText = document.getElementById('storageText');
+        const storageBar = document.getElementById('storageBar');
+        const customDomainInput = document.getElementById('customDomain');
+        const keepOriginalNameCheckbox = document.getElementById('keepOriginalName');
+
+        let uploadedFiles = [];
+        const MAX_STORAGE_BYTES = 5 * 1024 * 1024 * 1024; // 5 GB
+
+        // أحداث السحب والإفلات
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drop-zone--over');
+        });
+
+        ['dragleave', 'dragend'].forEach(type => {
+            dropZone.addEventListener(type, () => {
+                dropZone.classList.remove('drop-zone--over');
+            });
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drop-zone--over');
+            if (e.dataTransfer.files.length) {
+                handleFiles(e.dataTransfer.files);
+            }
+        });
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length) {
+                handleFiles(fileInput.files);
+            }
+        });
+
+        // تحديث الروابط عند تغيير النطاق
+        customDomainInput.addEventListener('input', renderGallery);
+
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                if (!file.type.startsWith('image/')) {
+                    showToast('يرجى اختيار ملفات صور فقط!');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    // استخراج الامتداد الأصلي للصورة (png, jpg, etc)
+                    const ext = file.name.split('.').pop().toLowerCase();
+                    const cleanName = file.name.replace(/\.[^/.]+$/, "").replace(/[^a-zA-Z0-9-_]/g, '-');
+                    const randomId = Math.random().toString(36).substring(2, 8);
+                    
+                    const finalFileName = keepOriginalNameCheckbox.checked && cleanName.length > 0
+                        ? `${cleanName}.${ext}`
+                        : `prod-${randomId}.${ext}`;
+
+                    // الحصول على أبعاد الصورة
+                    const img = new Image();
+                    img.onload = () => {
+                        uploadedFiles.unshift({
+                            id: Date.now() + Math.random(),
+                            name: file.name,
+                            finalFileName: finalFileName,
+                            size: file.size,
+                            dimensions: `${img.width} × ${img.height}`,
+                            previewUrl: e.target.result,
+                            ext: ext
+                        });
+                        updateStorageUI();
+                        renderGallery();
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+            fileInput.value = '';
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function updateStorageUI() {
+            const totalBytes = uploadedFiles.reduce((acc, item) => acc + item.size, 0);
+            const percentage = Math.min((totalBytes / MAX_STORAGE_BYTES) * 100, 100);
+            
+            storageText.textContent = `${formatBytes(totalBytes)} / 5 GB`;
+            storageBar.style.width = `${Math.max(percentage, totalBytes > 0 ? 1 : 0)}%`;
+        }
+
+        function renderGallery() {
+            if (uploadedFiles.length === 0) {
+                gallerySection.classList.add('hidden');
+                return;
+            }
+
+            gallerySection.classList.remove('hidden');
+            imageCountEl.textContent = uploadedFiles.length;
+            
+            let domain = customDomainInput.value.trim();
+            if (domain.endsWith('/')) domain = domain.slice(0, -1);
+
+            imagesGrid.innerHTML = uploadedFiles.map(file => {
+                const directLink = `${domain}/${file.finalFileName}`;
+                const htmlCode = `<img src="${directLink}" alt="${file.name}" />`;
+
+                return `
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row gap-4 items-center">
+                    <!-- معاينة الصورة -->
+                    <div class="w-full sm:w-28 h-28 bg-slate-100 rounded-xl overflow-hidden shrink-0 border border-slate-200 flex items-center justify-center relative group">
+                        <img src="${file.previewUrl}" alt="${file.name}" class="max-w-full max-h-full object-contain">
+                        <span class="absolute bottom-1 right-1 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded uppercase font-mono">
+                            ${file.ext}
+                        </span>
+                    </div>
+
+                    <!-- تفاصيل وروابط الصورة -->
+                    <div class="flex-1 w-full space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-slate-800 text-sm truncate max-w-[200px]" title="${file.name}">${file.name}</h4>
+                            <span class="text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md font-mono">
+                                ${file.dimensions} • ${formatBytes(file.size)}
+                            </span>
+                        </div>
+
+                        <!-- الرابط المباشر -->
+                        <div>
+                            <label class="text-[11px] font-semibold text-slate-500 block mb-1">الرابط المباشر (ينتهي بصيغة الصورة):</label>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" readonly value="${directLink}" dir="ltr" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-mono text-blue-700 focus:outline-none">
+                                <button onclick="copyText('${directLink}')" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg text-xs font-medium transition shrink-0 flex items-center gap-1">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>نسخ</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- كود HTML للمتاجر -->
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" readonly value='${htmlCode}' dir="ltr" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-[11px] font-mono text-slate-600 focus:outline-none">
+                                <button onclick="copyText('${htmlCode.replace(/'/g, "\\'")}')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-2.5 py-1 rounded-lg text-[11px] font-medium transition shrink-0">
+                                    HTML
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function copyText(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('تم نسخ الرابط المباشر بنجاح!');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = message;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
+
+        function clearAll() {
+            uploadedFiles = [];
+            updateStorageUI();
+            renderGallery();
+        }
+
+        function openSetupModal() {
+            const modal = document.getElementById('setupModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSetupModal() {
+            const modal = document.getElementById('setupModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
