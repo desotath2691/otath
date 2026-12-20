@@ -1,385 +1,402 @@
-<title>أوتاّث للأثاث - ضاغط الصور الذكي</title>
-    <!-- تحميل مكتبة Tailwind CSS للتصميم المتجاوب والحديث -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أوتاّث للأثاث | كتالوج الصور وأداة الضغط</title>
+    <!-- تحميل Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            brown: '#3F2E28',
-                            brownDark: '#2D201B',
-                            orange: '#F29120',
-                            orangeHover: '#D97C12',
-                            cream: '#FAF7F4',
-                            sand: '#EFE9E1'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- تحميل خط Cairo من Google Fonts لدعم اللغة العربية بشكل أنيق -->
+    <!-- خط عربي أنيق -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Cairo', sans-serif;
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FAF7F4;
+            color: #3F2E28;
         }
-        /* تخصيص شريط التمرير (Slider) */
-        input[type="range"] {
-            -webkit-appearance: none;
-            appearance: none;
-            background: transparent;
-            cursor: pointer;
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
         }
-        input[type="range"]::-webkit-slider-runnable-track {
-            background: #E7DFD5;
-            height: 0.5rem;
+        ::-webkit-scrollbar-track {
+            background: #F3EDE6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBBBA9;
             border-radius: 9999px;
         }
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            margin-top: -6px;
-            background-color: #F29120;
-            height: 1.25rem;
-            width: 1.25rem;
-            border-radius: 9999px;
-            border: 3px solid #ffffff;
-            box-shadow: 0 2px 6px rgba(242, 145, 32, 0.45);
-            transition: transform 0.15s ease;
-        }
-        input[type="range"]::-webkit-slider-thumb:hover {
-            transform: scale(1.15);
-        }
-        .drop-zone-active {
-            border-color: #F29120 !important;
-            background-color: #FFF7ED !important;
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F29120;
         }
     </style>
 </head>
-<body class="bg-brand-cream text-brand-brown min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col selection:bg-[#F29120]/20 selection:text-[#3F2E28]">
 
-    <!-- الرأس -->
-    <header class="bg-white/95 backdrop-blur border-b border-brand-sand sticky top-0 z-20 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-3.5">
-                <!-- شعار أوتاّث للأثاث -->
-                <div class="h-14 flex items-center">
-                    <img src="Untitled design - 1_2.png" alt="شعار أوتاّث للأثاث" class="h-12 w-auto object-contain rounded-lg" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                    <!-- بديل SVG كامل لشعار أوتاّث للأثاث في حال عدم وجود ملف الصورة في نفس المجلد -->
-                    <div class="hidden h-12 flex items-center">
-                        <svg viewBox="0 0 260 90" class="h-12 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار أوتاّث للأثاث">
-                            <!-- حرف الألف (برتقالي) بتصميم الفانوس -->
-                            <g fill="none" stroke="#F29120" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="195" y="25" width="32" height="40" rx="14"/>
-                                <line x1="205" y1="25" x2="205" y2="65"/>
-                                <line x1="217" y1="25" x2="217" y2="65"/>
-                                <path d="M204 18 h14 M211 18 c-5-2 -5-9 2-9 c4 0 5 3 2 5"/>
-                            </g>
-                            <!-- كلمة أوتاّث (بني داكن) -->
-                            <text x="184" y="58" text-anchor="end" fill="#3F2E28" font-family="Cairo, sans-serif" font-weight="800" font-size="44">وتاث</text>
-                            <!-- كلمة للأثاث (بني داكن) -->
-                            <text x="227" y="82" text-anchor="end" fill="#3F2E28" font-family="Cairo, sans-serif" font-weight="700" font-size="14" letter-spacing="4">للأثــــــــاث</text>
-                        </svg>
-                    </div>
+    <!-- رأس الصفحة -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-[#EAE0D5] sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+            <!-- الشعار والهوية -->
+            <div class="flex items-center gap-3">
+                <img
+                    src="Untitled design - 1_2.png"
+                    alt="شعار أوتاّث للأثاث"
+                    class="h-12 w-auto object-contain rounded-lg"
+                    onerror="this.style.display='none'; document.getElementById('svgLogoFallback').classList.remove('hidden');"
+                >
+                <!-- بديل SVG كامل لشعار أوتاّث للأثاث -->
+                <div id="svgLogoFallback" class="hidden flex items-center gap-2">
+                    <svg class="h-11 w-auto" viewBox="0 0 220 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="أوتاّث للأثاث">
+                        <!-- زخرفة حرف الألف / الفانوس بالبرتقالي -->
+                        <path d="M185 10C181 10 178 13 178 17C178 21 185 23 185 23C185 23 192 21 192 17C192 13 189 10 185 10Z" fill="#F29120"/>
+                        <rect x="174" y="25" width="22" height="30" rx="11" stroke="#F29120" stroke-width="4.5" fill="none"/>
+                        <line x1="185" y1="25" x2="185" y2="55" stroke="#F29120" stroke-width="3.5"/>
+                        <!-- كلمة أوتاّث -->
+                        <text x="164" y="45" text-anchor="end" font-family="Tajawal, sans-serif" font-weight="800" font-size="34" fill="#3F2E28">وتاّث</text>
+                        <text x="162" y="63" text-anchor="end" font-family="Tajawal, sans-serif" font-weight="500" font-size="13" fill="#6E5A50">لـــلأثــــــــاث</text>
+                    </svg>
                 </div>
-                <div class="border-r border-brand-sand pr-3.5">
-                    <h1 class="text-lg font-extrabold text-brand-brown leading-tight">أوتاّث للأثاث - الكتالوج</h1>
-                    <p class="text-xs text-stone-500">عرض الصور وروابطها المباشرة</p>
+
+                <div class="hidden sm:block border-r border-[#EAE0D5] pr-3">
+                    <h1 class="text-lg font-extrabold text-[#3F2E28] leading-tight">أوتاّث للأثاث - الكتالوج</h1>
+                    <p class="text-xs text-[#7D6B62]">عرض الصور وروابطها المباشرة</p>
                 </div>
             </div>
-            <button id="toggleAdminBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-brand-brown hover:bg-brand-brownDark text-white shadow-sm transition-colors">
-                <span>🔒 إدارة الكتالوج</span>
+
+            <!-- زر إدارة الكتالوج -->
+            <button
+                id="toggleAdminBtn"
+                type="button"
+                class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#3F2E28] hover:bg-[#523C34] text-white text-sm font-bold shadow-md hover:shadow-lg transition active:scale-95"
+            >
+                <span>إدارة الكتالوج</span>
+                <span aria-hidden="true">🔒</span>
             </button>
         </div>
     </header>
 
-    <!-- نافذة رمز الدخول لإدارة الكتالوج -->
-    <div id="pinModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl border border-brand-sand shadow-2xl max-w-sm w-full p-6 space-y-4">
-            <div class="text-center">
-                <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-orange-50 text-brand-orange flex items-center justify-center text-xl">
-                    🔒
-                </div>
-                <h3 class="text-lg font-extrabold text-brand-brown">دخول إدارة الكتالوج</h3>
-                <p class="text-xs text-stone-500 mt-1">أدخل رمز الدخول للوصول إلى رفع الصور وإعدادات المستودع والتحكم.</p>
-            </div>
-            <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل الرمز (الافتراضي: 1234)" class="w-full bg-brand-cream border border-stone-300 rounded-xl px-4 py-3 text-center text-sm font-bold tracking-widest focus:outline-none focus:border-brand-orange">
-            <p id="pinError" class="hidden text-xs text-rose-600 font-bold text-center">رمز الدخول غير صحيح، حاول مرة أخرى.</p>
-            <div class="flex gap-2">
-                <button id="pinCancelBtn" type="button" class="flex-1 px-4 py-2.5 text-xs font-bold text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-xl transition-colors">
-                    إلغاء
-                </button>
-                <button id="pinSubmitBtn" type="button" class="flex-1 px-4 py-2.5 text-xs font-bold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-xl transition-colors">
-                    دخول
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- المحتوى الرئيسي -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
 
-        <!-- لوحة إدارة الكتالوج (تظهر فقط بعد إدخال رمز الدخول) -->
-        <div id="adminPanel" class="hidden mb-10 space-y-6">
-            <div class="bg-white rounded-3xl border border-brand-sand p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- ================= لوحة الإدارة (مخفية افتراضياً ومحمية برمز PIN) ================= -->
+        <section id="adminPanel" class="hidden bg-white rounded-3xl border border-[#EAE0D5] shadow-lg overflow-hidden">
+            <!-- شريط رأس لوحة الإدارة -->
+            <div class="bg-[#3F2E28] text-white px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-base font-extrabold text-brand-brown">لوحة إدارة الكتالوج</h2>
-                    <p class="text-xs text-stone-500">يمكنك هنا رفع الصور وضغطها وحفظها في الكتالوج والتحكم برمز الدخول.</p>
+                    <h2 class="text-lg font-extrabold flex items-center gap-2">
+                        <span>⚙️</span>
+                        <span>لوحة إدارة الكتالوج والرفع</span>
+                    </h2>
+                    <p class="text-xs text-[#E8DCD2] mt-0.5">ضغط الصور بأعلى جودة ورفعها مباشرة إلى مستودع GitHub</p>
                 </div>
+
                 <div class="flex flex-wrap items-center gap-2">
-                    <input id="newPinInput" type="password" placeholder="رمز جديد..." class="w-28 bg-brand-cream border border-stone-300 rounded-xl px-3 py-2 text-xs text-center">
-                    <button id="savePinBtn" type="button" class="px-3.5 py-2 text-xs font-bold bg-stone-100 hover:bg-stone-200 text-brand-brown rounded-xl border border-stone-200 transition-colors">
-                        تغيير الرمز
+                    <!-- تغيير رمز الدخول -->
+                    <div class="flex items-center bg-white/10 rounded-xl p-1 gap-1">
+                        <input
+                            id="newPinInput"
+                            type="password"
+                            inputmode="numeric"
+                            placeholder="رمز جديد..."
+                            class="w-24 bg-transparent text-white placeholder:text-white/60 text-xs px-2 py-1 focus:outline-none"
+                        >
+                        <button
+                            id="savePinBtn"
+                            type="button"
+                            class="px-2.5 py-1 rounded-lg bg-[#F29120] hover:bg-[#d97e16] text-white text-xs font-bold transition"
+                        >
+                            تغيير الرمز
+                        </button>
+                    </div>
+
+                    <button
+                        id="clearCatalogBtn"
+                        type="button"
+                        class="hidden px-3 py-1.5 rounded-xl bg-red-500/90 hover:bg-red-600 text-white text-xs font-bold transition"
+                    >
+                        مسح الكتالوج المحلي
                     </button>
-                    <button id="clearCatalogBtn" type="button" class="hidden px-3.5 py-2 text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-xl border border-amber-200 transition-colors">
-                        مسح الكتالوج
-                    </button>
-                    <button id="lockAdminBtn" type="button" class="px-3.5 py-2 text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl border border-rose-200 transition-colors">
+
+                    <button
+                        id="lockAdminBtn"
+                        type="button"
+                        class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition"
+                    >
                         قفل الإدارة
                     </button>
                 </div>
             </div>
 
-        <!-- منطقة رفع الصور -->
-        <div id="dropZone" class="bg-white border-2 border-dashed border-stone-300 rounded-3xl p-8 sm:p-12 text-center transition-all duration-200 hover:border-brand-orange hover:bg-orange-50/40 cursor-pointer shadow-sm">
-            <input type="file" id="fileInput" accept="image/png, image/jpeg, image/webp" class="hidden">
-            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-orange-50 text-brand-orange flex items-center justify-center">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
-                </svg>
-            </div>
-            <h2 class="text-xl font-bold text-brand-brown mb-2">اسحب وأفلت الصورة هنا، أو اضغط للاختيار</h2>
-            <p class="text-sm text-stone-500 mb-6">يدعم صيغ PNG, JPG, WebP — نقوم بضغطها بذكاء دون التأثير الملحوظ على الجودة</p>
-            <button type="button" class="inline-flex items-center gap-2 px-7 py-3 bg-brand-brown hover:bg-brand-brownDark text-white font-semibold rounded-xl shadow-md transition-colors">
-                <span>اختر صورة من جهازك</span>
-            </button>
-        </div>
-
-        <!-- مساحة العمل (تظهر بعد اختيار صورة) -->
-        <div id="workspace" class="hidden mt-8 space-y-6">
-
-            <!-- شريط التحكم والإعدادات -->
-            <div class="bg-white rounded-3xl border border-brand-sand p-5 sm:p-6 shadow-sm">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-                    
-                    <!-- التحكم في الجودة -->
-                    <div>
-                        <div class="flex justify-between items-center mb-2">
-                            <label for="qualityRange" class="text-sm font-bold text-brand-brown">مستوى الجودة البصرية</label>
-                            <span id="qualityValue" class="text-sm font-bold text-brand-orange bg-orange-50 px-2.5 py-0.5 rounded-lg">90%</span>
-                        </div>
-                        <input type="range" id="qualityRange" min="40" max="100" value="90" class="w-full">
-                        <div class="flex justify-between text-xs text-stone-400 mt-1">
-                            <span>ضغط أعلى</span>
-                            <span>متوازن (90% موصى به)</span>
-                            <span>أقصى دقة</span>
-                        </div>
-                    </div>
-
-                    <!-- اختيار صيغة الحفظ -->
-                    <div>
-                        <label for="formatSelect" class="block text-sm font-bold text-brand-brown mb-2">صيغة التصدير (لأفضل ضغط)</label>
-                        <select id="formatSelect" class="w-full bg-brand-cream border border-stone-300 text-brand-brown text-sm rounded-xl focus:ring-brand-orange focus:border-brand-orange block p-2.5 font-medium">
-                            <option value="image/png" selected>PNG (ينتهي بصيغة .png - جودة عالية)</option>
-                            <option value="image/webp">WebP (الأفضل: حجم أصغر جداً بنفس الجودة)</option>
-                            <option value="image/jpeg">JPEG (مناسب للصور الفوتوغرافية)</option>
-                        </select>
-                    </div>
-
-                    <!-- أزرار الإجراءات -->
-                    <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 md:justify-end">
-                        <button id="auto5MbBtn" type="button" class="px-4 py-3 text-sm font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition-colors">
-                            ضغط أقل من 5 ميجا
-                        </button>
-                        <button id="saveToCatalogBtn" type="button" class="px-4 py-3 text-sm font-bold text-brand-brown bg-orange-50 hover:bg-orange-100 border border-orange-200 rounded-xl transition-colors">
-                            حفظ في الكتالوج
-                        </button>
-                        <button id="resetBtn" type="button" class="px-4 py-3 text-sm font-semibold text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-xl transition-colors">
-                            صورة أخرى
-                        </button>
-                        <button id="downloadBtn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-bold rounded-xl shadow-md shadow-orange-200 transition-colors">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            <div class="p-5 sm:p-6 space-y-6">
+                <!-- إعدادات GitHub -->
+                <div class="bg-[#FAF7F4] rounded-2xl border border-[#EAE0D5] p-4">
+                    <button
+                        id="toggleGithubSettingsBtn"
+                        type="button"
+                        class="w-full flex items-center justify-between text-right font-bold text-[#3F2E28]"
+                    >
+                        <span class="flex items-center gap-2 text-sm sm:text-base">
+                            <svg class="w-5 h-5 text-[#3F2E28]" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z"/>
                             </svg>
-                            <span>تحميل الصورة المضغوطة</span>
-                        </button>
-                    </div>
+                            <span>إعدادات الربط مع GitHub (desotath2691/otath)</span>
+                        </span>
+                        <span id="githubSettingsArrow" class="text-xs text-[#7D6B62]">إظهار / إخفاء</span>
+                    </button>
 
-                </div>
-            </div>
-
-            <!-- قسم روابط الصورة بصيغة PNG -->
-            <div class="bg-white rounded-3xl border border-brand-sand p-5 shadow-sm">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-                    <div>
-                        <h3 class="text-sm font-bold text-brand-brown">ربط مباشر مع GitHub (رابط صورة ينتهي بـ .png / .webp / .jpg)</h3>
-                        <p class="text-xs text-stone-500">تُرفع الصورة مباشرة إلى مستودعك على GitHub ويعطيك رابطاً مباشراً فعالاً دائماً بصيغة الصورة.</p>
-                    </div>
-                    <div class="flex flex-wrap gap-2 shrink-0">
-                        <button id="toggleGithubSettingsBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-stone-100 hover:bg-stone-200 text-brand-brown text-xs font-bold rounded-xl transition-colors border border-stone-200">
-                            <span>إعدادات GitHub</span>
-                        </button>
-                        <button id="uploadLinkBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold rounded-xl transition-colors">
-                            <span>رفع إلى GitHub وتوليد الرابط</span>
-                        </button>
-                        <button id="copyPngNameBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-brand-brown hover:bg-brand-brownDark text-white text-xs font-bold rounded-xl transition-colors">
-                            <span>نسخ رابط الصورة</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- إعدادات الربط مع GitHub (تُحفظ محلياً في متصفحك فقط) -->
-                <div id="githubSettingsPanel" class="hidden mb-4 p-4 bg-brand-cream rounded-2xl border border-brand-sand space-y-3">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div id="githubSettingsPanel" class="hidden mt-4 pt-4 border-t border-[#EAE0D5] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         <div>
-                            <label for="ghOwner" class="block text-xs font-bold text-brand-brown mb-1">اسم المستخدم (Username)</label>
-                            <input id="ghOwner" type="text" value="desotath2691" placeholder="desotath2691" dir="ltr" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono">
+                            <label class="block text-xs font-bold text-[#6E5A50] mb-1">اسم المستخدم (Username)</label>
+                            <input id="ghOwner" type="text" value="desotath2691" class="w-full rounded-xl border border-[#D8CBBF] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#F29120]" dir="ltr">
                         </div>
                         <div>
-                            <label for="ghRepo" class="block text-xs font-bold text-brand-brown mb-1">اسم المستودع (Repo)</label>
-                            <input id="ghRepo" type="text" value="otath" placeholder="otath" dir="ltr" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono">
+                            <label class="block text-xs font-bold text-[#6E5A50] mb-1">اسم المستودع (Repo)</label>
+                            <input id="ghRepo" type="text" value="otath" class="w-full rounded-xl border border-[#D8CBBF] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#F29120]" dir="ltr">
                         </div>
                         <div>
-                            <label for="ghBranch" class="block text-xs font-bold text-brand-brown mb-1">الفرع (Branch)</label>
-                            <input id="ghBranch" type="text" value="main" dir="ltr" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono">
+                            <label class="block text-xs font-bold text-[#6E5A50] mb-1">الفرع (Branch)</label>
+                            <input id="ghBranch" type="text" value="main" class="w-full rounded-xl border border-[#D8CBBF] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#F29120]" dir="ltr">
                         </div>
                         <div>
-                            <label for="ghFolder" class="block text-xs font-bold text-brand-brown mb-1">المجلد (اختياري)</label>
-                            <input id="ghFolder" type="text" placeholder="مثال: products" dir="ltr" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono">
+                            <label class="block text-xs font-bold text-[#6E5A50] mb-1">المجلد (اختياري)</label>
+                            <input id="ghFolder" type="text" placeholder="مثال: products" class="w-full rounded-xl border border-[#D8CBBF] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#F29120]" dir="ltr">
+                        </div>
+                        <div class="sm:col-span-2 lg:col-span-3">
+                            <label class="block text-xs font-bold text-[#6E5A50] mb-1">GitHub Personal Access Token (يبدأ بـ ghp_)</label>
+                            <input id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full rounded-xl border border-[#D8CBBF] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#F29120]" dir="ltr">
+                        </div>
+                        <div class="flex items-end">
+                            <button id="saveGithubSettingsBtn" type="button" class="w-full rounded-xl bg-[#3F2E28] hover:bg-[#523C34] text-white font-bold text-sm py-2 px-4 transition">
+                                حفظ الإعدادات
+                            </button>
                         </div>
                     </div>
-                    <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
-                        <div class="flex-1">
-                            <label for="ghToken" class="block text-xs font-bold text-brand-brown mb-1">GitHub Personal Access Token (صلاحية repo أو contents:write)</label>
-                            <input id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxx" dir="ltr" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono">
+                </div>
+
+                <!-- منطقة رفع الصورة -->
+                <div
+                    id="dropZone"
+                    class="border-2 border-dashed border-[#D8CBBF] hover:border-[#F29120] bg-[#FAF7F4]/60 hover:bg-[#F29120]/5 rounded-3xl p-8 sm:p-10 text-center cursor-pointer transition group"
+                >
+                    <input type="file" id="fileInput" accept="image/*" class="hidden">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#F29120]/15 text-[#F29120] flex items-center justify-center group-hover:scale-105 transition">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-[#3F2E28]">اسحب وأفلت صورة المنتج هنا أو اضغط للاختيار</h3>
+                    <p class="text-sm text-[#7D6B62] mt-1">تدعم PNG, JPG, WEBP — يتم الحفاظ على الأبعاد الأصلية 100%</p>
+                </div>
+
+                <!-- مساحة العمل بعد اختيار الصورة -->
+                <div id="workspace" class="hidden space-y-6">
+                    <!-- شريط الإعدادات والتحكم -->
+                    <div class="bg-[#FAF7F4] rounded-2xl border border-[#EAE0D5] p-4 sm:p-5 space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                            <!-- صيغة التصدير -->
+                            <div>
+                                <label class="block text-xs font-bold text-[#6E5A50] mb-1.5">صيغة الصورة</label>
+                                <select id="formatSelect" class="w-full rounded-xl border border-[#D8CBBF] bg-white px-3 py-2 text-sm font-bold text-[#3F2E28] focus:outline-none focus:ring-2 focus:ring-[#F29120]">
+                                    <option value="image/png" selected>PNG (افتراضي - جودة عالية)</option>
+                                    <option value="image/webp">WebP (أصغر حجم مع جودة ممتازة)</option>
+                                    <option value="image/jpeg">JPEG (مناسب للصور الفوتوغرافية)</option>
+                                </select>
+                            </div>
+
+                            <!-- الجودة -->
+                            <div>
+                                <div class="flex items-center justify-between text-xs font-bold text-[#6E5A50] mb-1.5">
+                                    <span>مستوى الجودة</span>
+                                    <span id="qualityValue" class="text-[#F29120]">90%</span>
+                                </div>
+                                <input id="qualitySlider" type="range" min="10" max="100" value="90" class="w-full accent-[#F29120] cursor-pointer">
+                            </div>
+
+                            <!-- أزرار سريعة -->
+                            <div class="flex flex-wrap gap-2 md:justify-end">
+                                <button id="autoUnder5MbBtn" type="button" class="flex-1 md:flex-none px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow transition">
+                                    ⚡ ضغط أقل من 5 ميجا
+                                </button>
+                                <button id="resetBtn" type="button" class="px-4 py-2 rounded-xl bg-white border border-[#D8CBBF] hover:bg-[#F3EDE6] text-[#3F2E28] text-xs sm:text-sm font-bold transition">
+                                    صورة أخرى
+                                </button>
+                            </div>
                         </div>
-                        <button id="saveGithubSettingsBtn" type="button" class="px-5 py-2 bg-brand-brown hover:bg-brand-brownDark text-white text-xs font-bold rounded-xl transition-colors shrink-0">
-                            حفظ الإعدادات
-                        </button>
-                    </div>
-                    <p class="text-[11px] text-stone-500">تُحفظ هذه البيانات في متصفحك فقط (localStorage) ولا تُرسل لأي جهة غير GitHub API الرسمي.</p>
-                </div>
 
-                <input id="pngFileNameOutput" type="text" readonly class="w-full bg-brand-cream border border-brand-sand rounded-xl px-3 py-2 text-xs font-mono text-brand-brown" dir="ltr" value="اضغط على (رفع إلى GitHub وتوليد الرابط) لاستخراج الرابط المباشر...">
-                <p id="directLinkHint" class="hidden text-xs text-emerald-700 font-semibold mt-2">
-                    ✅ تم الرفع إلى GitHub! هذا رابط صورة مباشر ينتهي بصيغة الصورة ويمكن استخدامه في المتجر أو الكتالوج مباشرة.
-                </p>
+                        <!-- رابط الصورة المباشر -->
+                        <div class="pt-4 border-t border-[#EAE0D5] space-y-2">
+                            <label class="block text-xs font-bold text-[#6E5A50]">الرابط المباشر للصورة (أو اسم الملف النظيف بصيغة الصورة)</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input
+                                    id="directLinkInput"
+                                    type="text"
+                                    placeholder="سيظهر هنا الرابط المباشر بعد الرفع إلى GitHub..."
+                                    dir="ltr"
+                                    class="flex-1 rounded-xl border border-[#D8CBBF] bg-white px-3 py-2 text-xs sm:text-sm text-[#3F2E28] focus:outline-none focus:ring-2 focus:ring-[#F29120]"
+                                >
+                                <button id="uploadGithubBtn" type="button" class="px-4 py-2 rounded-xl bg-[#F29120] hover:bg-[#d97e16] text-white text-xs sm:text-sm font-bold shadow transition whitespace-nowrap">
+                                    رفع إلى GitHub وتوليد الرابط
+                                </button>
+                                <button id="copyLinkBtn" type="button" class="px-4 py-2 rounded-xl bg-[#3F2E28] hover:bg-[#523C34] text-white text-xs sm:text-sm font-bold transition whitespace-nowrap">
+                                    نسخ رابط الصورة
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- أزرار الحفظ والتحميل -->
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button id="saveToCatalogBtn" type="button" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-[#3F2E28] hover:bg-[#523C34] text-white text-sm font-bold shadow transition">
+                                💾 حفظ في الكتالوج
+                            </button>
+                            <button id="downloadBtn" type="button" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-white border border-[#3F2E28] hover:bg-[#F3EDE6] text-[#3F2E28] text-sm font-bold transition">
+                                ⬇ تحميل الصورة المضغوطة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- شريط الإحصائيات -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="bg-[#FAF7F4] rounded-2xl p-3.5 border border-[#EAE0D5] text-center">
+                            <p class="text-xs text-[#7D6B62]">الحجم الأصلي</p>
+                            <p id="originalSize" class="text-base font-extrabold text-[#3F2E28] mt-0.5">-</p>
+                        </div>
+                        <div class="bg-[#FAF7F4] rounded-2xl p-3.5 border border-[#EAE0D5] text-center">
+                            <p class="text-xs text-[#7D6B62]">الحجم بعد الضغط</p>
+                            <p id="compressedSize" class="text-base font-extrabold text-[#F29120] mt-0.5">-</p>
+                        </div>
+                        <div class="bg-[#FAF7F4] rounded-2xl p-3.5 border border-[#EAE0D5] text-center">
+                            <p class="text-xs text-[#7D6B62]">نسبة التوفير</p>
+                            <p id="savedPercent" class="text-base font-extrabold text-emerald-600 mt-0.5">-</p>
+                        </div>
+                        <div class="bg-[#FAF7F4] rounded-2xl p-3.5 border border-[#EAE0D5] text-center">
+                            <p class="text-xs text-[#7D6B62]">الأبعاد</p>
+                            <p id="imageDimensions" class="text-base font-extrabold text-[#3F2E28] mt-0.5" dir="ltr">-</p>
+                        </div>
+                    </div>
+
+                    <!-- مقارنة الصورتين -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-2xl border border-[#EAE0D5] p-3 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-[#3F2E28]">الصورة الأصلية</span>
+                                <span id="originalBadge" class="text-[11px] bg-[#F3EDE6] text-[#6E5A50] px-2 py-0.5 rounded-full font-bold">-</span>
+                            </div>
+                            <div class="aspect-video bg-[#FAF7F4] rounded-xl overflow-hidden flex items-center justify-center border border-[#EAE0D5]">
+                                <img id="originalPreview" alt="معاينة الأصلية" class="max-w-full max-h-full object-contain">
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-[#F29120]/40 p-3 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-[#3F2E28]">الصورة بعد الضغط</span>
+                                <span id="compressedBadge" class="text-[11px] bg-[#F29120]/15 text-[#F29120] px-2 py-0.5 rounded-full font-bold">-</span>
+                            </div>
+                            <div class="aspect-video bg-[#FAF7F4] rounded-xl overflow-hidden flex items-center justify-center border border-[#EAE0D5]">
+                                <img id="compressedPreview" alt="معاينة المضغوطة" class="max-w-full max-h-full object-contain">
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <!-- شريط الإحصائيات والمقارنة -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="bg-white rounded-2xl border border-brand-sand p-4 text-center shadow-sm">
-                    <p class="text-xs text-stone-500 mb-1">الحجم الأصلي</p>
-                    <p id="originalSize" class="text-lg sm:text-xl font-bold text-brand-brown">-</p>
-                </div>
-                <div class="bg-white rounded-2xl border border-brand-sand p-4 text-center shadow-sm">
-                    <p class="text-xs text-stone-500 mb-1">الحجم بعد الضغط</p>
-                    <p id="compressedSize" class="text-lg sm:text-xl font-bold text-brand-orange">-</p>
-                </div>
-                <div class="bg-white rounded-2xl border border-brand-sand p-4 text-center shadow-sm">
-                    <p class="text-xs text-stone-500 mb-1">نسبة التوفير</p>
-                    <p id="savedPercent" class="text-lg sm:text-xl font-bold text-emerald-600">-</p>
-                </div>
-                <div class="bg-white rounded-2xl border border-brand-sand p-4 text-center shadow-sm">
-                    <p class="text-xs text-stone-500 mb-1">الأبعاد (محفوظة 100%)</p>
-                    <p id="imageDimensions" class="text-lg sm:text-xl font-bold text-brand-brown" dir="ltr">-</p>
-                </div>
-            </div>
-
-            <!-- معاينة الصورة قبل وبعد الضغط -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-white rounded-3xl border border-brand-sand overflow-hidden shadow-sm">
-                    <div class="px-5 py-3 border-b border-brand-sand flex items-center justify-between bg-brand-cream/60">
-                        <span class="text-sm font-bold text-brand-brown">الصورة الأصلية</span>
-                        <span id="originalBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-stone-200 text-stone-700">-</span>
-                    </div>
-                    <div class="p-4 flex items-center justify-center bg-stone-50 min-h-[260px] max-h-[420px]">
-                        <img id="originalPreview" alt="الصورة الأصلية" class="max-h-[380px] max-w-full object-contain rounded-xl">
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-3xl border border-brand-sand overflow-hidden shadow-sm">
-                    <div class="px-5 py-3 border-b border-brand-sand flex items-center justify-between bg-orange-50/70">
-                        <span class="text-sm font-bold text-brand-brown">الصورة بعد الضغط</span>
-                        <span id="compressedBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-brand-orange/20 text-brand-brown">-</span>
-                    </div>
-                    <div class="p-4 flex items-center justify-center bg-stone-50 min-h-[260px] max-h-[420px]">
-                        <img id="compressedPreview" alt="الصورة بعد الضغط" class="max-h-[380px] max-w-full object-contain rounded-xl">
-                    </div>
-                </div>
-            </div>
-
-        </div>
-        </div><!-- نهاية لوحة الإدارة -->
-
-        <!-- قسم الكتالوج (تُحفظ فيه الصور محلياً داخل المتصفح) -->
-        <section id="catalogSection">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <!-- ================= قسم الكتالوج العام للزوار ================= -->
+        <section class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-xl font-extrabold text-brand-brown">كتالوج الصور</h2>
-                    <p class="text-xs text-stone-500 mt-1">عرض صور المنتجات مع إمكانية نسخ الرابط المباشر لكل صورة.</p>
+                    <h2 class="text-2xl font-extrabold text-[#3F2E28]">كتالوج الصور</h2>
+                    <p class="text-sm text-[#7D6B62] mt-0.5">عرض صور المنتجات مع إمكانية نسخ الرابط المباشر لكل صورة.</p>
                 </div>
-                <span id="catalogCountBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-brand-brown border border-orange-200 self-start sm:self-auto">
+                <span id="catalogCountBadge" class="px-3.5 py-1.5 rounded-full bg-[#F29120]/15 text-[#F29120] text-sm font-extrabold">
                     0 صورة
                 </span>
             </div>
 
-            <div id="catalogEmpty" class="bg-white border border-dashed border-stone-300 rounded-3xl p-10 text-center text-sm text-stone-500">
-                لا توجد صور معروضة في الكتالوج حالياً. يمكن للمسؤول إضافة الصور عبر زر <strong class="text-brand-brown">"إدارة الكتالوج"</strong> بالأعلى.
+            <!-- حالة الكتالوج الفارغ -->
+            <div id="catalogEmpty" class="bg-white rounded-3xl border-2 border-dashed border-[#EAE0D5] py-14 px-6 text-center text-[#7D6B62]">
+                لا توجد صور معروضة في الكتالوج حالياً. يمكن للمسؤول إضافة الصور عبر زر <strong class="text-[#3F2E28]">"إدارة الكتالوج"</strong> بالأعلى.
             </div>
 
+            <!-- شبكة عرض الصور -->
             <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </section>
     </main>
 
-    <!-- رسالة تنبيه مخصصة (بديل alert) -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-brand-brown text-white px-5 py-3 rounded-xl shadow-lg text-sm font-medium opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    <!-- نافذة إدخال رمز الدخول (PIN) -->
+    <div id="pinModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-[#EAE0D5] shadow-2xl w-full max-w-sm p-6 space-y-4">
+            <div class="text-center">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-[#3F2E28] text-[#F29120] flex items-center justify-center text-xl mb-3">
+                    🔒
+                </div>
+                <h3 class="text-lg font-extrabold text-[#3F2E28]">دخول إدارة الكتالوج</h3>
+                <p class="text-xs text-[#7D6B62] mt-1">أدخل رمز الدخول (PIN) لفتح لوحة الإدارة</p>
+            </div>
+            <input
+                id="pinInput"
+                type="password"
+                inputmode="numeric"
+                placeholder="أدخل الرمز (الافتراضي: 1234)"
+                class="w-full text-center tracking-widest font-bold text-lg rounded-xl border border-[#D8CBBF] bg-[#FAF7F4] px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#F29120]"
+            >
+            <div class="flex gap-2">
+                <button id="pinSubmitBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-[#3F2E28] hover:bg-[#523C34] text-white font-bold text-sm transition">
+                    دخول
+                </button>
+                <button id="pinCancelBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-[#F3EDE6] hover:bg-[#E8DDD0] text-[#3F2E28] font-bold text-sm transition">
+                    إلغاء
+                </button>
+            </div>
+        </div>
     </div>
 
+    <!-- إشعار منبثق (Toast) -->
+    <div
+        id="toast"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#3F2E28] text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-bold opacity-0 pointer-events-none transition-all duration-300"
+    ></div>
+
     <script>
-        // عناصر الواجهة
+        // --- مراجع عناصر الواجهة ---
+        const toggleAdminBtn = document.getElementById('toggleAdminBtn');
+        const adminPanel = document.getElementById('adminPanel');
+        const lockAdminBtn = document.getElementById('lockAdminBtn');
+        const newPinInput = document.getElementById('newPinInput');
+        const savePinBtn = document.getElementById('savePinBtn');
+        const clearCatalogBtn = document.getElementById('clearCatalogBtn');
+
+        const pinModal = document.getElementById('pinModal');
+        const pinInput = document.getElementById('pinInput');
+        const pinSubmitBtn = document.getElementById('pinSubmitBtn');
+        const pinCancelBtn = document.getElementById('pinCancelBtn');
+
+        const toggleGithubSettingsBtn = document.getElementById('toggleGithubSettingsBtn');
+        const githubSettingsPanel = document.getElementById('githubSettingsPanel');
+        const ghOwner = document.getElementById('ghOwner');
+        const ghRepo = document.getElementById('ghRepo');
+        const ghBranch = document.getElementById('ghBranch');
+        const ghFolder = document.getElementById('ghFolder');
+        const ghToken = document.getElementById('ghToken');
+        const saveGithubSettingsBtn = document.getElementById('saveGithubSettingsBtn');
+
         const dropZone = document.getElementById('dropZone');
         const fileInput = document.getElementById('fileInput');
         const workspace = document.getElementById('workspace');
-        const qualityRange = document.getElementById('qualityRange');
-        const qualityValue = document.getElementById('qualityValue');
+
         const formatSelect = document.getElementById('formatSelect');
-        const downloadBtn = document.getElementById('downloadBtn');
+        const qualitySlider = document.getElementById('qualitySlider');
+        const qualityValue = document.getElementById('qualityValue');
+        const autoUnder5MbBtn = document.getElementById('autoUnder5MbBtn');
         const resetBtn = document.getElementById('resetBtn');
-        const auto5MbBtn = document.getElementById('auto5MbBtn');
+
+        const directLinkInput = document.getElementById('directLinkInput');
+        const uploadGithubBtn = document.getElementById('uploadGithubBtn');
+        const copyLinkBtn = document.getElementById('copyLinkBtn');
         const saveToCatalogBtn = document.getElementById('saveToCatalogBtn');
-        const catalogGrid = document.getElementById('catalogGrid');
-        const catalogEmpty = document.getElementById('catalogEmpty');
-        const clearCatalogBtn = document.getElementById('clearCatalogBtn');
-        const toggleAdminBtn = document.getElementById('toggleAdminBtn');
-        const toggleAdminLabel = document.getElementById('toggleAdminLabel');
-        const adminPanel = document.getElementById('adminPanel');
-        const catalogCountBadge = document.getElementById('catalogCountBadge');
-        const pngFileNameOutput = document.getElementById('pngFileNameOutput');
-        const copyPngNameBtn = document.getElementById('copyPngNameBtn');
-        const uploadLinkBtn = document.getElementById('uploadLinkBtn');
-        const directLinkHint = document.getElementById('directLinkHint');
-        const toggleGithubSettingsBtn = document.getElementById('toggleGithubSettingsBtn');
-        const githubSettingsPanel = document.getElementById('githubSettingsPanel');
-        const saveGithubSettingsBtn = document.getElementById('saveGithubSettingsBtn');
-        const pinModal = document.getElementById('pinModal');
-        const pinInput = document.getElementById('pinInput');
-        const pinError = document.getElementById('pinError');
-        const pinCancelBtn = document.getElementById('pinCancelBtn');
-        const pinSubmitBtn = document.getElementById('pinSubmitBtn');
-        const newPinInput = document.getElementById('newPinInput');
-        const savePinBtn = document.getElementById('savePinBtn');
-        const lockAdminBtn = document.getElementById('lockAdminBtn');
-        const ghOwnerInput = document.getElementById('ghOwner');
-        const ghRepoInput = document.getElementById('ghRepo');
-        const ghBranchInput = document.getElementById('ghBranch');
-        const ghFolderInput = document.getElementById('ghFolder');
-        const ghTokenInput = document.getElementById('ghToken');
-        const toast = document.getElementById('toast');
+        const downloadBtn = document.getElementById('downloadBtn');
+
         const originalPreview = document.getElementById('originalPreview');
         const compressedPreview = document.getElementById('compressedPreview');
         const originalSizeEl = document.getElementById('originalSize');
@@ -389,487 +406,384 @@
         const originalBadge = document.getElementById('originalBadge');
         const compressedBadge = document.getElementById('compressedBadge');
 
+        const catalogGrid = document.getElementById('catalogGrid');
+        const catalogEmpty = document.getElementById('catalogEmpty');
+        const catalogCountBadge = document.getElementById('catalogCountBadge');
+        const toast = document.getElementById('toast');
+
+        // --- متغيرات الحالة ---
+        const PIN_KEY = 'awtaath_admin_pin_v1';
+        const GH_SETTINGS_KEY = 'awtaath_github_settings_v1';
+        const CATALOG_KEY = 'awtaath_image_catalog_v1';
+
+        let isAdminUnlocked = false;
         let currentFile = null;
         let currentImage = new Image();
         let compressedBlob = null;
-        let compressedUrl = null;
-        let originalUrl = null;
-        let directImageUrl = '';
+        let compressedObjectUrl = null;
+        let githubCatalogItems = [];
+        let toastTimer = null;
 
-        // دالة إظهار الإشعارات
-        function showToast(message) {
+        // --- دوال مساعدة ---
+        function showToast(message, isError = false) {
             toast.textContent = message;
-            toast.classList.remove('opacity-0', 'pointer-events-none');
-            setTimeout(() => {
+            toast.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl shadow-xl text-sm font-bold transition-all duration-300 ${
+                isError ? 'bg-red-600 text-white' : 'bg-[#3F2E28] text-white'
+            } opacity-100`;
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
                 toast.classList.add('opacity-0', 'pointer-events-none');
             }, 3000);
         }
 
-        // تنسيق حجم الملف بوحدات مفهومة (KB / MB)
         function formatBytes(bytes) {
-            if (bytes === 0) return '0 B';
+            if (!bytes || bytes === 0) return '0 B';
             const k = 1024;
             const sizes = ['B', 'KB', 'MB', 'GB'];
             const i = Math.floor(Math.log(bytes) / Math.log(k));
             return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
         }
 
-        // تنظيف اسم الملف من الحروف العربية والرموز حتى لا يتحول الرابط إلى %D8%...
-        function getCleanFileName(originalName, format) {
-            const extMap = {
-                'image/webp': 'webp',
-                'image/jpeg': 'jpg',
-                'image/png': 'png'
-            };
-            const ext = extMap[format] || 'png';
-            const base = originalName.replace(/\.[^/.]+$/, '');
-            // الاحتفاظ بالحروف الإنجليزية والأرقام والشرطات فقط
-            let cleanBase = base
+        function getExtensionFromMime(mime) {
+            if (mime === 'image/png') return 'png';
+            if (mime === 'image/webp') return 'webp';
+            return 'jpg';
+        }
+
+        // تحويل اسم الصورة العربية أو التي تحتوي على مسافات إلى اسم إنجليزي نظيف
+        function getCleanFileName(originalName, mime) {
+            const ext = getExtensionFromMime(mime);
+            const base = (originalName || '').replace(/\.[^/.]+$/, '');
+            const ascii = base
                 .toLowerCase()
-                .replace(/[^a-z0-9]+/g, '-')
-                .replace(/^-+|-+$/g, '');
-
-            // إذا كان الاسم عربياً بالكامل، نولّد اسماً نظيفاً ومختصراً باللغة الإنجليزية
-            if (!cleanBase || cleanBase.length < 3) {
-                cleanBase = `awtaath-img-${Date.now().toString().slice(-6)}`;
-            }
-            return `${cleanBase}.${ext}`;
+                .replace(/[^a-z0-9-_]+/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, '');
+            const stamp = Date.now().toString().slice(-6);
+            return ascii ? `${ascii}-${stamp}.${ext}` : `awtaath-img-${stamp}.${ext}`;
         }
 
-        // معالجة الملف المختار
-        function handleFile(file) {
-            if (!file || !file.type.startsWith('image/')) {
-                showToast('الرجاء اختيار ملف صورة صالح (PNG, JPG, WebP)');
-                return;
-            }
-
-            currentFile = file;
-
-            if (originalUrl) URL.revokeObjectURL(originalUrl);
-            originalUrl = URL.createObjectURL(file);
-
-            currentImage = new Image();
-            currentImage.onload = () => {
-                originalPreview.src = originalUrl;
-                originalSizeEl.textContent = formatBytes(file.size);
-                originalBadge.textContent = file.type.split('/')[1].toUpperCase();
-                imageDimensions.textContent = `${currentImage.naturalWidth} × ${currentImage.naturalHeight}`;
-                const baseName = file.name.replace(/\.[^/.]+$/, '');
-                pngFileNameOutput.value = 'اضغط على (رفع وتوليد رابط مباشر) لاستخراج الرابط...';
-                directImageUrl = '';
-                if (directLinkHint) directLinkHint.classList.add('hidden');
-
-                dropZone.classList.add('hidden');
-                workspace.classList.remove('hidden');
-
-                compressImage();
-            };
-            currentImage.onerror = () => {
-                showToast('حدث خطأ أثناء قراءة الصورة.');
-            };
-            currentImage.src = originalUrl;
-        }
-
-        // دالة ضغط الصورة باستخدام Canvas
-        function compressImage() {
-            if (!currentImage || !currentImage.naturalWidth) return;
-
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
             try {
-                const canvas = document.createElement('canvas');
-                const ctx = canvas.getContext('2d');
-
-                // الحفاظ على الأبعاد الأصلية 100% لضمان عدم فقدان الدقة
-                canvas.width = currentImage.naturalWidth;
-                canvas.height = currentImage.naturalHeight;
-
-                const format = formatSelect.value;
-                const quality = parseInt(qualityRange.value, 10) / 100;
-
-                // في حال التحويل إلى JPEG، نضع خلفية بيضاء للصور الشفافة
-                if (format === 'image/jpeg') {
-                    ctx.fillStyle = '#FFFFFF';
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
-                }
-
-                // رسم الصورة بأعلى جودة استيفاء
-                ctx.imageSmoothingEnabled = true;
-                ctx.imageSmoothingQuality = 'high';
-                ctx.drawImage(currentImage, 0, 0, canvas.width, canvas.height);
-
-                canvas.toBlob((blob) => {
-                    if (!blob) {
-                        showToast('تعذر ضغط الصورة بهذه الصيغة.');
-                        return;
-                    }
-
-                    compressedBlob = blob;
-                    if (compressedUrl) URL.revokeObjectURL(compressedUrl);
-                    compressedUrl = URL.createObjectURL(blob);
-
-                    compressedPreview.src = compressedUrl;
-                    compressedSizeEl.textContent = formatBytes(blob.size);
-                    compressedBadge.textContent = format.split('/')[1].toUpperCase();
-
-                    const diff = currentFile.size - blob.size;
-                    const percent = ((diff / currentFile.size) * 100).toFixed(1);
-
-                    if (diff > 0) {
-                        savedPercentEl.textContent = `-${percent}%`;
-                        savedPercentEl.className = 'text-lg sm:text-xl font-bold text-emerald-600';
-                    } else {
-                        savedPercentEl.textContent = `+${Math.abs(percent)}%`;
-                        savedPercentEl.className = 'text-lg sm:text-xl font-bold text-amber-600';
-                    }
-                }, format, quality);
-            } catch (error) {
-                console.error(error);
-                showToast('حدث خطأ أثناء عملية الضغط.');
-            }
-        }
-
-        // دالة الضغط التلقائي للوصول إلى حجم أقل من 5 ميجابايت بأعلى جودة ممكنة
-        async function compressUnder5MB() {
-            if (!currentImage || !currentImage.naturalWidth) return;
-
-            const MAX_SIZE = 5 * 1024 * 1024; // 5 ميجابايت بالبايت
-            let format = formatSelect.value;
-
-            // صيغة PNG لا تدعم الضغط بالـ Quality في المتصفح، لذا نحولها إلى WebP تلقائياً
-            if (format === 'image/png') {
-                format = 'image/webp';
-                formatSelect.value = 'image/webp';
-            }
-
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = currentImage.naturalWidth;
-            canvas.height = currentImage.naturalHeight;
-
-            if (format === 'image/jpeg') {
-                ctx.fillStyle = '#FFFFFF';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-            }
-            ctx.imageSmoothingEnabled = true;
-            ctx.imageSmoothingQuality = 'high';
-            ctx.drawImage(currentImage, 0, 0, canvas.width, canvas.height);
-
-            // البحث عن أعلى جودة تعطي حجماً أقل من 5 ميجابايت
-            let quality = 95;
-            let bestBlob = null;
-
-            auto5MbBtn.disabled = true;
-            auto5MbBtn.textContent = 'جاري الضغط...';
-
-            while (quality >= 40) {
-                bestBlob = await new Promise((resolve) => canvas.toBlob(resolve, format, quality / 100));
-                if (bestBlob && bestBlob.size < MAX_SIZE) {
-                    break;
-                }
-                quality -= 5;
-            }
-
-            auto5MbBtn.disabled = false;
-            auto5MbBtn.textContent = 'ضغط أقل من 5 ميجا';
-
-            if (bestBlob) {
-                qualityRange.value = quality;
-                qualityValue.textContent = `${quality}%`;
-                compressedBlob = bestBlob;
-                if (compressedUrl) URL.revokeObjectURL(compressedUrl);
-                compressedUrl = URL.createObjectURL(bestBlob);
-
-                compressedPreview.src = compressedUrl;
-                compressedSizeEl.textContent = formatBytes(bestBlob.size);
-                compressedBadge.textContent = format.split('/')[1].toUpperCase();
-
-                const diff = currentFile.size - bestBlob.size;
-                const percent = ((diff / currentFile.size) * 100).toFixed(1);
-                savedPercentEl.textContent = diff > 0 ? `-${percent}%` : `+${Math.abs(percent)}%`;
-                savedPercentEl.className = diff > 0 ? 'text-lg sm:text-xl font-bold text-emerald-600' : 'text-lg sm:text-xl font-bold text-amber-600';
-
-                if (bestBlob.size < MAX_SIZE) {
-                    showToast(`تم الضغط بنجاح! الحجم الآن ${formatBytes(bestBlob.size)} (جودة ${quality}%)`);
-                } else {
-                    showToast('الصورة لا تزال أكبر من 5 ميجا، جرب تحويلها إلى WebP أو JPEG.');
-                }
-            }
-        }
-
-        // أحداث السحب والإفلات والاختيار
-        dropZone.addEventListener('click', () => fileInput.click());
-        fileInput.addEventListener('change', (e) => {
-            if (e.target.files.length > 0) handleFile(e.target.files[0]);
-        });
-
-        dropZone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            dropZone.classList.add('drop-zone-active');
-        });
-        dropZone.addEventListener('dragleave', () => {
-            dropZone.classList.remove('drop-zone-active');
-        });
-        dropZone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            dropZone.classList.remove('drop-zone-active');
-            if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
-        });
-
-        // أحداث تغيير الجودة والصيغة
-        qualityRange.addEventListener('input', () => {
-            qualityValue.textContent = `${qualityRange.value}%`;
-            compressImage();
-        });
-
-        formatSelect.addEventListener('change', () => {
-            if (currentFile) {
-                pngFileNameOutput.value = getCleanFileName(currentFile.name, formatSelect.value);
-            }
-            compressImage();
-        });
-
-        // زر التحميل
-        downloadBtn.addEventListener('click', () => {
-            if (!compressedBlob || !currentFile) return;
-
-            const a = document.createElement('a');
-            a.href = compressedUrl;
-            a.download = getCleanFileName(currentFile.name, formatSelect.value);
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            showToast('تم بدء تحميل الصورة باسم نظيف وبدون رموز!');
-        });
-
-        // زر ضغط أقل من 5 ميجا
-        auto5MbBtn.addEventListener('click', compressUnder5MB);
-
-        // زر اختيار صورة أخرى
-        resetBtn.addEventListener('click', () => {
-            workspace.classList.add('hidden');
-            dropZone.classList.remove('hidden');
-            fileInput.value = '';
-            currentFile = null;
-            compressedBlob = null;
-            directImageUrl = '';
-        });
-
-        // زر نسخ رابط الصورة المباشر فقط (يمنع نسخ رابط صفحة ويب أو نص عادي)
-        copyPngNameBtn.addEventListener('click', () => {
-            const url = (directImageUrl || pngFileNameOutput.value || '').trim();
-            if (!/^https?:\/\/.+\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(url)) {
-                showToast('لا يوجد رابط صورة مباشر بعد. اضغط "رفع إلى GitHub وتوليد الرابط" أولاً.');
-                return;
-            }
-            const temp = document.createElement('input');
-            temp.value = url;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast('تم نسخ رابط الصورة المباشر بنجاح!');
-        });
-
-        // --- إعدادات وربط GitHub API ---
-        const GITHUB_SETTINGS_KEY = 'awtaath_github_settings_v1';
-
-        function loadGithubSettings() {
-            try {
-                const saved = JSON.parse(localStorage.getItem(GITHUB_SETTINGS_KEY) || '{}');
-                ghOwnerInput.value = saved.owner || 'desotath2691';
-                ghRepoInput.value = saved.repo || 'otath';
-                ghBranchInput.value = saved.branch || 'main';
-                ghFolderInput.value = saved.folder || '';
-                ghTokenInput.value = saved.token || '';
-                return saved;
+                document.execCommand('copy');
+                showToast('تم نسخ الرابط بنجاح ✅');
             } catch {
-                return {};
+                showToast('تعذر النسخ، يرجى النسخ يدوياً', true);
+            }
+            document.body.removeChild(ta);
+        }
+
+        // --- إدارة رمز الدخول (PIN) ---
+        function getAdminPin() {
+            return localStorage.getItem(PIN_KEY) || '1234';
+        }
+
+        toggleAdminBtn.addEventListener('click', () => {
+            if (isAdminUnlocked) {
+                adminPanel.classList.toggle('hidden');
+                return;
+            }
+            pinInput.value = '';
+            pinModal.classList.remove('hidden');
+            pinInput.focus();
+        });
+
+        pinCancelBtn.addEventListener('click', () => {
+            pinModal.classList.add('hidden');
+        });
+
+        function submitPin() {
+            if (pinInput.value.trim() === getAdminPin()) {
+                isAdminUnlocked = true;
+                pinModal.classList.add('hidden');
+                adminPanel.classList.remove('hidden');
+                renderCatalog();
+                showToast('تم فتح لوحة الإدارة 🔓');
+            } else {
+                showToast('رمز الدخول غير صحيح', true);
+                pinInput.select();
             }
         }
 
+        pinSubmitBtn.addEventListener('click', submitPin);
+        pinInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submitPin();
+        });
+
+        lockAdminBtn.addEventListener('click', () => {
+            isAdminUnlocked = false;
+            adminPanel.classList.add('hidden');
+            renderCatalog();
+            showToast('تم قفل لوحة الإدارة 🔒');
+        });
+
+        savePinBtn.addEventListener('click', () => {
+            const nextPin = newPinInput.value.trim();
+            if (nextPin.length < 4) {
+                showToast('الرمز يجب أن يكون 4 أرقام أو أحرف على الأقل', true);
+                return;
+            }
+            localStorage.setItem(PIN_KEY, nextPin);
+            newPinInput.value = '';
+            showToast('تم تحديث رمز الدخول بنجاح ✅');
+        });
+
+        // --- إعدادات GitHub ---
         toggleGithubSettingsBtn.addEventListener('click', () => {
             githubSettingsPanel.classList.toggle('hidden');
         });
 
-        saveGithubSettingsBtn.addEventListener('click', () => {
-            const settings = {
-                owner: ghOwnerInput.value.trim(),
-                repo: ghRepoInput.value.trim(),
-                branch: (ghBranchInput.value.trim() || 'main'),
-                folder: ghFolderInput.value.trim().replace(/^\/+|\/+$/g, ''),
-                token: ghTokenInput.value.trim()
-            };
-            if (!settings.owner || !settings.repo || !settings.token) {
-                showToast('الرجاء تعبئة اسم المستخدم واسم المستودع والـ Token.');
-                return;
+        function loadGithubSettings() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(GH_SETTINGS_KEY) || '{}');
+                ghOwner.value = saved.owner || 'desotath2691';
+                ghRepo.value = saved.repo || 'otath';
+                ghBranch.value = saved.branch || 'main';
+                ghFolder.value = saved.folder || '';
+                ghToken.value = saved.token || '';
+                return {
+                    owner: ghOwner.value.trim(),
+                    repo: ghRepo.value.trim(),
+                    branch: ghBranch.value.trim(),
+                    folder: ghFolder.value.trim(),
+                    token: ghToken.value.trim()
+                };
+            } catch {
+                return { owner: 'desotath2691', repo: 'otath', branch: 'main', folder: '', token: '' };
             }
-            localStorage.setItem(GITHUB_SETTINGS_KEY, JSON.stringify(settings));
-            githubSettingsPanel.classList.add('hidden');
-            showToast('تم حفظ إعدادات GitHub بنجاح!');
+        }
+
+        saveGithubSettingsBtn.addEventListener('click', () => {
+            const data = {
+                owner: ghOwner.value.trim() || 'desotath2691',
+                repo: ghRepo.value.trim() || 'otath',
+                branch: ghBranch.value.trim() || 'main',
+                folder: ghFolder.value.trim(),
+                token: ghToken.value.trim()
+            };
+            localStorage.setItem(GH_SETTINGS_KEY, JSON.stringify(data));
+            showToast('تم حفظ إعدادات GitHub بنجاح ✅');
+            loadCatalogFromGithub();
         });
 
-        // تحويل Blob إلى Base64 صافي (بدون data:image/...;base64,)
+        // --- رفع وضغط الصور ---
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-[#F29120]', 'bg-[#F29120]/10');
+        });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-[#F29120]', 'bg-[#F29120]/10');
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-[#F29120]', 'bg-[#F29120]/10');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                handleFile(e.dataTransfer.files[0]);
+            }
+        });
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('يرجى اختيار ملف صورة صالح', true);
+                return;
+            }
+            currentFile = file;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                currentImage = new Image();
+                currentImage.onload = () => {
+                    originalPreview.src = e.target.result;
+                    originalSizeEl.textContent = formatBytes(file.size);
+                    originalBadge.textContent = file.type.replace('image/', '').toUpperCase();
+                    imageDimensions.textContent = `${currentImage.naturalWidth} × ${currentImage.naturalHeight}`;
+                    workspace.classList.remove('hidden');
+                    compressImage();
+                };
+                currentImage.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function compressImage(overrideQuality = null) {
+            if (!currentImage.src) return Promise.resolve(null);
+            const mime = formatSelect.value;
+            const q = overrideQuality !== null ? overrideQuality : Number(qualitySlider.value) / 100;
+
+            return new Promise((resolve) => {
+                const canvas = document.createElement('canvas');
+                canvas.width = currentImage.naturalWidth;
+                canvas.height = currentImage.naturalHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(currentImage, 0, 0);
+
+                canvas.toBlob((blob) => {
+                    if (!blob) return resolve(null);
+                    compressedBlob = blob;
+                    if (compressedObjectUrl) URL.revokeObjectURL(compressedObjectUrl);
+                    compressedObjectUrl = URL.createObjectURL(blob);
+                    compressedPreview.src = compressedObjectUrl;
+
+                    compressedSizeEl.textContent = formatBytes(blob.size);
+                    compressedBadge.textContent = getExtensionFromMime(mime).toUpperCase();
+                    const saved = currentFile ? Math.round(((currentFile.size - blob.size) / currentFile.size) * 100) : 0;
+                    savedPercentEl.textContent = saved > 0 ? `-${saved}%` : '0%';
+                    directLinkInput.value = getCleanFileName(currentFile ? currentFile.name : 'image', mime);
+                    resolve(blob);
+                }, mime, q);
+            });
+        }
+
+        formatSelect.addEventListener('change', () => compressImage());
+        qualitySlider.addEventListener('input', () => {
+            qualityValue.textContent = `${qualitySlider.value}%`;
+            compressImage();
+        });
+
+        // ضغط تلقائي أقل من 5 ميجابايت
+        autoUnder5MbBtn.addEventListener('click', async () => {
+            if (!currentImage.src) return;
+            const MAX_BYTES = 5 * 1024 * 1024;
+            if (compressedBlob && compressedBlob.size <= MAX_BYTES) {
+                showToast('الصورة بالفعل أقل من 5 ميجابايت ✅');
+                return;
+            }
+            // إذا كانت PNG كبيرة، نحولها إلى WebP لأنها تحافظ على الجودة وتصغر الحجم كثيراً
+            if (formatSelect.value === 'image/png') {
+                formatSelect.value = 'image/webp';
+            }
+            for (let q = 95; q >= 30; q -= 5) {
+                const blob = await compressImage(q / 100);
+                if (blob && blob.size <= MAX_BYTES) {
+                    qualitySlider.value = q;
+                    qualityValue.textContent = `${q}%`;
+                    showToast(`تم الضغط إلى ${formatBytes(blob.size)} بجودة ${q}% ✅`);
+                    return;
+                }
+            }
+            showToast('تم تقليل الحجم لأدنى قدر ممكن مع الحفاظ على الأبعاد');
+        });
+
+        resetBtn.addEventListener('click', () => {
+            currentFile = null;
+            compressedBlob = null;
+            fileInput.value = '';
+            directLinkInput.value = '';
+            workspace.classList.add('hidden');
+        });
+
+        // تحويل Blob إلى Base64 لرفعه إلى GitHub API
         function blobToBase64(blob) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onloadend = () => {
-                    const result = String(reader.result || '');
-                    const base64 = result.split(',')[1] || '';
-                    resolve(base64);
+                    const result = reader.result || '';
+                    resolve(result.split(',')[1]);
                 };
                 reader.onerror = reject;
                 reader.readAsDataURL(blob);
             });
         }
 
-        // دالة رفع الصورة مباشرة إلى GitHub للحصول على رابط مباشر ينتهي بصيغة الصورة
-        uploadLinkBtn.addEventListener('click', async () => {
-            if (!compressedBlob || !currentFile) {
-                showToast('الرجاء رفع صورة أولاً.');
+        // رفع الصورة إلى مستودع GitHub
+        uploadGithubBtn.addEventListener('click', async () => {
+            if (!compressedBlob) {
+                showToast('يرجى اختيار صورة أولاً', true);
                 return;
             }
-
             const settings = loadGithubSettings();
-            if (!settings.owner || !settings.repo || !settings.token) {
+            if (!settings.token) {
                 githubSettingsPanel.classList.remove('hidden');
-                showToast('أدخل بيانات GitHub (Username, Repo, Token) واضغط "حفظ الإعدادات" أولاً.');
+                showToast('يرجى إدخال GitHub Token وحفظ الإعدادات أولاً', true);
                 return;
             }
 
-            const cleanName = getCleanFileName(currentFile.name, formatSelect.value);
-            const path = settings.folder ? `${settings.folder}/${cleanName}` : cleanName;
-            const branch = settings.branch || 'main';
-            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(settings.owner)}/${encodeURIComponent(settings.repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
-
-            uploadLinkBtn.disabled = true;
-            uploadLinkBtn.textContent = 'جاري الرفع إلى GitHub...';
-            if (directLinkHint) directLinkHint.classList.add('hidden');
+            uploadGithubBtn.disabled = true;
+            uploadGithubBtn.textContent = 'جاري الرفع إلى GitHub...';
 
             try {
-                const base64Content = await blobToBase64(compressedBlob);
+                const fileName = getCleanFileName(currentFile ? currentFile.name : 'image', formatSelect.value);
+                const folder = settings.folder.replace(/^\/+|\/+$/g, '');
+                const path = folder ? `${folder}/${fileName}` : fileName;
+                const content = await blobToBase64(compressedBlob);
 
-                // التحقق إذا كان الملف موجوداً مسبقاً للحصول على sha (لتحديثه دون خطأ)
-                let sha = undefined;
-                const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
-                    headers: {
-                        'Authorization': `Bearer ${settings.token}`,
-                        'Accept': 'application/vnd.github+json'
-                    }
-                });
-                if (checkRes.ok) {
-                    const existing = await checkRes.json();
-                    sha = existing.sha;
-                }
-
-                const body = {
-                    message: `Upload ${cleanName}`,
-                    content: base64Content,
-                    branch: branch
-                };
-                if (sha) body.sha = sha;
-
-                const uploadRes = await fetch(apiUrl, {
+                const apiUrl = `https://api.github.com/repos/${encodeURIComponent(settings.owner)}/${encodeURIComponent(settings.repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+                const res = await fetch(apiUrl, {
                     method: 'PUT',
                     headers: {
                         'Authorization': `Bearer ${settings.token}`,
                         'Accept': 'application/vnd.github+json',
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify(body)
+                    body: JSON.stringify({
+                        message: `Upload ${fileName}`,
+                        content,
+                        branch: settings.branch || 'main'
+                    })
                 });
 
-                if (!uploadRes.ok) {
-                    const errData = await uploadRes.json().catch(() => ({}));
-                    throw new Error(errData.message || `HTTP ${uploadRes.status}`);
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(errData.message || `HTTP ${res.status}`);
                 }
 
-                // الرابط المباشر الصافي للصورة على GitHub
-                const rawUrl = `https://raw.githubusercontent.com/${settings.owner}/${settings.repo}/${branch}/${path}`;
-                directImageUrl = rawUrl;
-                pngFileNameOutput.value = rawUrl;
-                if (directLinkHint) directLinkHint.classList.remove('hidden');
-                showToast('تم رفع الصورة إلى GitHub وتوليد الرابط المباشر بنجاح!');
+                const rawUrl = `https://raw.githubusercontent.com/${settings.owner}/${settings.repo}/${settings.branch || 'main'}/${path}`;
+                directLinkInput.value = rawUrl;
+                showToast('تم رفع الصورة وتوليد الرابط المباشر بنجاح ✅');
+                loadCatalogFromGithub();
             } catch (err) {
-                console.error(err);
-                pngFileNameOutput.value = `تعذر الرفع إلى GitHub: ${err.message}`;
-                showToast(`خطأ في الرفع إلى GitHub: ${err.message}`);
+                showToast(`فشل الرفع: ${err.message}`, true);
             } finally {
-                uploadLinkBtn.disabled = false;
-                uploadLinkBtn.textContent = 'رفع إلى GitHub وتوليد الرابط';
+                uploadGithubBtn.disabled = false;
+                uploadGithubBtn.textContent = 'رفع إلى GitHub وتوليد الرابط';
             }
         });
 
-        // تحميل إعدادات GitHub عند فتح الصفحة
-        loadGithubSettings();
-
-        // --- نظام رمز الدخول لإدارة الكتالوج ---
-        const ADMIN_PIN_KEY = 'awtaath_admin_pin_v1';
-        let isAdminUnlocked = false;
-
-        function getAdminPin() {
-            return localStorage.getItem(ADMIN_PIN_KEY) || '1234';
-        }
-
-        function openPinModal() {
-            pinInput.value = '';
-            pinError.classList.add('hidden');
-            pinModal.classList.remove('hidden');
-            setTimeout(() => pinInput.focus(), 50);
-        }
-
-        function closePinModal() {
-            pinModal.classList.add('hidden');
-        }
-
-        function unlockAdmin() {
-            if (pinInput.value.trim() === getAdminPin()) {
-                isAdminUnlocked = true;
-                adminPanel.classList.remove('hidden');
-                toggleAdminBtn.innerHTML = '<span>إخفاء الإدارة</span>';
-                closePinModal();
-                renderCatalog();
-                showToast('تم فتح لوحة إدارة الكتالوج.');
-            } else {
-                pinError.classList.remove('hidden');
-            }
-        }
-
-        function lockAdmin() {
-            isAdminUnlocked = false;
-            adminPanel.classList.add('hidden');
-            toggleAdminBtn.innerHTML = '<span>🔒 إدارة الكتالوج</span>';
-            renderCatalog();
-            showToast('تم قفل لوحة الإدارة.');
-        }
-
-        toggleAdminBtn.addEventListener('click', () => {
-            if (isAdminUnlocked) {
-                lockAdmin();
-            } else {
-                openPinModal();
-            }
-        });
-
-        pinCancelBtn.addEventListener('click', closePinModal);
-        pinSubmitBtn.addEventListener('click', unlockAdmin);
-        pinInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') unlockAdmin();
-        });
-        lockAdminBtn.addEventListener('click', lockAdmin);
-
-        savePinBtn.addEventListener('click', () => {
-            const newPin = newPinInput.value.trim();
-            if (newPin.length < 4) {
-                showToast('الرجاء إدخال رمز من 4 أرقام أو أحرف على الأقل.');
+        copyLinkBtn.addEventListener('click', () => {
+            const val = directLinkInput.value.trim();
+            if (!val) {
+                showToast('لا يوجد رابط لنسخه', true);
                 return;
             }
-            localStorage.setItem(ADMIN_PIN_KEY, newPin);
-            newPinInput.value = '';
-            showToast('تم تحديث رمز الدخول بنجاح!');
+            copyTextFallback(val);
         });
 
-        // --- إدارة الكتالوج المحلي (localStorage) ---
-        const CATALOG_KEY = 'awtaath_image_catalog_v1';
+        downloadBtn.addEventListener('click', () => {
+            if (!compressedBlob) return;
+            const a = document.createElement('a');
+            a.href = compressedObjectUrl;
+            a.download = getCleanFileName(currentFile ? currentFile.name : 'image', formatSelect.value);
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('بدأ تحميل الصورة ✅');
+        });
 
+        // إنشاء صورة مصغّرة خفيفة جداً لتفادي امتلاء localStorage
+        function createCatalogThumbnail(img) {
+            const maxW = 360;
+            const scale = Math.min(1, maxW / (img.naturalWidth || maxW));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            return canvas.toDataURL('image/jpeg', 0.72);
+        }
+
+        // --- إدارة الكتالوج المحلي (localStorage) + الجلب التلقائي من مستودع GitHub للزوار ---
         function getCatalog() {
             try {
                 return JSON.parse(localStorage.getItem(CATALOG_KEY) || '[]');
@@ -882,31 +796,92 @@
             try {
                 localStorage.setItem(CATALOG_KEY, JSON.stringify(items));
                 return true;
-            } catch (e) {
-                showToast('مساحة التخزين المحلية ممتلئة. احذف بعض الصور من الكتالوج أو استخدم رابط GitHub.');
+            } catch {
+                showToast('ذاكرة المتصفح ممتلئة! ارفع الصورة إلى GitHub لتُحفظ تلقائياً بدون استهلاك مساحة.', true);
                 return false;
             }
         }
 
-        // إنشاء صورة مصغّرة خفيفة جداً للكتالوج لتجنب امتلاء localStorage
-        function createCatalogThumbnail(imgEl, maxWidth = 480) {
+        // جلب صور المستودع تلقائياً من GitHub (عام ولا يحتاج Token ليظهر لكل زائر)
+        async function loadCatalogFromGithub() {
+            const settings = loadGithubSettings();
+            const owner = settings.owner || 'desotath2691';
+            const repo = settings.repo || 'otath';
+            const branch = settings.branch || 'main';
+            const folder = (settings.folder || '').replace(/^\/+|\/+$/g, '');
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents${folder ? '/' + folder.split('/').map(encodeURIComponent).join('/') : ''}?ref=${encodeURIComponent(branch)}`;
+
             try {
-                const canvas = document.createElement('canvas');
-                const scale = Math.min(1, maxWidth / (imgEl.naturalWidth || maxWidth));
-                canvas.width = Math.max(1, Math.round((imgEl.naturalWidth || maxWidth) * scale));
-                canvas.height = Math.max(1, Math.round((imgEl.naturalHeight || maxWidth) * scale));
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#FFFFFF';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                ctx.drawImage(imgEl, 0, 0, canvas.width, canvas.height);
-                return canvas.toDataURL('image/jpeg', 0.72);
-            } catch {
-                return '';
+                const res = await fetch(apiUrl, {
+                    headers: { 'Accept': 'application/vnd.github+json' }
+                });
+                if (!res.ok) return;
+                const files = await res.json();
+                if (!Array.isArray(files)) return;
+
+                githubCatalogItems = files
+                    .filter((f) => f.type === 'file' && /\.(png|jpe?g|webp|gif)$/i.test(f.name))
+                    .map((f) => ({
+                        id: `gh-${f.sha}`,
+                        name: f.name,
+                        size: f.size ? formatBytes(f.size) : 'GitHub',
+                        dimensions: 'مستودع GitHub',
+                        dataUrl: f.download_url,
+                        directUrl: f.download_url,
+                        isRemote: true
+                    }));
+
+                renderCatalog();
+            } catch (err) {
+                console.error('تعذر جلب صور الكتالوج من GitHub:', err);
             }
         }
 
-        function renderCatalog() {
+        saveToCatalogBtn.addEventListener('click', () => {
+            if (!compressedBlob || !currentImage.src) {
+                showToast('يرجى اختيار صورة وضغطها أولاً', true);
+                return;
+            }
+            const rawVal = directLinkInput.value.trim();
+            const isDirectHttp = /^https?:\/\//i.test(rawVal);
+            const fileName = isDirectHttp ? rawVal.split('/').pop() : getCleanFileName(currentFile ? currentFile.name : 'image', formatSelect.value);
+
             const items = getCatalog();
+            items.unshift({
+                id: `local-${Date.now()}`,
+                name: fileName,
+                size: formatBytes(compressedBlob.size),
+                dimensions: `${currentImage.naturalWidth} × ${currentImage.naturalHeight}`,
+                dataUrl: isDirectHttp ? rawVal : createCatalogThumbnail(currentImage),
+                directUrl: isDirectHttp ? rawVal : '',
+                isRemote: false
+            });
+
+            if (saveCatalog(items)) {
+                renderCatalog();
+                showToast('تم حفظ الصورة في الكتالوج بنجاح ✅');
+            }
+        });
+
+        clearCatalogBtn.addEventListener('click', () => {
+            localStorage.removeItem(CATALOG_KEY);
+            renderCatalog();
+            showToast('تم مسح الكتالوج المحلي');
+        });
+
+        function renderCatalog() {
+            const localItems = getCatalog();
+            const seenUrls = new Set();
+            const items = [];
+
+            // دمج صور GitHub العامة مع الصور المحلية بدون تكرار
+            [...githubCatalogItems, ...localItems].forEach((item) => {
+                const key = item.directUrl || item.name;
+                if (seenUrls.has(key)) return;
+                seenUrls.add(key);
+                items.push(item);
+            });
+
             catalogGrid.innerHTML = '';
             if (catalogCountBadge) {
                 catalogCountBadge.textContent = `${items.length} صورة`;
@@ -919,124 +894,93 @@
             }
 
             catalogEmpty.classList.add('hidden');
-            clearCatalogBtn.classList.toggle('hidden', !isAdminUnlocked);
+            clearCatalogBtn.classList.toggle('hidden', !isAdminUnlocked || localItems.length === 0);
 
             items.forEach((item) => {
                 const card = document.createElement('div');
-                card.className = 'bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col';
-                const hasDirectUrl = Boolean(item.directUrl && /^https?:\/\//i.test(item.directUrl));
+                card.className = 'bg-white rounded-3xl border border-[#EAE0D5] overflow-hidden shadow-sm hover:shadow-md transition flex flex-col';
+
+                const urlValue = item.directUrl || '';
+                const hasUrl = Boolean(urlValue);
+
                 card.innerHTML = `
-                    <div class="h-44 bg-stone-50 flex items-center justify-center p-3 border-b border-brand-sand">
-                        <img src="${hasDirectUrl ? item.directUrl : item.dataUrl}" alt="${item.name}" class="max-h-full max-w-full object-contain rounded-lg">
+                    <div class="aspect-[4/3] bg-[#FAF7F4] flex items-center justify-center p-3 overflow-hidden">
+                        <img src="${item.dataUrl}" alt="${item.name}" loading="lazy" class="max-w-full max-h-full object-contain rounded-xl">
                     </div>
-                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3 border-t border-[#F3EDE6]">
                         <div class="space-y-1.5">
-                            <p class="text-xs font-bold text-brand-brown truncate" dir="ltr" title="${item.name}">${item.name}</p>
-                            <p class="text-[11px] text-stone-500">${item.size} • <span dir="ltr">${item.dimensions}</span></p>
-                            ${hasDirectUrl ? `
-                            <div class="pt-1">
-                                <input type="text" readonly value="${item.directUrl}" dir="ltr" class="w-full bg-brand-cream border border-brand-sand rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-brand-brown select-all">
-                            </div>
+                            <p class="text-xs font-bold text-[#3F2E28] truncate" dir="ltr" title="${item.name}">${item.name}</p>
+                            ${hasUrl ? `
+                                <input
+                                    type="text"
+                                    readonly
+                                    value="${urlValue}"
+                                    dir="ltr"
+                                    class="w-full text-[11px] bg-[#FAF7F4] border border-[#EAE0D5] rounded-xl px-2.5 py-1.5 text-[#6E5A50] focus:outline-none focus:ring-1 focus:ring-[#F29120]"
+                                    onclick="this.select()"
+                                >
                             ` : `
-                            <p class="text-[11px] font-semibold text-amber-600">لا يوجد رابط مباشر بعد (ارفعها إلى GitHub)</p>
+                                <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5">
+                                    صورة محلية (ارفعها إلى GitHub للحصول على رابط مباشر)
+                                </p>
                             `}
                         </div>
-                        <div class="flex flex-wrap gap-2">
-                            <button type="button" data-copy-url="${item.directUrl || ''}" class="flex-1 px-3 py-1.5 bg-brand-brown hover:bg-brand-brownDark text-white text-xs font-bold rounded-lg transition-colors">
+
+                        <div class="flex items-center gap-2">
+                            <button
+                                type="button"
+                                class="copy-item-btn flex-1 py-2 px-3 rounded-xl bg-[#3F2E28] hover:bg-[#523C34] text-white text-xs font-bold transition ${hasUrl ? '' : 'opacity-50 cursor-not-allowed'}"
+                                data-url="${urlValue}"
+                                ${hasUrl ? '' : 'disabled'}
+                            >
                                 نسخ الرابط
                             </button>
-                            ${hasDirectUrl ? `
-                            <a href="${item.directUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold rounded-lg border border-emerald-200 transition-colors">
-                                فتح
-                            </a>
+                            ${hasUrl ? `
+                                <a
+                                    href="${urlValue}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="py-2 px-3 rounded-xl bg-[#F29120]/15 hover:bg-[#F29120]/25 text-[#F29120] text-xs font-bold transition"
+                                >
+                                    فتح
+                                </a>
                             ` : ''}
-                            ${isAdminUnlocked ? `
-                            <a href="${item.dataUrl}" download="${item.name}" class="px-3 py-1.5 bg-orange-50 hover:bg-orange-100 text-brand-brown text-xs font-bold rounded-lg border border-orange-200 transition-colors">
-                                تحميل
-                            </a>
-                            <button type="button" data-delete-id="${item.id}" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold rounded-lg border border-rose-200 transition-colors">
-                                حذف
-                            </button>
+                            ${isAdminUnlocked && !item.isRemote ? `
+                                <button
+                                    type="button"
+                                    class="delete-item-btn py-2 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition"
+                                    data-id="${item.id}"
+                                >
+                                    حذف
+                                </button>
                             ` : ''}
                         </div>
                     </div>
                 `;
+
+                const copyBtn = card.querySelector('.copy-item-btn');
+                if (copyBtn && hasUrl) {
+                    copyBtn.addEventListener('click', () => copyTextFallback(urlValue));
+                }
+
+                const deleteBtn = card.querySelector('.delete-item-btn');
+                if (deleteBtn) {
+                    deleteBtn.addEventListener('click', () => {
+                        const updated = getCatalog().filter((x) => x.id !== item.id);
+                        saveCatalog(updated);
+                        renderCatalog();
+                        showToast('تم حذف الصورة من الكتالوج');
+                    });
+                }
+
                 catalogGrid.appendChild(card);
-            });
-
-            catalogGrid.querySelectorAll('[data-copy-url]').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const url = btn.getAttribute('data-copy-url');
-                    if (!url) {
-                        showToast('هذه الصورة محفوظة محلياً فقط بدون رابط إنترنت مباشر. اضغط "رفع وتوليد رابط مباشر" قبل حفظها في الكتالوج.');
-                        return;
-                    }
-                    const temp = document.createElement('input');
-                    temp.value = url;
-                    document.body.appendChild(temp);
-                    temp.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(temp);
-                    showToast('تم نسخ رابط الصورة المباشر بنجاح!');
-                });
-            });
-
-            catalogGrid.querySelectorAll('[data-delete-id]').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const id = btn.getAttribute('data-delete-id');
-                    const updated = getCatalog().filter((i) => String(i.id) !== String(id));
-                    saveCatalog(updated);
-                    renderCatalog();
-                    showToast('تم حذف الصورة من الكتالوج.');
-                });
             });
         }
 
-        saveToCatalogBtn.addEventListener('click', () => {
-            if (!compressedBlob || !currentFile) {
-                showToast('الرجاء رفع صورة أولاً.');
-                return;
-            }
-
-            const fileName = getCleanFileName(currentFile.name, formatSelect.value);
-            const thumbDataUrl = createCatalogThumbnail(currentImage, 480);
-
-            const finalizeSave = (previewUrl) => {
-                const items = getCatalog();
-                items.unshift({
-                    id: Date.now(),
-                    name: fileName,
-                    size: formatBytes(compressedBlob.size),
-                    dimensions: `${currentImage.naturalWidth} × ${currentImage.naturalHeight}`,
-                    dataUrl: previewUrl,
-                    directUrl: directImageUrl || ''
-                });
-                if (saveCatalog(items)) {
-                    renderCatalog();
-                    showToast('تم حفظ الصورة في الكتالوج بنجاح!');
-                }
-            };
-
-            // إذا وُجد رابط GitHub مباشر أو تم إنشاء صورة مصغّرة خفيفة نحفظها مباشرة دون استهلاك مساحة التخزين
-            if (directImageUrl) {
-                finalizeSave(directImageUrl);
-            } else if (thumbDataUrl) {
-                finalizeSave(thumbDataUrl);
-            } else {
-                const reader = new FileReader();
-                reader.onload = () => finalizeSave(reader.result);
-                reader.readAsDataURL(compressedBlob);
-            }
-        });
-
-        clearCatalogBtn.addEventListener('click', () => {
-            localStorage.removeItem(CATALOG_KEY);
-            renderCatalog();
-            showToast('تم مسح الكتالوج بالكامل.');
-        });
-
-        // عرض الكتالوج المحفوظ عند فتح الصفحة
+        // تحميل الإعدادات وعرض الكتالوج + جلب صور GitHub تلقائياً عند فتح الصفحة
+        loadGithubSettings();
         renderCatalog();
+        loadCatalogFromGithub();
     </script>
 </body>
 </html>
