@@ -41,7 +41,7 @@
             <!-- الشعار والهوية -->
             <div class="flex items-center gap-3">
                 <img
-                    src="Untitled design - 1_2.png"
+                    src="Untitled design - 1_3.png"
                     alt="شعار أوتاّث للأثاث"
                     class="h-12 w-auto object-contain rounded-lg"
                     onerror="this.style.display='none'; document.getElementById('svgLogoFallback').classList.remove('hidden');"
@@ -823,6 +823,8 @@
                     .filter((f) => f.type === 'file' && /\.(png|jpe?g|webp|gif)$/i.test(f.name))
                     .map((f) => ({
                         id: `gh-${f.sha}`,
+                        sha: f.sha,
+                        path: f.path,
                         name: f.name,
                         size: f.size ? formatBytes(f.size) : 'GitHub',
                         dimensions: 'مستودع GitHub',
@@ -834,6 +836,75 @@
                 renderCatalog();
             } catch (err) {
                 console.error('تعذر جلب صور الكتالوج من GitHub:', err);
+            }
+        }
+
+        // حذف صورة مباشرة من مستودع GitHub (يتطلب وجود Token في إعدادات الإدارة)
+        async function deleteFromGithub(item) {
+            const settings = loadGithubSettings();
+            if (!settings.token) {
+                githubSettingsPanel.classList.remove('hidden');
+                showToast('يرجى إدخال GitHub Token في إعدادات الإدارة لحذف الصور من المستودع', true);
+                return;
+            }
+
+            try {
+                const filePath = item.path || (settings.folder ? `${settings.folder.replace(/^\/+|\/+$/g, '')}/${item.name}` : item.name);
+                const apiUrl = `https://api.github.com/repos/${encodeURIComponent(settings.owner)}/${encodeURIComponent(settings.repo)}/contents/${filePath.split('/').map(encodeURIComponent).join('/')}`;
+                const res = await fetch(apiUrl, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${settings.token}`,
+                        'Accept': 'application/vnd.github+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: `Delete ${item.name}`,
+                        sha: item.sha,
+                        branch: settings.branch || 'main'
+                    })
+                });
+
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(errData.message || `HTTP ${res.status}`);
+                }
+
+                githubCatalogItems = githubCatalogItems.filter((x) => x.id !== item.id);
+                renderCatalog();
+                showToast('تم حذف الصورة من مستودع GitHub بنجاح ✅');
+            } catch (err) {
+                showToast(`فشل حذف الصورة من GitHub: ${err.message}`, true);
+            }
+        }
+
+        // تحميل أي صورة من الكتالوج (محلية أو من رابط GitHub)
+        async function downloadCatalogImage(item) {
+            try {
+                const url = item.directUrl || item.dataUrl;
+                if (!url) return;
+                if (item.isRemote || /^https?:\/\//i.test(url)) {
+                    const res = await fetch(url);
+                    const blob = await res.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = blobUrl;
+                    a.download = item.name || 'image.png';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(blobUrl);
+                } else {
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = item.name || 'image.png';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                }
+                showToast('بدأ تحميل الصورة ✅');
+            } catch {
+                window.open(item.directUrl || item.dataUrl, '_blank', 'noopener,noreferrer');
             }
         }
 
@@ -945,16 +1016,24 @@
                                     فتح
                                 </a>
                             ` : ''}
-                            ${isAdminUnlocked && !item.isRemote ? `
+                        </div>
+                        ${isAdminUnlocked ? `
+                            <div class="flex items-center gap-2 pt-2 border-t border-[#F3EDE6]">
                                 <button
                                     type="button"
-                                    class="delete-item-btn py-2 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition"
+                                    class="download-item-btn flex-1 py-2 px-3 rounded-xl bg-[#FAF7F4] hover:bg-[#EAE0D5] text-[#3F2E28] border border-[#EAE0D5] text-xs font-bold transition"
+                                >
+                                    ⬇ تحميل
+                                </button>
+                                <button
+                                    type="button"
+                                    class="delete-item-btn flex-1 py-2 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition"
                                     data-id="${item.id}"
                                 >
-                                    حذف
+                                    🗑 حذف
                                 </button>
-                            ` : ''}
-                        </div>
+                            </div>
+                        ` : ''}
                     </div>
                 `;
 
@@ -963,13 +1042,22 @@
                     copyBtn.addEventListener('click', () => copyTextFallback(urlValue));
                 }
 
+                const downloadItemBtn = card.querySelector('.download-item-btn');
+                if (downloadItemBtn) {
+                    downloadItemBtn.addEventListener('click', () => downloadCatalogImage(item));
+                }
+
                 const deleteBtn = card.querySelector('.delete-item-btn');
                 if (deleteBtn) {
                     deleteBtn.addEventListener('click', () => {
-                        const updated = getCatalog().filter((x) => x.id !== item.id);
-                        saveCatalog(updated);
-                        renderCatalog();
-                        showToast('تم حذف الصورة من الكتالوج');
+                        if (item.isRemote) {
+                            deleteFromGithub(item);
+                        } else {
+                            const updated = getCatalog().filter((x) => x.id !== item.id);
+                            saveCatalog(updated);
+                            renderCatalog();
+                            showToast('تم حذف الصورة من الكتالوج المحلي');
+                        }
                     });
                 }
 
