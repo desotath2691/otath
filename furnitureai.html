@@ -1338,7 +1338,6 @@ const CLOUDFLARE_WORKER_URL = "https://awtath-ai.des-otath.workers.dev";
 
             const productNamesList = selectedProducts.map((p, idx) => `Image ${uploadedRoomBase64 ? idx + 2 : idx + 1}: "${p.name}"`).join(', ');
 
-            const apiKey = localStorage.getItem('awtath_gemini_key') || EMBEDDED_GEMINI_API_KEY;
             const modelsToTry = ['gemini-2.5-flash-image', 'gemini-3.1-flash-image-preview'];
             let generatedSuccess = false;
             let errorMessages = [];
