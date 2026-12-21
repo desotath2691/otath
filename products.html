@@ -187,7 +187,7 @@
                         </svg>
                     </div>
                     <h3 class="text-lg font-extrabold text-[#3F2E28]">اسحب وأفلت صورة المنتج هنا أو اضغط للاختيار</h3>
-                    <p class="text-sm text-[#7D6B62] mt-1">تدعم PNG, JPG, WEBP — يتم الحفاظ على الأبعاد الأصلية 100%</p>
+                    <p class="text-sm text-[#7D6B62] mt-1">تدعم PNG, JPG, WEBP — أو انسخ أي صورة والصقها مباشرة (<kbd class="px-1.5 py-0.5 rounded bg-white border border-[#D8CBBF] text-xs font-bold text-[#3F2E28]">Ctrl+V</kbd>)</p>
                 </div>
 
                 <!-- مساحة العمل بعد اختيار الصورة -->
@@ -592,6 +592,25 @@
         fileInput.addEventListener('change', (e) => {
             if (e.target.files && e.target.files[0]) {
                 handleFile(e.target.files[0]);
+            }
+        });
+
+        // دعم نسخ الصورة ولصقها مباشرة (Ctrl+V / Cmd+V) داخل لوحة الإدارة
+        window.addEventListener('paste', (e) => {
+            if (!isAdminUnlocked || adminPanel.classList.contains('hidden')) return;
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+
+            for (const item of items) {
+                if (item.type.startsWith('image/')) {
+                    const file = item.getAsFile();
+                    if (file) {
+                        e.preventDefault();
+                        handleFile(file);
+                        showToast('تم لصق الصورة بنجاح ✅');
+                        return;
+                    }
+                }
             }
         });
 
