@@ -195,23 +195,21 @@
                     <!-- شريط الإعدادات والتحكم -->
                     <div class="bg-[#FAF7F4] rounded-2xl border border-[#EAE0D5] p-4 sm:p-5 space-y-4">
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                            <!-- صيغة التصدير -->
+                            <!-- صيغة التصدير (PNG فقط) -->
                             <div>
                                 <label class="block text-xs font-bold text-[#6E5A50] mb-1.5">صيغة الصورة</label>
-                                <select id="formatSelect" class="w-full rounded-xl border border-[#D8CBBF] bg-white px-3 py-2 text-sm font-bold text-[#3F2E28] focus:outline-none focus:ring-2 focus:ring-[#F29120]">
-                                    <option value="image/png" selected>PNG (افتراضي - جودة عالية)</option>
-                                    <option value="image/webp">WebP (أصغر حجم مع جودة ممتازة)</option>
-                                    <option value="image/jpeg">JPEG (مناسب للصور الفوتوغرافية)</option>
+                                <select id="formatSelect" disabled class="w-full rounded-xl border border-[#D8CBBF] bg-[#F3EDE6] px-3 py-2 text-sm font-bold text-[#3F2E28] cursor-not-allowed">
+                                    <option value="image/png" selected>PNG فقط (روابط تنتهي بـ .png)</option>
                                 </select>
                             </div>
 
                             <!-- الجودة -->
                             <div>
                                 <div class="flex items-center justify-between text-xs font-bold text-[#6E5A50] mb-1.5">
-                                    <span>مستوى الجودة</span>
-                                    <span id="qualityValue" class="text-[#F29120]">90%</span>
+                                    <span>مستوى الدقة / الحجم</span>
+                                    <span id="qualityValue" class="text-[#F29120]">100%</span>
                                 </div>
-                                <input id="qualitySlider" type="range" min="10" max="100" value="90" class="w-full accent-[#F29120] cursor-pointer">
+                                <input id="qualitySlider" type="range" min="10" max="100" value="100" class="w-full accent-[#F29120] cursor-pointer">
                             </div>
 
                             <!-- أزرار سريعة -->
@@ -445,15 +443,44 @@
             return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
         }
 
-        function getExtensionFromMime(mime) {
-            if (mime === 'image/png') return 'png';
-            if (mime === 'image/webp') return 'webp';
-            return 'jpg';
+        function getExtensionFromMime() {
+            return 'png';
         }
 
-        // تحويل اسم الصورة العربية أو التي تحتوي على مسافات إلى اسم إنجليزي نظيف
-        function getCleanFileName(originalName, mime) {
-            const ext = getExtensionFromMime(mime);
+        function getAdminPin() {
+            return localStorage.getItem(PIN_KEY) || '1234';
+        }
+
+        function copyTextFallback(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ الرابط بنجاح ✅');
+            } catch {
+                showToast('تعذر نسخ الرابط، يرجى نسخه يدوياً', true);
+            }
+            document.body.removeChild(temp);
+        }
+
+        toggleAdminBtn.addEventListener('click', () => {
+            if (isAdminUnlocked) {
+                adminPanel.classList.toggle('hidden');
+            } else {
+                pinInput.value = '';
+                pinModal.classList.remove('hidden');
+                pinInput.focus();
+            }
+        });
+
+        // تحويل اسم الصورة العربية أو التي تحتوي على مسافات إلى اسم إنجليزي نظيف ينتهي بـ .png
+        function getCleanFileName(originalName) {
+            const ext = 'png';
             const base = (originalName || '').replace(/\.[^/.]+$/, '');
             const ascii = base
                 .toLowerCase()
@@ -463,36 +490,62 @@
             const stamp = Date.now().toString().slice(-6);
             return ascii ? `${ascii}-${stamp}.${ext}` : `awtaath-img-${stamp}.${ext}`;
         }
+        function compressImage(overrideScale = null) {
+            if (!currentImage.src) return Promise.resolve(null);
+            const mime = 'image/png';
+            // في صيغة PNG يتم التحكم بالحجم عبر مقياس الأبعاد (Scale) للحفاظ على نقاء الصورة
+            const scale = overrideScale !== null ? overrideScale : Math.max(0.2, Number(qualitySlider.value) / 100);
 
-        function copyTextFallback(text) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand('copy');
-                showToast('تم نسخ الرابط بنجاح ✅');
-            } catch {
-                showToast('تعذر النسخ، يرجى النسخ يدوياً', true);
-            }
-            document.body.removeChild(ta);
+            return new Promise((resolve) => {
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(currentImage.naturalWidth * scale));
+                canvas.height = Math.max(1, Math.round(currentImage.naturalHeight * scale));
+                const ctx = canvas.getContext('2d');
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(currentImage, 0, 0, canvas.width, canvas.height);
+
+                canvas.toBlob((blob) => {
+                    if (!blob) return resolve(null);
+                    compressedBlob = blob;
+                    if (compressedObjectUrl) URL.revokeObjectURL(compressedObjectUrl);
+                    compressedObjectUrl = URL.createObjectURL(blob);
+                    compressedPreview.src = compressedObjectUrl;
+
+                    compressedSizeEl.textContent = formatBytes(blob.size);
+                    compressedBadge.textContent = 'PNG';
+                    const saved = currentFile ? Math.round(((currentFile.size - blob.size) / currentFile.size) * 100) : 0;
+                    savedPercentEl.textContent = saved > 0 ? `-${saved}%` : '0%';
+                    directLinkInput.value = getCleanFileName(currentFile ? currentFile.name : 'image');
+                    resolve(blob);
+                }, mime);
+            });
         }
 
-        // --- إدارة رمز الدخول (PIN) ---
-        function getAdminPin() {
-            return localStorage.getItem(PIN_KEY) || '1234';
-        }
+        formatSelect.addEventListener('change', () => compressImage());
+        qualitySlider.addEventListener('input', () => {
+            qualityValue.textContent = `${qualitySlider.value}%`;
+            compressImage();
+        });
 
-        toggleAdminBtn.addEventListener('click', () => {
-            if (isAdminUnlocked) {
-                adminPanel.classList.toggle('hidden');
+        // ضغط تلقائي أقل من 5 ميجابايت مع بقاء الصيغة PNG فقط
+        autoUnder5MbBtn.addEventListener('click', async () => {
+            if (!currentImage.src) return;
+            const MAX_BYTES = 5 * 1024 * 1024;
+            if (compressedBlob && compressedBlob.size <= MAX_BYTES) {
+                showToast('الصورة بالفعل بصيغة PNG وأقل من 5 ميجابايت ✅');
                 return;
             }
-            pinInput.value = '';
-            pinModal.classList.remove('hidden');
-            pinInput.focus();
+            for (let s = 95; s >= 25; s -= 5) {
+                const blob = await compressImage(s / 100);
+                if (blob && blob.size <= MAX_BYTES) {
+                    qualitySlider.value = s;
+                    qualityValue.textContent = `${s}%`;
+                    showToast(`تم الضغط بصيغة PNG إلى ${formatBytes(blob.size)} ✅`);
+                    return;
+                }
+            }
+            showToast('تم تقليل حجم PNG لأدنى قدر ممكن');
         });
 
         pinCancelBtn.addEventListener('click', () => {
@@ -635,65 +688,6 @@
             };
             reader.readAsDataURL(file);
         }
-
-        function compressImage(overrideQuality = null) {
-            if (!currentImage.src) return Promise.resolve(null);
-            const mime = formatSelect.value;
-            const q = overrideQuality !== null ? overrideQuality : Number(qualitySlider.value) / 100;
-
-            return new Promise((resolve) => {
-                const canvas = document.createElement('canvas');
-                canvas.width = currentImage.naturalWidth;
-                canvas.height = currentImage.naturalHeight;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(currentImage, 0, 0);
-
-                canvas.toBlob((blob) => {
-                    if (!blob) return resolve(null);
-                    compressedBlob = blob;
-                    if (compressedObjectUrl) URL.revokeObjectURL(compressedObjectUrl);
-                    compressedObjectUrl = URL.createObjectURL(blob);
-                    compressedPreview.src = compressedObjectUrl;
-
-                    compressedSizeEl.textContent = formatBytes(blob.size);
-                    compressedBadge.textContent = getExtensionFromMime(mime).toUpperCase();
-                    const saved = currentFile ? Math.round(((currentFile.size - blob.size) / currentFile.size) * 100) : 0;
-                    savedPercentEl.textContent = saved > 0 ? `-${saved}%` : '0%';
-                    directLinkInput.value = getCleanFileName(currentFile ? currentFile.name : 'image', mime);
-                    resolve(blob);
-                }, mime, q);
-            });
-        }
-
-        formatSelect.addEventListener('change', () => compressImage());
-        qualitySlider.addEventListener('input', () => {
-            qualityValue.textContent = `${qualitySlider.value}%`;
-            compressImage();
-        });
-
-        // ضغط تلقائي أقل من 5 ميجابايت
-        autoUnder5MbBtn.addEventListener('click', async () => {
-            if (!currentImage.src) return;
-            const MAX_BYTES = 5 * 1024 * 1024;
-            if (compressedBlob && compressedBlob.size <= MAX_BYTES) {
-                showToast('الصورة بالفعل أقل من 5 ميجابايت ✅');
-                return;
-            }
-            // إذا كانت PNG كبيرة، نحولها إلى WebP لأنها تحافظ على الجودة وتصغر الحجم كثيراً
-            if (formatSelect.value === 'image/png') {
-                formatSelect.value = 'image/webp';
-            }
-            for (let q = 95; q >= 30; q -= 5) {
-                const blob = await compressImage(q / 100);
-                if (blob && blob.size <= MAX_BYTES) {
-                    qualitySlider.value = q;
-                    qualityValue.textContent = `${q}%`;
-                    showToast(`تم الضغط إلى ${formatBytes(blob.size)} بجودة ${q}% ✅`);
-                    return;
-                }
-            }
-            showToast('تم تقليل الحجم لأدنى قدر ممكن مع الحفاظ على الأبعاد');
-        });
 
         resetBtn.addEventListener('click', () => {
             currentFile = null;
