@@ -425,6 +425,17 @@
                 </button>
             </div>
 
+            <div id="cloudflare-status" class="mb-5 rounded-2xl border border-awtath-border bg-awtath-darkBg p-4">
+                <div class="flex items-center justify-between gap-3">
+                    <div><p class="text-sm font-extrabold text-white">تخزين أوتاث السحابي</p><p id="cloudflare-status-text" class="text-xs text-awtath-muted mt-1">جارٍ فحص الاتصال...</p></div>
+                    <span id="cloudflare-status-badge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-awtath-border text-awtath-muted">يفحص</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 mt-4">
+                    <div class="rounded-xl bg-awtath-cardBg p-3"><strong id="cloudflare-product-count" class="block text-xl text-awtath-orange">—</strong><span class="text-[11px] text-awtath-muted">منتجات في التخزين السحابي</span></div>
+                    <div class="rounded-xl bg-awtath-cardBg p-3"><strong id="cloudflare-total-count" class="block text-xl text-white">—</strong><span class="text-[11px] text-awtath-muted">إجمالي منتجات الكتالوج</span></div>
+                </div>
+                <button type="button" onclick="refreshCloudflareProducts()" class="mt-3 text-xs font-bold text-awtath-orange hover:text-white">تحديث بيانات التخزين</button>
+            </div>
             <form onsubmit="submitNewProduct(event)" class="space-y-5">
                 <div onclick="document.getElementById('new-prod-image-input').click()" class="border-2 border-dashed border-awtath-border hover:border-awtath-orange rounded-2xl p-6 text-center cursor-pointer bg-awtath-darkBg transition-all">
                     <input type="file" id="new-prod-image-input" accept="image/*" multiple class="hidden" onchange="previewNewProductImage(event)">
@@ -610,6 +621,20 @@
         // 🔑 ضعي مفتاح Gemini API (AIzaSy...) مقسوماً إلى نصفين هنا قبل الرفع لـ GitHub:
         // =========================================================================
 const CLOUDFLARE_WORKER_URL = "https://awtath-ai.des-otath.workers.dev";
+        const USE_CLOUDFLARE_KV = true;
+        let cloudflareProductsCount = 0;
+        const getCloudflareSecret = () => localStorage.getItem('awtath_r2_secret') || '';
+        function updateCloudflareCounter(connected = true, message = '') {
+            const status = document.getElementById('cloudflare-status-text');
+            const badge = document.getElementById('cloudflare-status-badge');
+            const cloudCount = document.getElementById('cloudflare-product-count');
+            const totalCount = document.getElementById('cloudflare-total-count');
+            if (status) status.textContent = message || (connected ? 'متصل — تتم مزامنة المنتجات مع التخزين السحابي.' : 'تعذر الاتصال بالتخزين السحابي.');
+            if (badge) { badge.textContent = connected ? 'متصل' : 'غير متصل'; badge.className = `text-xs font-bold px-3 py-1.5 rounded-full ${connected ? 'bg-emerald-500/15 text-emerald-400' : 'bg-red-500/15 text-red-400'}`; }
+            if (cloudCount) cloudCount.textContent = String(cloudflareProductsCount);
+            if (totalCount) totalCount.textContent = String(PRODUCTS.length);
+        }
+        async function refreshCloudflareProducts() { await loadProductsFromKv(); }
 
         const DEFAULT_PRODUCTS = [
             {
@@ -805,22 +830,22 @@ const CLOUDFLARE_WORKER_URL = "https://awtath-ai.des-otath.workers.dev";
             window.showToast('تم تحديث وحفظ الرمز السري الجديد بنجاح!');
         };
 
-        window.deleteProduct = function(productId) {
-            if (!isAdminMode) {
-                window.showToast('هذه الصلاحية متاحة لمسؤولة المتجر فقط');
-                return;
-            }
+        window.deleteProduct = async function(productId) {
+            if (!isAdminMode) { window.showToast('هذه الصلاحية متاحة لمسؤولة المتجر فقط'); return; }
             const target = PRODUCTS.find(p => p.id === productId);
             if (!target) return;
-
-            if (!target.isCustom && !deletedDefaultIds.includes(productId)) {
-                deletedDefaultIds.push(productId);
+            if (target.isFromKv && target.kvKey && USE_CLOUDFLARE_KV) {
+                try {
+                    const secret = getCloudflareSecret();
+                    const res = await fetch(`${CLOUDFLARE_WORKER_URL}/r2/delete`, { method: 'DELETE', headers: { 'Content-Type': 'application/json', ...(secret ? { 'X-Admin-Secret': secret } : {}) }, body: JSON.stringify({ key: target.kvKey, url: target.image }) });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    cloudflareProductsCount = Math.max(0, cloudflareProductsCount - 1);
+                } catch (err) { window.showToast('تعذر حذف المنتج من التخزين السحابي؛ لم يتم حذفه من الكتالوج'); updateCloudflareCounter(false); return; }
             }
+            if (!target.isCustom && !target.isFromKv && !deletedDefaultIds.includes(productId)) deletedDefaultIds.push(productId);
             PRODUCTS = PRODUCTS.filter(p => p.id !== productId);
-            saveProductsStateToStorage();
-            window.filterProducts();
-            window.populateFeaturedProductSelect();
-            window.showToast(`تم حذف "${target.name}" من الكتالوج`);
+            saveProductsStateToStorage(); window.filterProducts(); window.populateFeaturedProductSelect();
+            updateCloudflareCounter(true); window.showToast(`تم حذف "${target.name}" من الكتالوج`);
         };
 
         const ROOM_TYPES = [
@@ -1087,32 +1112,51 @@ const CLOUDFLARE_WORKER_URL = "https://awtath-ai.des-otath.workers.dev";
             renderPendingProductsList();
         };
 
-        window.submitNewProduct = function(event) {
+        window.submitNewProduct = async function(event) {
             event.preventDefault();
             if (!isAdminMode) return;
-            if (pendingNewProducts.length === 0) {
-                window.showToast('يرجى تحديد صورة واحدة على الأقل');
-                return;
-            }
-
-            const newEntries = pendingNewProducts.map((item, i) => ({
-                id: 'awt-custom-' + Date.now() + '-' + i,
-                name: item.name.trim() || 'قطعة أثاث أوتاث',
-                category: item.category,
-                price: item.price || 1200,
-                dims: item.dims || 'مقاس قياسي',
-                desc: 'قطعة أثاث حصرية من تشكيلة أوتاث متاحة للتجربة الواقعية في مساحتك.',
-                image: item.image,
-                isCustom: true
-            }));
-
-            PRODUCTS = [...newEntries, ...PRODUCTS];
-            saveProductsStateToStorage();
-            window.filterProducts();
-            window.populateFeaturedProductSelect(newEntries[0].id);
-            window.closeAddProductModal();
-            window.showToast(`تم حفظ وإضافة ${newEntries.length} ${newEntries.length === 1 ? 'منتج' : 'منتجات'} بنجاح!`);
+            if (pendingNewProducts.length === 0) { window.showToast('يرجى تحديد صورة واحدة على الأقل'); return; }
+            const submitButton = event.submitter || event.target.querySelector('button[type="submit"]');
+            if (submitButton) { submitButton.disabled = true; submitButton.textContent = 'جارٍ حفظ المنتجات...'; }
+            const newEntries = [];
+            try {
+                for (let i = 0; i < pendingNewProducts.length; i++) {
+                    const item = pendingNewProducts[i];
+                    let imageUrl = item.image, kvKey = null, savedToKv = false;
+                    if (USE_CLOUDFLARE_KV) {
+                        try {
+                            const secret = getCloudflareSecret();
+                            const res = await fetch(`${CLOUDFLARE_WORKER_URL}/r2/upload`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(secret ? { 'X-Admin-Secret': secret } : {}) }, body: JSON.stringify({ fileName: item.name.trim() || 'قطعة أثاث أوتاث', url: imageUrl, category: item.category || 'كنب ومجالس', price: item.price || 1200 }) });
+                            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                            const data = await res.json();
+                            if (!data || !data.key) throw new Error('لم يُرجع الخادم مفتاح المنتج');
+                            kvKey = data.key; imageUrl = data.url || imageUrl; savedToKv = true; cloudflareProductsCount++;
+                        } catch (err) { console.error('Cloudflare upload failed:', err); }
+                    }
+                    newEntries.push({ id: kvKey || ('awt-custom-' + Date.now() + '-' + i), kvKey, name: item.name.trim() || 'قطعة أثاث أوتاث', category: item.category, price: item.price || 1200, dims: item.dims || 'مقاس قياسي', desc: 'قطعة أثاث حصرية من تشكيلة أوتاث متاحة للتجربة الواقعية في مساحتك.', image: imageUrl, isCustom: !savedToKv, isFromKv: savedToKv });
+                }
+                PRODUCTS = [...newEntries, ...PRODUCTS];
+                saveProductsStateToStorage(); window.filterProducts(); window.populateFeaturedProductSelect(newEntries[0].id); window.closeAddProductModal();
+                updateCloudflareCounter(true, newEntries.every(p => p.isFromKv) ? 'تمت مزامنة جميع المنتجات مع Cloudflare.' : 'تمت الإضافة؛ بعض المنتجات حُفظت محلياً لتعذر رفعها للسحابة.');
+                const cloudSaved = newEntries.filter(p => p.isFromKv).length;
+                window.showToast(`تمت إضافة ${newEntries.length} منتج؛ حُفظ ${cloudSaved} في التخزين السحابي`);
+            } finally { if (submitButton) { submitButton.disabled = false; submitButton.textContent = 'حفظ وإضافة جميع المنتجات المختارة'; } }
         };
+
+        async function loadProductsFromKv() {
+            if (!USE_CLOUDFLARE_KV) { updateCloudflareCounter(false, 'التخزين السحابي غير مفعّل.'); return; }
+            try {
+                const res = await fetch(`${CLOUDFLARE_WORKER_URL}/r2/list`, { cache: 'no-store' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                const items = Array.isArray(data.items) ? data.items : [];
+                cloudflareProductsCount = items.length;
+                const kvProducts = items.map((item, idx) => ({ id: item.key || `kv-${idx}`, kvKey: item.key, name: (item.name || 'قطعة أثاث أوتاث').trim(), category: item.category || 'كنب ومجالس', price: Number(item.price) || 1500, dims: item.dims || 'مقاس قياسي', desc: item.desc || 'قطعة أثاث محفوظة في مستودع أوتاث السحابي.', image: item.url, isFromKv: true })).filter(p => p.image);
+                const kvIds = new Set(kvProducts.map(p => p.id));
+                PRODUCTS = [...kvProducts, ...customSavedProducts.filter(p => !p.isFromKv && !kvIds.has(p.id)), ...DEFAULT_PRODUCTS.filter(p => !deletedDefaultIds.includes(p.id))];
+                window.filterProducts(); window.populateFeaturedProductSelect(); updateCloudflareCounter(true, 'تم الاتصال وتحميل المنتجات من Cloudflare بنجاح.');
+            } catch (err) { console.error('Cloudflare KV load failed:', err); updateCloudflareCounter(false, 'تعذر تحميل المنتجات السحابية؛ يتم عرض المنتجات المحلية.'); }
+        }
 
         // =========================================================================
         // خطوات استوديو التصميم الذكي
@@ -1565,6 +1609,7 @@ const CLOUDFLARE_WORKER_URL = "https://awtath-ai.des-otath.workers.dev";
             window.renderRoomTypes();
             window.renderStyles();
             window.populateFeaturedProductSelect();
+            loadProductsFromKv();
             if (window.lucide) window.lucide.createIcons();
         }
 
