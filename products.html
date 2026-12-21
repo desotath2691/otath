@@ -187,7 +187,7 @@
                         </svg>
                     </div>
                     <h3 class="text-lg font-extrabold text-[#3F2E28]">اسحب وأفلت صورة المنتج هنا أو اضغط للاختيار</h3>
-                    <p class="text-sm text-[#7D6B62] mt-1">تدعم PNG, JPG, WEBP — أو انسخ أي صورة والصقها مباشرة (<kbd class="px-1.5 py-0.5 rounded bg-white border border-[#D8CBBF] text-xs font-bold text-[#3F2E28]">Ctrl+V</kbd>)</p>
+                    <p class="text-sm text-[#7D6B62] mt-1">تدعم أي حجم صورة (PNG, JPG, WEBP) — يتم ضغطها تلقائياً لتصبح أقل من 5 ميجابايت بصيغة PNG. يمكنك أيضاً اللصق مباشرة (<kbd class="px-1.5 py-0.5 rounded bg-white border border-[#D8CBBF] text-xs font-bold text-[#3F2E28]">Ctrl+V</kbd>)</p>
                 </div>
 
                 <!-- مساحة العمل بعد اختيار الصورة -->
@@ -676,13 +676,30 @@
             const reader = new FileReader();
             reader.onload = (e) => {
                 currentImage = new Image();
-                currentImage.onload = () => {
+                currentImage.onload = async () => {
                     originalPreview.src = e.target.result;
                     originalSizeEl.textContent = formatBytes(file.size);
                     originalBadge.textContent = file.type.replace('image/', '').toUpperCase();
                     imageDimensions.textContent = `${currentImage.naturalWidth} × ${currentImage.naturalHeight}`;
                     workspace.classList.remove('hidden');
-                    compressImage();
+
+                    // ضغط مبدئي
+                    await compressImage();
+
+                    // إذا كان الناتج بعد الضغط أكبر من 5 ميجابايت، يتم ضغطه تلقائياً ليصبح أقل من 5 ميجابايت
+                    const MAX_BYTES = 5 * 1024 * 1024;
+                    if (compressedBlob && compressedBlob.size > MAX_BYTES) {
+                        for (let s = 95; s >= 20; s -= 5) {
+                            const blob = await compressImage(s / 100);
+                            if (blob && blob.size <= MAX_BYTES) {
+                                qualitySlider.value = s;
+                                qualityValue.textContent = `${s}%`;
+                                showToast(`تم ضغط الصورة تلقائياً إلى ${formatBytes(blob.size)} (أقل من 5 ميجابايت) ✅`);
+                                return;
+                            }
+                        }
+                        showToast('تم تقليل حجم الصورة لأدنى قدر ممكن بصيغة PNG');
+                    }
                 };
                 currentImage.src = e.target.result;
             };
