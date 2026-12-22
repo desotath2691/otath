@@ -636,68 +636,16 @@ const CLOUDFLARE_WORKER_URL = "https://awtath-ai.des-otath.workers.dev";
         }
         async function refreshCloudflareProducts() { await loadProductsFromKv(); }
 
-        const DEFAULT_PRODUCTS = [
-            {
-                id: 'awt-1',
-                name: 'كنبة أوتاث المخملية الفاخرة',
-                category: 'كنب ومجالس',
-                price: 3450,
-                dims: '230 × 95 × 82 سم',
-                desc: 'كنبة ثلاثية مكسوة بالمخمل الفاخر مع أرجل خشب الزان الطبيعي.',
-                image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80'
-            },
-            {
-                id: 'awt-2',
-                name: 'كرسي استرخاء نجد المودرن',
-                category: 'كراسي',
-                price: 1180,
-                dims: '78 × 82 × 85 سم',
-                desc: 'كرسي صالون مريح بتصميم انسيابي وقماش كتان مقاوم للبقع.',
-                image: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=900&q=80'
-            },
-            {
-                id: 'awt-3',
-                name: 'طاولة قهوة رخام وخشب الجوز',
-                category: 'طاولات',
-                price: 1490,
-                dims: '120 × 65 × 42 سم',
-                desc: 'طاولة وسط دائرية الحواف تجمع بين دفء الخشب وأناقة السطح الرخامي.',
-                image: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=900&q=80'
-            },
-            {
-                id: 'awt-4',
-                name: 'طقم جلسة خارجية أوتاث (4 قطع)',
-                category: 'جلسات خارجية',
-                price: 3250,
-                dims: 'كنبة ثنائية + كرسيين + طاولة',
-                desc: 'طقم جلسة خارجية مقاوم للعوامل الجوية بوسائد مريحة وإطار متين.',
-                image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80'
-            },
-            {
-                id: 'awt-5',
-                name: 'سرير أوتاث المنجد الفاخر (كينج)',
-                category: 'غرفة النوم',
-                price: 4290,
-                dims: '200 × 200 × 125 سم',
-                desc: 'سرير مزدوج بتصميم عصري مبطن بقماش الكتان الفاخر وقاعدة خشبية صلبة.',
-                image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80'
-            },
-            {
-                id: 'awt-6',
-                name: 'وحدة إضاءة أرضية نحاسية دافئة',
-                category: 'إضاءة وديكور',
-                price: 790,
-                dims: 'الارتفاع 165 سم',
-                desc: 'إضاءة محيطية ناعمة تضفي أجواء دافئة على زوايا المجلس والمعيشة.',
-                image: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=900&q=80'
-            }
-        ];
+        // يبدأ الكتالوج فارغاً؛ أضيفي منتجاتك وصورها من لوحة الإدارة.
+        const DEFAULT_PRODUCTS = [];
 
         const STORAGE_CUSTOM_KEY = 'awtath_custom_products_v1';
         const STORAGE_DELETED_KEY = 'awtath_deleted_default_ids_v1';
 
         let deletedDefaultIds = JSON.parse(localStorage.getItem(STORAGE_DELETED_KEY) || '[]');
-        let customSavedProducts = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_KEY) || '[]');
+        // لا نعرض المنتجات المحلية القديمة في النسخة النظيفة؛ المنتجات الجديدة ستُحفظ كالمعتاد.
+        localStorage.removeItem(STORAGE_CUSTOM_KEY);
+        let customSavedProducts = [];
 
         let PRODUCTS = [
             ...customSavedProducts,
@@ -854,7 +802,8 @@ const CLOUDFLARE_WORKER_URL = "https://awtath-ai.des-otath.workers.dev";
             { id: 'نوم', label: 'نوم', icon: 'bed-double' },
             { id: 'طعام', label: 'طعام', icon: 'utensils' },
             { id: 'مكتب', label: 'مكتب', icon: 'monitor' },
-            { id: 'مدخل', label: 'مدخل', icon: 'door-open' }
+            { id: 'مدخل', label: 'مدخل', icon: 'door-open' },
+            { id: 'جلسة خارجية', label: 'جلسة خارجية', icon: 'trees' }
         ];
 
         const DECOR_STYLES = [
