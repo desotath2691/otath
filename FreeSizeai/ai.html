@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موسّع الصور الذكي | توسيع خارجي واقعي بدون تمطيط</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Arabic & Latin Typography (Cairo + Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['Inter', 'monospace'],
+          },
+          colors: {
+            studio: {
+              950: '#090b10',
+              900: '#0f121a',
+              800: '#161b26',
+              700: '#1f2636',
+              600: '#2c3549',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #090b10;
+      color: #f1f5f9;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle checkerboard background for workspace preview */
+    .checker-bg {
+      background-color: #161b26;
+      background-image:
+        linear-gradient(45deg, #1f2636 25%, transparent 25%),
+        linear-gradient(-45deg, #1f2636 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1f2636 75%),
+        linear-gradient(-45deg, transparent 75%, #1f2636 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+
+    /* Custom sleek scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f121a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c3549;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #263044;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #818cf8, #6366f1);
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.55);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* AI Scanning Shimmer Animation */
+    @keyframes scanLine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+    .ai-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 20%,
+        rgba(99, 102, 241, 0.25) 45%,
+        rgba(168, 85, 247, 0.35) 50%,
+        rgba(99, 102, 241, 0.25) 55%,
+        transparent 80%
+      );
+      animation: scanLine 2.1s infinite linear;
+    }
+
+    /* Touch safety for interactive canvas and split slider */
+    #editorCanvas,
+    #compareContainer {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-studio-950 text-slate-100 selection:bg-indigo-500/30">
+
+  <!-- Toast Notification Container (No alert()/confirm() used) -->
+  <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92vw] max-w-md pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-studio-950/90 backdrop-blur-xl">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
+          <!-- Expand Icon SVG -->
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-2">
+            موسّع الصور الذكي
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              بدون تمطيط
+            </span>
+          </h1>
+          <p class="text-xs text-slate-400">توسيع خارجي واقعي بالذكاء الاصطناعي مع الحفاظ التام على أبعاد العناصر الأصلية</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="headerUploadBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-studio-800 hover:bg-studio-700 border border-slate-700/80 text-xs sm:text-sm font-semibold text-slate-200 transition active:scale-95"
+        >
+          <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>رفع صورة</span>
+        </button>
+
+        <button
+          id="downloadAllBtn"
+          type="button"
+          disabled
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold text-white shadow-md shadow-emerald-600/20 transition active:scale-95"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>تحميل الكل (<span id="generatedCountBadge">0</span>)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hidden File Input -->
+  <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+
+  <!-- Main Studio Workspace -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- RIGHT SIDEBAR (Controls & Presets - RTL first column) -->
+    <aside class="lg:col-span-4 xl:col-span-4 flex flex-col gap-4">
+
+      <!-- 1. Image Upload & Info Card -->
+      <section class="rounded-2xl bg-studio-900 border border-slate-800/90 p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-xs font-extrabold">1</span>
+            الصورة الأصلية
+          </h2>
+          <span id="originalMetaBadge" class="hidden text-[11px] font-mono px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700"></span>
+        </div>
+
+        <div
+          id="dropZone"
+          class="group relative border-2 border-dashed border-slate-700 hover:border-indigo-500/80 rounded-xl p-4 text-center cursor-pointer transition bg-studio-950/60 hover:bg-indigo-500/5"
+        >
+          <div id="dropZoneEmpty" class="py-3 flex flex-col items-center gap-2">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 group-hover:scale-105 transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+              </svg>
+            </div>
+            <p class="text-sm font-bold text-slate-200">اضغط لاختيار صورة أو اسحبها هنا</p>
+            <p class="text-xs text-slate-400">يدعم PNG و JPG و WebP بأعلى دقة</p>
+          </div>
+
+          <div id="dropZoneLoaded" class="hidden flex items-center gap-3 text-right">
+            <img id="sourceThumb" src="" alt="الصورة المرفوعة" class="w-16 h-16 rounded-xl object-cover border border-slate-700 bg-studio-800 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <p id="sourceFileName" class="text-xs font-bold text-white truncate"></p>
+              <p id="sourceDimsText" class="text-[11px] text-slate-400 font-mono mt-0.5"></p>
+              <span class="inline-block mt-1.5 text-[11px] text-indigo-400 font-semibold group-hover:underline">تغيير الصورة</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Multi-Size Presets Card -->
+      <section class="rounded-2xl bg-studio-900 border border-slate-800/90 p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-xs font-extrabold">2</span>
+            المقاسات المطلوبة
+          </h2>
+          <button
+            id="toggleSelectAllBtn"
+            type="button"
+            class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition px-2 py-1 rounded-lg hover:bg-indigo-500/10"
+          >
+            تحديد الكل للتوليد الجماعي
+          </button>
+        </div>
+
+        <!-- Presets Grid populated via JS -->
+        <div id="presetsGrid" class="grid grid-cols-2 gap-2.5"></div>
+
+        <!-- Custom Size Panel -->
+        <div class="mt-3 pt-3 border-t border-slate-800">
+          <button
+            id="customPresetToggle"
+            type="button"
+            class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-studio-800/70 hover:bg-studio-800 border border-slate-700/70 text-xs font-semibold text-slate-300 transition"
+          >
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+              </svg>
+              مقاس مخصص (بالبكسل)
+            </span>
+            <span id="customChevron" class="text-slate-400 transition-transform">▾</span>
+          </button>
+
+          <div id="customSizeFields" class="hidden mt-2.5 grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">العرض (px)</label>
+              <input id="customWidthInput" type="number" min="100" max="4096" value="1600" class="w-full px-3 py-2 rounded-xl bg-studio-950 border border-slate-700 text-xs font-mono text-white focus:border-indigo-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">الارتفاع (px)</label>
+              <input id="customHeightInput" type="number" min="80" max="4096" value="600" class="w-full px-3 py-2 rounded-xl bg-studio-950 border border-slate-700 text-xs font-mono text-white focus:border-indigo-500 focus:outline-none" />
+            </div>
+            <button
+              id="applyCustomSizeBtn"
+              type="button"
+              class="col-span-2 py-2 rounded-xl bg-violet-600/80 hover:bg-violet-500 text-xs font-bold text-white transition"
+            >
+              تطبيق المقاس المخصص
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Position, Scale & Smart Expansion Settings -->
+      <section class="rounded-2xl bg-studio-900 border border-slate-800/90 p-4 shadow-xl space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-xs font-extrabold">3</span>
+            إعدادات التموضع والتوسيع
+          </h2>
+          <button id="resetPlacementBtn" type="button" class="text-[11px] text-slate-400 hover:text-white transition">
+            إعادة ضبط
+          </button>
+        </div>
+
+        <!-- Proportional Scale Slider (NEVER stretches) -->
+        <div>
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="text-slate-300 font-semibold">حجم الصورة الأصلية (متناسب 100%)</span>
+            <span id="scaleValueLabel" class="font-mono font-bold text-indigo-300 bg-indigo-500/15 px-2 py-0.5 rounded-md">100%</span>
+          </div>
+          <input id="scaleSlider" type="range" min="25" max="100" value="100" class="w-full" />
+          <p class="text-[11px] text-slate-400 mt-1">قلّل الحجم لترك مساحة أكبر حول الصورة ليتم توسيعها خارجياً.</p>
+        </div>
+
+        <!-- Quick Alignment Buttons -->
+        <div>
+          <span class="block text-xs text-slate-300 font-semibold mb-1.5">تموضع سريع داخل الإطار</span>
+          <div class="grid grid-cols-5 gap-1.5">
+            <button data-align="right" type="button" class="align-btn py-2 rounded-xl bg-studio-800 hover:bg-studio-700 border border-slate-700/80 text-[11px] font-semibold text-slate-200 transition">يمين</button>
+            <button data-align="center" type="button" class="align-btn py-2 rounded-xl bg-indigo-600/25 border border-indigo-500/60 text-[11px] font-bold text-indigo-200 transition">وسط</button>
+            <button data-align="left" type="button" class="align-btn py-2 rounded-xl bg-studio-800 hover:bg-studio-700 border border-slate-700/80 text-[11px] font-semibold text-slate-200 transition">يسار</button>
+            <button data-align="top" type="button" class="align-btn py-2 rounded-xl bg-studio-800 hover:bg-studio-700 border border-slate-700/80 text-[11px] font-semibold text-slate-200 transition">أعلى</button>
+            <button data-align="bottom" type="button" class="align-btn py-2 rounded-xl bg-studio-800 hover:bg-studio-700 border border-slate-700/80 text-[11px] font-semibold text-slate-200 transition">أسفل</button>
+          </div>
+        </div>
+
+        <!-- Optional Prompt Direction -->
+        <div>
+          <label for="promptInput" class="block text-xs text-slate-300 font-semibold mb-1.5">
+            توجيه إضافي للخلفية الموسّعة <span class="text-slate-500 font-normal">(اختياري)</span>
+          </label>
+          <textarea
+            id="promptInput"
+            rows="2"
+            placeholder="مثال: أكمل الخلفية بنفس الإضاءة والظلال الطبيعية، أو أضف طاولة رخامية فاخرة..."
+            class="w-full px-3 py-2 rounded-xl bg-studio-950 border border-slate-700/90 text-xs text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Pixel-Lock Original Protection Toggle -->
+        <div class="p-3 rounded-xl bg-studio-950/80 border border-slate-800 space-y-2.5">
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input id="pixelLockCheckbox" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded accent-indigo-500 cursor-pointer" />
+            <div>
+              <span class="block text-xs font-bold text-slate-200">حماية العناصر الأصلية بدقة 100%</span>
+              <span class="block text-[11px] text-slate-400">يدمج صورتك الأصلية بدقتها الكاملة فوق التوسيع لضمان عدم تغيّر النصوص أو التفاصيل نهائياً.</span>
+            </div>
+          </label>
+
+          <div id="featherControlWrap" class="pt-1">
+            <div class="flex items-center justify-between text-[11px] mb-1">
+              <span class="text-slate-400">نعومة دمج الحواف</span>
+              <span id="featherValueLabel" class="font-mono text-slate-300">14px</span>
+            </div>
+            <input id="featherSlider" type="range" min="0" max="40" value="14" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Action Generate Buttons -->
+        <div class="flex flex-col gap-2.5 pt-1">
+          <button
+            id="expandCurrentBtn"
+            type="button"
+            disabled
+            class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-l from-indigo-600 via-violet-600 to-indigo-600 hover:from-indigo-500 hover:to-violet-500 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-extrabold text-white shadow-lg shadow-indigo-600/30 transition active:scale-[0.99] flex items-center justify-center gap-2"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+            </svg>
+            <span id="expandCurrentBtnText">توسيع المقاس الحالي ذكياً</span>
+          </button>
+
+          <button
+            id="expandBatchBtn"
+            type="button"
+            disabled
+            class="w-full py-2.5 px-4 rounded-xl bg-studio-800 hover:bg-studio-700 disabled:opacity-40 disabled:cursor-not-allowed border border-indigo-500/40 text-xs font-bold text-indigo-200 transition active:scale-[0.99] flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+            <span id="expandBatchBtnText">توليد المقاسات المحددة دفعة واحدة (0)</span>
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- MAIN STAGE (Interactive Canvas, Comparison Viewer & Results Gallery) -->
+    <section class="lg:col-span-8 xl:col-span-8 flex flex-col gap-4">
+
+      <!-- Main Preview Card -->
+      <div class="rounded-2xl bg-studio-900 border border-slate-800/90 shadow-2xl overflow-hidden flex flex-col">
+
+        <!-- Stage Top Bar -->
+        <div class="px-4 py-3 border-b border-slate-800 bg-studio-950/60 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span id="activePresetTitle" class="text-sm font-bold text-white">بانر عريض جداً</span>
+            <span id="activePresetDims" class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              2732 × 850 px
+            </span>
+            <span id="stageModeBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300">
+              وضع التموضع
+            </span>
+          </div>
+
+          <!-- Switch between Editor and Result when result exists for active preset -->
+          <div id="viewModeSwitcher" class="hidden inline-flex items-center p-1 rounded-xl bg-studio-800 border border-slate-700/80">
+            <button id="modeResultBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">النتيجة والمقارنة</button>
+            <button id="modeEditBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">تعديل التموضع</button>
+          </div>
+        </div>
+
+        <!-- Workspace Stage Container -->
+        <div id="stageWrapper" class="relative min-h-[340px] sm:min-h-[460px] lg:min-h-[520px] p-4 sm:p-6 flex flex-col items-center justify-center bg-[#0c0f17] overflow-hidden">
+
+          <!-- Empty State (Before Upload) -->
+          <div id="stageEmptyState" class="text-center max-w-md mx-auto py-10">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gradient-to-br from-indigo-500/20 to-fuchsia-500/20 border border-indigo-500/30 flex items-center justify-center">
+              <svg class="w-10 h-10 text-indigo-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">ابدأ برفع صورتك لتوسيعها بواقعية</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">
+              سيتم تثبيت أبعاد صورتك الأصلية بدقة بدون أي شد أو تمطيط، وسيقوم الذكاء الاصطناعي بإكمال المساحات الخارجية الفارغة بواقعية مطابقة للإضاءة والمشهد.
+            </p>
+            <button
+              id="stageUploadBtn"
+              type="button"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-bold text-white shadow-lg shadow-indigo-600/30 transition active:scale-95"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              اختيار صورة من الجهاز
+            </button>
+          </div>
+
+          <!-- Interactive Placement Canvas (Editor Mode) -->
+          <div id="editorStage" class="hidden w-full flex flex-col items-center justify-center gap-3">
+            <div id="canvasOuterBox" class="relative rounded-xl overflow-hidden shadow-2xl ring-1 ring-slate-700/80 checker-bg flex items-center justify-center">
+              <canvas id="editorCanvas" class="block cursor-grab active:cursor-grabbing"></canvas>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-400">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-studio-800 border border-slate-700/70">
+                <span class="w-2.5 h-2.5 rounded-sm bg-indigo-500/80 border border-indigo-300"></span>
+                اسحب الصورة الأصلية لتحديد مكانها
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-studio-800 border border-slate-700/70">
+                <span class="w-2.5 h-2.5 rounded-sm checker-bg border border-slate-500"></span>
+                المربعات الفارغة سيتم توسيعها ذكياً
+              </span>
+            </div>
+          </div>
+
+          <!-- Result & Before/After Comparison Stage -->
+          <div id="resultStage" class="hidden w-full flex flex-col items-center justify-center gap-3">
+            <div
+              id="compareContainer"
+              class="relative rounded-xl overflow-hidden shadow-2xl ring-1 ring-indigo-500/40 select-none bg-studio-950"
+            >
+              <!-- Expanded Result Image (Full layer) -->
+              <img id="resultImgEl" src="" alt="النتيجة بعد التوسيع" class="block w-full h-full object-contain pointer-events-none" />
+
+              <!-- Before Layer (Clipped by slider) -->
+              <div id="beforeOverlay" class="absolute inset-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 50% 0 0);">
+                <img id="beforeImgEl" src="" alt="قبل التوسيع" class="block w-full h-full object-contain" />
+              </div>
+
+              <!-- Vertical Divider Line & Handle -->
+              <div id="compareHandle" class="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_12px_rgba(0,0,0,0.85)] pointer-events-none" style="left: 50%;">
+                <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-studio-950 shadow-xl flex items-center justify-center border-2 border-indigo-500">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Labels -->
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md text-[11px] font-bold text-white pointer-events-none">
+                بعد التوسيع الذكي
+              </span>
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md text-[11px] font-bold text-slate-200 pointer-events-none">
+                قبل التوسيع
+              </span>
+            </div>
+
+            <p class="text-[11px] text-slate-400">اسحب الفاصل يميناً ويساراً للمقارنة بين الأصل والتوسيع الذكي</p>
+          </div>
+
+          <!-- AI Loading / Progress Overlay -->
+          <div id="loadingOverlay" class="hidden absolute inset-0 z-20 bg-studio-950/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
+            <div class="relative w-20 h-20 mb-5 rounded-2xl bg-indigo-500/15 border border-indigo-500/40 flex items-center justify-center overflow-hidden ai-shimmer">
+              <svg class="w-9 h-9 text-indigo-400 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+              </svg>
+            </div>
+            <h3 id="loadingTitle" class="text-base sm:text-lg font-extrabold text-white mb-1">جاري التوسيع الذكي بالذكاء الاصطناعي...</h3>
+            <p id="loadingSubtitle" class="text-xs sm:text-sm text-slate-300 max-w-md">يتم تحليل الإضاءة والبيئة المحيطة لتوسيع الصورة بواقعية وبدون أي تمطيط</p>
+
+            <!-- Batch Progress Bar -->
+            <div id="batchProgressWrap" class="hidden w-full max-w-sm mt-4">
+              <div class="flex justify-between text-xs text-indigo-300 font-semibold mb-1.5">
+                <span id="batchProgressLabel">1 / 6</span>
+                <span id="batchProgressPercent">16%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div id="batchProgressBar" class="h-full bg-gradient-to-l from-indigo-500 to-fuchsia-500 transition-all duration-300" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage Bottom Download / Action Bar (Visible when current preset has a result) -->
+        <div id="resultActionBar" class="hidden px-4 py-3 border-t border-slate-800 bg-studio-950/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-slate-400">صيغة الحفظ:</span>
+            <select id="exportFormatSelect" class="px-2.5 py-1.5 rounded-lg bg-studio-800 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-indigo-500">
+              <option value="image/png">PNG (دقة كاملة)</option>
+              <option value="image/jpeg">JPG (جودة عالية 95%)</option>
+              <option value="image/webp">WebP (خفيف للويب)</option>
+            </select>
+            <span id="exportExactDimsBadge" class="hidden sm:inline-block font-mono text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-1 rounded-lg"></span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="regenerateCurrentBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-studio-800 hover:bg-studio-700 border border-slate-700 text-xs font-bold text-slate-200 transition active:scale-95 flex items-center gap-1.5"
+            >
+              <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              توليد نسخة أخرى
+            </button>
+
+            <button
+              id="downloadCurrentBtn"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs sm:text-sm font-extrabold text-white shadow-md shadow-emerald-600/25 transition active:scale-95 flex items-center gap-1.5"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              تحميل المقاس الحالي
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generated Multi-Size Results Gallery -->
+      <div class="rounded-2xl bg-studio-900 border border-slate-800/90 p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              المقاسات المُولَّدة جاهزة للتحميل
+              <span id="galleryCountPill" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">0</span>
+            </h3>
+            <p class="text-[11px] text-slate-400">اضغط على أي نتيجة للمعاينة والمقارنة أو تحميلها مباشرة بالمقاس الدقيق</p>
+          </div>
+        </div>
+
+        <div id="resultsGalleryEmpty" class="py-6 text-center rounded-xl border border-dashed border-slate-800 bg-studio-950/40 text-xs text-slate-500">
+          لم يتم توليد أي مقاس بعد — اختر المقاس واضغط "توسيع المقاس الحالي ذكياً" أو حدد عدة مقاسات للتوليد الجماعي.
+        </div>
+
+        <div id="resultsGalleryGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Main Application Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONFIGURATION & PRESETS (All User-Requested Exact Dimensions)
+      // =========================================================================
+      const PRESETS = [
+        { id: 'banner_2732', label: 'بانر عريض جداً', width: 2732, height: 850, tag: '2732×850', desc: 'واجهة رئيسية' },
+        { id: 'square_1340', label: 'مربع متناسق', width: 1340, height: 1340, tag: '1340×1340', desc: '1:1 منشورات' },
+        { id: 'banner_1232', label: 'بانر ويب عريض', width: 1232, height: 392, tag: '1232×392', desc: 'بانر متاجر' },
+        { id: 'mobile_375',  label: 'بانر جوال نحيف', width: 375,  height: 103, tag: '375×103',  desc: 'شريط موبايل' },
+        { id: 'ratio_9_16',  label: 'عمودي 9:16',    width: 1080, height: 1920, tag: '9:16',    desc: 'ستوري / ريلز' },
+        { id: 'ratio_16_9',  label: 'أفقي 16:9',     width: 1920, height: 1080, tag: '16:9',    desc: 'شاشة عريضة' },
+      ];
+
+      // Supported Gemini Image aspect ratios for zero-distortion container mapping
+      const SUPPORTED_RATIOS = [
+        { name: '21:9', value: 21 / 9 },
+        { name: '16:9', value: 16 / 9 },
+        { name: '3:2',  value: 3 / 2 },
+        { name: '4:3',  value: 4 / 3 },
+        { name: '1:1',  value: 1 },
+        { name: '3:4',  value: 3 / 4 },
+        { name: '2:3',  value: 2 / 3 },
+        { name: '9:16', value: 9 / 16 },
+      ];
+
+      // =========================================================================
+      // 2. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        sourceImage: null,          // HTMLImageElement of user uploaded photo
+        sourceFileName: '',
+        activePresetId: 'banner_2732',
+        customPreset: { id: 'custom', label: 'مقاس مخصص', width: 1600, height: 600, tag: '1600×600', desc: 'مخصص' },
+        batchSelected: new Set(['banner_2732', 'square_1340', 'banner_1232', 'mobile_375', 'ratio_9_16', 'ratio_16_9']),
+
+        // Per-preset placement state: { [presetId]: { scale: 0.25..1, posX: 0..1, posY: 0..1 } }
+        placements: {},
+
+        // Per-preset generated results:
+        // { [presetId]: { rawAiImg, finalDataUrl, beforeDataUrl, targetW, targetH, layoutMeta, createdAt } }
+        results: {},
+
+        viewMode: 'edit',           // 'edit' | 'result'
+        pixelLock: true,
+        featherPx: 14,
+        isGenerating: false,
+        comparePercent: 50,         // Split comparison slider 0..100
+
+        // Drag state on interactive editor canvas
+        dragging: false,
+        dragStartClientX: 0,
+        dragStartClientY: 0,
+        dragStartPosX: 0.5,
+        dragStartPosY: 0.5,
+      };
+
+      // =========================================================================
+      // 3. DOM ELEMENTS
+      // =========================================================================
+      const dom = {
+        toastContainer: document.getElementById('toastContainer'),
+        fileInput: document.getElementById('fileInput'),
+        headerUploadBtn: document.getElementById('headerUploadBtn'),
+        stageUploadBtn: document.getElementById('stageUploadBtn'),
+        downloadAllBtn: document.getElementById('downloadAllBtn'),
+        generatedCountBadge: document.getElementById('generatedCountBadge'),
+
+        dropZone: document.getElementById('dropZone'),
+        dropZoneEmpty: document.getElementById('dropZoneEmpty'),
+        dropZoneLoaded: document.getElementById('dropZoneLoaded'),
+        sourceThumb: document.getElementById('sourceThumb'),
+        sourceFileName: document.getElementById('sourceFileName'),
+        sourceDimsText: document.getElementById('sourceDimsText'),
+        originalMetaBadge: document.getElementById('originalMetaBadge'),
+
+        presetsGrid: document.getElementById('presetsGrid'),
+        toggleSelectAllBtn: document.getElementById('toggleSelectAllBtn'),
+        customPresetToggle: document.getElementById('customPresetToggle'),
+        customChevron: document.getElementById('customChevron'),
+        customSizeFields: document.getElementById('customSizeFields'),
+        customWidthInput: document.getElementById('customWidthInput'),
+        customHeightInput: document.getElementById('customHeightInput'),
+        applyCustomSizeBtn: document.getElementById('applyCustomSizeBtn'),
+
+        scaleSlider: document.getElementById('scaleSlider'),
+        scaleValueLabel: document.getElementById('scaleValueLabel'),
+        resetPlacementBtn: document.getElementById('resetPlacementBtn'),
+        alignButtons: document.querySelectorAll('.align-btn'),
+        promptInput: document.getElementById('promptInput'),
+        pixelLockCheckbox: document.getElementById('pixelLockCheckbox'),
+        featherControlWrap: document.getElementById('featherControlWrap'),
+        featherSlider: document.getElementById('featherSlider'),
+        featherValueLabel: document.getElementById('featherValueLabel'),
+
+        expandCurrentBtn: document.getElementById('expandCurrentBtn'),
+        expandCurrentBtnText: document.getElementById('expandCurrentBtnText'),
+        expandBatchBtn: document.getElementById('expandBatchBtn'),
+        expandBatchBtnText: document.getElementById('expandBatchBtnText'),
+
+        activePresetTitle: document.getElementById('activePresetTitle'),
+        activePresetDims: document.getElementById('activePresetDims'),
+        stageModeBadge: document.getElementById('stageModeBadge'),
+        viewModeSwitcher: document.getElementById('viewModeSwitcher'),
+        modeResultBtn: document.getElementById('modeResultBtn'),
+        modeEditBtn: document.getElementById('modeEditBtn'),
+
+        stageWrapper: document.getElementById('stageWrapper'),
+        stageEmptyState: document.getElementById('stageEmptyState'),
+        editorStage: document.getElementById('editorStage'),
+        canvasOuterBox: document.getElementById('canvasOuterBox'),
+        editorCanvas: document.getElementById('editorCanvas'),
+
+        resultStage: document.getElementById('resultStage'),
+        compareContainer: document.getElementById('compareContainer'),
+        resultImgEl: document.getElementById('resultImgEl'),
+        beforeOverlay: document.getElementById('beforeOverlay'),
+        beforeImgEl: document.getElementById('beforeImgEl'),
+        compareHandle: document.getElementById('compareHandle'),
+
+        loadingOverlay: document.getElementById('loadingOverlay'),
+        loadingTitle: document.getElementById('loadingTitle'),
+        loadingSubtitle: document.getElementById('loadingSubtitle'),
+        batchProgressWrap: document.getElementById('batchProgressWrap'),
+        batchProgressLabel: document.getElementById('batchProgressLabel'),
+        batchProgressPercent: document.getElementById('batchProgressPercent'),
+        batchProgressBar: document.getElementById('batchProgressBar'),
+
+        resultActionBar: document.getElementById('resultActionBar'),
+        exportFormatSelect: document.getElementById('exportFormatSelect'),
+        exportExactDimsBadge: document.getElementById('exportExactDimsBadge'),
+        regenerateCurrentBtn: document.getElementById('regenerateCurrentBtn'),
+        downloadCurrentBtn: document.getElementById('downloadCurrentBtn'),
+
+        galleryCountPill: document.getElementById('galleryCountPill'),
+        resultsGalleryEmpty: document.getElementById('resultsGalleryEmpty'),
+        resultsGalleryGrid: document.getElementById('resultsGalleryGrid'),
+      };
+
+      // =========================================================================
+      // 4. TOAST NOTIFICATIONS (Safe replacement for alert/confirm)
+      // =========================================================================
+      function showToast(message, type = 'info') {
+        const styles = {
+          info: 'bg-studio-800 border-indigo-500/50 text-slate-100',
+          success: 'bg-emerald-950/95 border-emerald-500/60 text-emerald-100',
+          error: 'bg-rose-950/95 border-rose-500/60 text-rose-100',
+          warning: 'bg-amber-950/95 border-amber-500/60 text-amber-100',
+        };
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all duration-300 opacity-0 -translate-y-2 ${styles[type] || styles.info}`;
+        toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+        dom.toastContainer.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('opacity-0', '-translate-y-2');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0', '-translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 3800);
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      // =========================================================================
+      // 5. PRESET & PLACEMENT HELPERS (Guaranteed Zero Stretching Math)
+      // =========================================================================
+      function getPresetById(id) {
+        if (id === 'custom') return state.customPreset;
+        return PRESETS.find((p) => p.id === id) || PRESETS[0];
+      }
+
+      function getActivePreset() {
+        return getPresetById(state.activePresetId);
+      }
+
+      /**
+       * Computes smart default placement for a given preset and uploaded image.
+       * If the uploaded photo has nearly the same aspect ratio as the target preset,
+       * we default scale to 0.72 so there is outer margin on all sides to outpaint!
+       */
+      function getPlacement(presetId) {
+        if (!state.placements[presetId]) {
+          let defaultScale = 1.0;
+          if (state.sourceImage) {
+            const preset = getPresetById(presetId);
+            const imgRatio = state.sourceImage.naturalWidth / state.sourceImage.naturalHeight;
+            const targetRatio = preset.width / preset.height;
+            const ratioDiff = Math.abs(imgRatio - targetRatio) / Math.max(imgRatio, targetRatio);
+            // If ratios are very close (<12% difference), zoom out slightly so outer expansion is visible
+            if (ratioDiff < 0.12) {
+              defaultScale = 0.72;
+            }
+          }
+          state.placements[presetId] = { scale: defaultScale, posX: 0.5, posY: 0.5 };
+        }
+        return state.placements[presetId];
+      }
+
+      /**
+       * Calculates the exact proportional bounding box (origX, origY, origW, origH)
+       * of the original image inside targetW x targetH. NEVER stretches or distorts.
+       */
+      function computeImageRect(preset, img, placement) {
+        const targetW = preset.width;
+        const targetH = preset.height;
+        const fitScale = Math.min(targetW / img.naturalWidth, targetH / img.naturalHeight);
+        const finalScale = fitScale * placement.scale;
+
+        const origW = img.naturalWidth * finalScale;
+        const origH = img.naturalHeight * finalScale;
+
+        const maxShiftX = Math.max(0, targetW - origW);
+        const maxShiftY = Math.max(0, targetH - origH);
+
+        const origX = maxShiftX * placement.posX;
+        const origY = maxShiftY * placement.posY;
+
+        return { targetW, targetH, origX, origY, origW, origH };
+      }
+
+      /**
+       * Selects the best supported Gemini API aspect ratio for a target width x height.
+       * Ultra-wide targets (> 2.0) map to 21:9 (with fallback to 16:9 if needed).
+       */
+      function chooseBestApiRatio(targetW, targetH, allowUltraWide = true) {
+        const targetRatio = targetW / targetH;
+        const candidates = allowUltraWide
+          ? SUPPORTED_RATIOS
+          : SUPPORTED_RATIOS.filter((r) => r.name !== '21:9');
+
+        let best = candidates[0];
+        let minDiff = Infinity;
+        for (const item of candidates) {
+          const diff = Math.abs(Math.log(targetRatio / item.value));
+          if (diff < minDiff) {
+            minDiff = diff;
+            best = item;
+          }
+        }
+        return best;
+      }
+
+      // =========================================================================
+      // 6. UI RENDERING (Presets, Controls, Stage, Gallery)
+      // =========================================================================
+      function renderPresetsGrid() {
+        dom.presetsGrid.innerHTML = '';
+
+        PRESETS.forEach((preset) => {
+          const isActive = state.activePresetId === preset.id;
+          const isBatchChecked = state.batchSelected.has(preset.id);
+          const hasResult = Boolean(state.results[preset.id]);
+
+          // Build mini visual proportion box
+          const ratio = preset.width / preset.height;
+          let boxW = 24, boxH = 24;
+          if (ratio >= 1) {
+            boxW = 28;
+            boxH = Math.max(8, Math.round(28 / ratio));
+          } else {
+            boxH = 24;
+            boxW = Math.max(10, Math.round(24 * ratio));
+          }
+
+          const card = document.createElement('div');
+          card.className = `relative group rounded-xl p-2.5 border cursor-pointer transition select-none flex flex-col gap-1.5 ${
+            isActive
+              ? 'bg-indigo-600/20 border-indigo-500 shadow-md shadow-indigo-500/15'
+              : 'bg-studio-950/70 hover:bg-studio-800/80 border-slate-800 hover:border-slate-700'
+          }`;
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-7 rounded-md bg-studio-900 border border-slate-700/80 flex items-center justify-center shrink-0">
+                  <div class="rounded-[2px] border ${isActive ? 'border-indigo-400 bg-indigo-500/30' : 'border-slate-500 bg-slate-700/40'}" style="width:${boxW}px;height:${boxH}px;"></div>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold ${isActive ? 'text-white' : 'text-slate-200'} truncate">${preset.label}</p>
+                  <p class="text-[10px] font-mono ${isActive ? 'text-indigo-300' : 'text-slate-400'}">${preset.tag}</p>
+                </div>
+              </div>
+
+              <label class="batch-check-label p-1 -m-1 cursor-pointer" title="تضمين في التوليد الجماعي">
+                <input
+                  type="checkbox"
+                  data-batch-id="${preset.id}"
+                  ${isBatchChecked ? 'checked' : ''}
+                  class="w-3.5 h-3.5 rounded accent-indigo-500 cursor-pointer"
+                />
+              </label>
+            </div>
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="text-slate-500">${preset.desc}</span>
+              ${hasResult ? '<span class="text-emerald-400 font-bold flex items-center gap-0.5">✓ جاهز</span>' : ''}
+            </div>
+          `;
+
+          // Click on card activates preset
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('.batch-check-label')) return;
+            selectPreset(preset.id);
+          });
+
+          // Checkbox toggles batch selection
+          const cb = card.querySelector('input[type="checkbox"]');
+          cb.addEventListener('change', (e) => {
+            e.stopPropagation();
+            if (cb.checked) state.batchSelected.add(preset.id);
+            else state.batchSelected.delete(preset.id);
+            updateActionButtons();
+          });
+
+          dom.presetsGrid.appendChild(card);
+        });
+
+        updateActionButtons();
+      }
+
+      function selectPreset(presetId) {
+        state.activePresetId = presetId;
+        const preset = getActivePreset();
+        const placement = getPlacement(presetId);
+
+        dom.activePresetTitle.textContent = preset.label;
+        dom.activePresetDims.textContent = `${preset.width} × ${preset.height} px`;
+
+        // Sync scale slider
+        const pct = Math.round(placement.scale * 100);
+        dom.scaleSlider.value = pct;
+        dom.scaleValueLabel.textContent = `${pct}%`;
+
+        // If a result already exists for this preset, show result mode; otherwise edit mode
+        state.viewMode = state.results[presetId] ? 'result' : 'edit';
+
+        renderPresetsGrid();
+        renderStage();
+      }
+
+      function updateActionButtons() {
+        const hasImg = Boolean(state.sourceImage);
+        const batchCount = state.batchSelected.size;
+        const preset = getActivePreset();
+
+        dom.expandCurrentBtn.disabled = !hasImg || state.isGenerating;
+        dom.expandCurrentBtnText.textContent = `توسيع (${preset.width}×${preset.height}) ذكياً`;
+
+        dom.expandBatchBtn.disabled = !hasImg || batchCount === 0 || state.isGenerating;
+        dom.expandBatchBtnText.textContent = `توليد المقاسات المحددة دفعة واحدة (${batchCount})`;
+
+        const allSelected = PRESETS.every((p) => state.batchSelected.has(p.id));
+        dom.toggleSelectAllBtn.textContent = allSelected ? 'إلغاء تحديد الكل' : 'تحديد الكل للتوليد الجماعي';
+
+        const generatedCount = Object.keys(state.results).length;
+        dom.generatedCountBadge.textContent = generatedCount;
+        dom.galleryCountPill.textContent = generatedCount;
+        dom.downloadAllBtn.disabled = generatedCount === 0;
+      }
+
+      /**
+       * Renders the main stage (either Empty State, Interactive Editor Canvas, or Result Comparison)
+       */
+      function renderStage() {
+        const preset = getActivePreset();
+        const result = state.results[preset.id];
+
+        if (!state.sourceImage) {
+          dom.stageEmptyState.classList.remove('hidden');
+          dom.editorStage.classList.add('hidden');
+          dom.resultStage.classList.add('hidden');
+          dom.viewModeSwitcher.classList.add('hidden');
+          dom.resultActionBar.classList.add('hidden');
+          dom.stageModeBadge.textContent = 'بانتظار الصورة';
+          return;
+        }
+
+        dom.stageEmptyState.classList.add('hidden');
+
+        // Toggle mode switcher visibility
+        if (result) {
+          dom.viewModeSwitcher.classList.remove('hidden');
+        } else {
+          dom.viewModeSwitcher.classList.add('hidden');
+          state.viewMode = 'edit';
+        }
+
+        if (state.viewMode === 'result' && result) {
+          dom.editorStage.classList.add('hidden');
+          dom.resultStage.classList.remove('hidden');
+          dom.resultActionBar.classList.remove('hidden');
+          dom.stageModeBadge.textContent = 'النتيجة النهائية';
+          dom.exportExactDimsBadge.textContent = `الدقة الفعلية: ${result.targetW} × ${result.targetH} px`;
+
+          dom.modeResultBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+          dom.modeEditBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+
+          renderResultComparison(result);
+        } else {
+          dom.resultStage.classList.add('hidden');
+          dom.resultActionBar.classList.add('hidden');
+          dom.editorStage.classList.remove('hidden');
+          dom.stageModeBadge.textContent = 'وضع التموضع';
+
+          dom.modeEditBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+          dom.modeResultBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+
+          drawEditorCanvas();
+        }
+      }
+
+      /**
+       * Computes responsive display dimensions for the preview box inside the stage
+       */
+      function computeDisplaySize(targetW, targetH) {
+        const containerW = Math.max(260, dom.stageWrapper.clientWidth - 40);
+        const maxH = window.innerWidth < 640 ? 340 : 460;
+        const scale = Math.min(containerW / targetW, maxH / targetH);
+        return {
+          dispW: Math.max(120, Math.round(targetW * scale)),
+          dispH: Math.max(54, Math.round(targetH * scale)),
+        };
+      }
+
+      /**
+       * Draws the interactive editor canvas with transparent checkerboard & draggable original photo
+       */
+      function drawEditorCanvas() {
+        if (!state.sourceImage) return;
+
+        const preset = getActivePreset();
+        const placement = getPlacement(preset.id);
+        const { targetW, targetH, origX, origY, origW, origH } = computeImageRect(preset, state.sourceImage, placement);
+        const { dispW, dispH } = computeDisplaySize(targetW, targetH);
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dom.editorCanvas.width = Math.round(dispW * dpr);
+        dom.editorCanvas.height = Math.round(dispH * dpr);
+        dom.editorCanvas.style.width = `${dispW}px`;
+        dom.editorCanvas.style.height = `${dispH}px`;
+
+        const ctx = dom.editorCanvas.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, dispW, dispH);
+
+        // Draw subtle dashed guide lines for expansion area
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([5, 5]);
+        ctx.strokeRect(1, 1, dispW - 2, dispH - 2);
+        ctx.setLineDash([]);
+
+        // Map original rect to display coordinates
+        const scaleX = dispW / targetW;
+        const scaleY = dispH / targetH;
+        const dx = origX * scaleX;
+        const dy = origY * scaleY;
+        const dw = origW * scaleX;
+        const dh = origH * scaleY;
+
+        // Draw crisp, unstretched original photo
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(state.sourceImage, dx, dy, dw, dh);
+
+        // Draw indigo framing border around the original photo
+        ctx.strokeStyle = '#818cf8';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(dx + 1, dy + 1, Math.max(0, dw - 2), Math.max(0, dh - 2));
+
+        // Draw small corner handles to visually signal interactivity
+        const handleSize = 7;
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#6366f1';
+        ctx.lineWidth = 1.5;
+        const corners = [
+          [dx, dy],
+          [dx + dw, dy],
+          [dx, dy + dh],
+          [dx + dw, dy + dh],
+        ];
+        corners.forEach(([cx, cy]) => {
+          ctx.beginPath();
+          ctx.rect(cx - handleSize / 2, cy - handleSize / 2, handleSize, handleSize);
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        ctx.restore();
+      }
+
+      /**
+       * Renders the Before / After split comparison view sized accurately to preset aspect ratio
+       */
+      function renderResultComparison(result) {
+        const { dispW, dispH } = computeDisplaySize(result.targetW, result.targetH);
+        dom.compareContainer.style.width = `${dispW}px`;
+        dom.compareContainer.style.height = `${dispH}px`;
+
+        dom.resultImgEl.src = result.finalDataUrl;
+        dom.beforeImgEl.src = result.beforeDataUrl;
+        applyCompareSplit(state.comparePercent);
+      }
+
+      function applyCompareSplit(percent) {
+        const clamped = Math.max(0, Math.min(100, percent));
+        state.comparePercent = clamped;
+        // Left side shows "Before" (from 0 to clamped%), Right side shows "After"
+        dom.beforeOverlay.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+        dom.compareHandle.style.left = `${clamped}%`;
+      }
+
+      /**
+       * Renders the gallery strip of all generated results
+       */
+      function renderResultsGallery() {
+        const entries = Object.entries(state.results);
+        updateActionButtons();
+
+        if (entries.length === 0) {
+          dom.resultsGalleryEmpty.classList.remove('hidden');
+          dom.resultsGalleryGrid.classList.add('hidden');
+          dom.resultsGalleryGrid.innerHTML = '';
+          return;
+        }
+
+        dom.resultsGalleryEmpty.classList.add('hidden');
+        dom.resultsGalleryGrid.classList.remove('hidden');
+        dom.resultsGalleryGrid.innerHTML = '';
+
+        entries.forEach(([presetId, item]) => {
+          const preset = getPresetById(presetId);
+          const isCurrent = state.activePresetId === presetId;
+
+          const card = document.createElement('div');
+          card.className = `rounded-xl overflow-hidden border transition bg-studio-950/80 flex flex-col ${
+            isCurrent ? 'border-indigo-500 ring-1 ring-indigo-500/40' : 'border-slate-800 hover:border-slate-700'
+          }`;
+
+          card.innerHTML = `
+            <div class="relative h-28 bg-[#0b0e15] flex items-center justify-center p-2 cursor-pointer overflow-hidden group">
+              <img src="${item.finalDataUrl}" alt="${escapeHtml(preset.label)}" class="max-w-full max-h-full object-contain rounded shadow-md group-hover:scale-[1.03] transition" />
+              <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded bg-black/75 font-mono text-[10px] text-indigo-300 border border-slate-700/70">
+                ${item.targetW} × ${item.targetH}
+              </span>
+            </div>
+            <div class="px-3 py-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white truncate">${escapeHtml(preset.label)}</p>
+                <p class="text-[10px] text-emerald-400">موسّع بدقة كاملة</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button data-preview-id="${presetId}" type="button" class="px-2.5 py-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 text-[11px] font-semibold text-slate-200 transition">
+                  معاينة
+                </button>
+                <button data-dl-id="${presetId}" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-[11px] font-bold text-white transition">
+                  تحميل
+                </button>
+              </div>
+            </div>
+          `;
+
+          card.querySelector('img').parentElement.addEventListener('click', () => {
+            selectPreset(presetId);
+          });
+          card.querySelector(`[data-preview-id="${presetId}"]`).addEventListener('click', () => {
+            selectPreset(presetId);
+          });
+          card.querySelector(`[data-dl-id="${presetId}"]`).addEventListener('click', () => {
+            downloadPresetResult(presetId);
+          });
+
+          dom.resultsGalleryGrid.appendChild(card);
+        });
+      }
+
+      // =========================================================================
+      // 7. CORE AI OUTPAINTING PIPELINE (Gemini 3.1 Flash Image + Zero-Stretch)
+      // =========================================================================
+
+      /**
+       * Prepares the padded input canvas (matching a safe Gemini aspect ratio)
+       * with transparent-style checkerboard in empty expansion regions and the
+       * unstretched original image positioned accurately inside the target window.
+       */
+      function buildOutpaintInputPackage(preset, img, placement, allowUltraWide = true) {
+        const { targetW, targetH, origX, origY, origW, origH } = computeImageRect(preset, img, placement);
+        const apiRatioObj = chooseBestApiRatio(targetW, targetH, allowUltraWide);
+        const rGen = apiRatioObj.value;
+        const rTarget = targetW / targetH;
+
+        // Embed targetW x targetH inside genFrameW x genFrameH with zero stretching
+        let genFrameW, genFrameH, winX, winY;
+        if (rTarget >= rGen) {
+          genFrameW = targetW;
+          genFrameH = targetW / rGen;
+          winX = 0;
+          winY = (genFrameH - targetH) / 2;
+        } else {
+          genFrameH = targetH;
+          genFrameW = targetH * rGen;
+          winX = (genFrameW - targetW) / 2;
+          winY = 0;
+        }
+
+        // Downscale uniformly to max 1280px on longest side for optimal API speed & quality
+        const maxSendDim = 1280;
+        const sendScale = Math.min(1, maxSendDim / Math.max(genFrameW, genFrameH));
+        const sendW = Math.max(64, Math.round(genFrameW * sendScale));
+        const sendH = Math.max(64, Math.round(genFrameH * sendScale));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = sendW;
+        canvas.height = sendH;
+        const ctx = canvas.getContext('2d');
+
+        // Draw crisp neutral checkerboard representing empty areas to outpaint
+        const cell = 16;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, sendW, sendH);
+        ctx.fillStyle = '#d4d4d8';
+        for (let y = 0; y < sendH; y += cell) {
+          for (let x = 0; x < sendW; x += cell) {
+            if (((x / cell) + (y / cell)) % 2 === 1) {
+              ctx.fillRect(x, y, cell, cell);
+            }
+          }
+        }
+
+        // Place the untouched original image at exact unstretched coordinates
+        const dx = (winX + origX) * sendScale;
+        const dy = (winY + origY) * sendScale;
+        const dw = origW * sendScale;
+        const dh = origH * sendScale;
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, dx, dy, dw, dh);
+
+        const base64Png = canvas.toDataURL('image/png').split(',')[1];
+
+        return {
+          base64Png,
+          apiRatioName: apiRatioObj.name,
+          layoutMeta: {
+            targetW,
+            targetH,
+            origX,
+            origY,
+            origW,
+            origH,
+            genFrameW,
+            genFrameH,
+            winX,
+            winY,
+          },
+        };
+      }
+
+      /**
+       * Renders a "Before" reference canvas at exact targetW x targetH (checkerboard + unstretched original)
+       * for the interactive Before/After comparison slider.
+       */
+      function renderBeforeReference(img, layoutMeta) {
+        const { targetW, targetH, origX, origY, origW, origH } = layoutMeta;
+        // Cap preview reference size so DOM stays snappy even on 2732px banners
+        const previewScale = Math.min(1, 1600 / Math.max(targetW, targetH));
+        const pw = Math.max(1, Math.round(targetW * previewScale));
+        const ph = Math.max(1, Math.round(targetH * previewScale));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = pw;
+        canvas.height = ph;
+        const ctx = canvas.getContext('2d');
+
+        // Dark studio checkerboard
+        const cell = Math.max(8, Math.round(14 * previewScale));
+        ctx.fillStyle = '#141925';
+        ctx.fillRect(0, 0, pw, ph);
+        ctx.fillStyle = '#1e2536';
+        for (let y = 0; y < ph; y += cell) {
+          for (let x = 0; x < pw; x += cell) {
+            if (((x / cell) + (y / cell)) % 2 === 1) {
+              ctx.fillRect(x, y, cell, cell);
+            }
+          }
+        }
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, origX * previewScale, origY * previewScale, origW * previewScale, origH * previewScale);
+
+        return canvas.toDataURL('image/png');
+      }
+
+      /**
+       * Composites the final exact-pixel output canvas:
+       * 1) Uniformly crops the exact targetW x targetH window from the AI-generated image (ZERO stretch).
+       * 2) Optionally overlays the full-resolution untouched original photo with smart feathered edges
+       *    (Pixel-Lock) so subjects/text/products remain 100% unaltered and razor-sharp.
+       */
+      function composeFinalCanvas(rawAiImg, sourceImg, layoutMeta, pixelLock, featherPx) {
+        const { targetW, targetH, origX, origY, origW, origH, genFrameW, genFrameH, winX, winY } = layoutMeta;
+
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = targetW;
+        outCanvas.height = targetH;
+        const ctx = outCanvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        // Uniform scale mapping genFrame into rawAiImg (guarantees exact aspect ratio, zero stretching)
+        const gW = rawAiImg.naturalWidth;
+        const gH = rawAiImg.naturalHeight;
+        const scaleG = Math.min(gW / genFrameW, gH / genFrameH);
+        const offX = (gW - genFrameW * scaleG) / 2;
+        const offY = (gH - genFrameH * scaleG) / 2;
+
+        const sx = offX + winX * scaleG;
+        const sy = offY + winY * scaleG;
+        const sw = targetW * scaleG;
+        const sh = targetH * scaleG;
+
+        // 1. Draw AI-expanded scene into exact target pixels
+        ctx.drawImage(rawAiImg, sx, sy, sw, sh, 0, 0, targetW, targetH);
+
+        // 2. If Pixel-Lock is active, softly blend the untouched original high-res photo back in place
+        if (pixelLock && sourceImg) {
+          const ow = Math.max(1, Math.round(origW));
+          const oh = Math.max(1, Math.round(origH));
+
+          const patchCanvas = document.createElement('canvas');
+          patchCanvas.width = ow;
+          patchCanvas.height = oh;
+          const pCtx = patchCanvas.getContext('2d');
+          pCtx.imageSmoothingEnabled = true;
+          pCtx.imageSmoothingQuality = 'high';
+          pCtx.drawImage(sourceImg, 0, 0, ow, oh);
+
+          // Scale feather relative to target resolution so small banners (375x103) aren't over-feathered
+          const maxAllowedFeather = Math.floor(Math.min(ow, oh) * 0.18);
+          const f = Math.min(maxAllowedFeather, Math.round(featherPx * (Math.min(targetW, targetH) / 600 + 0.5)));
+
+          if (f > 1) {
+            // Feather ONLY sides that touch AI-generated expansion space (not canvas outer borders)
+            const featherLeft   = origX > 2;
+            const featherRight  = (origX + origW) < (targetW - 2);
+            const featherTop    = origY > 2;
+            const featherBottom = (origY + origH) < (targetH - 2);
+
+            pCtx.globalCompositeOperation = 'destination-in';
+
+            if (featherLeft) {
+              const g = pCtx.createLinearGradient(0, 0, f, 0);
+              g.addColorStop(0, 'rgba(0,0,0,0)');
+              g.addColorStop(1, 'rgba(0,0,0,1)');
+              pCtx.fillStyle = g;
+              pCtx.fillRect(0, 0, f, oh);
+              pCtx.fillStyle = 'rgba(0,0,0,1)';
+              pCtx.fillRect(f, 0, ow - f, oh);
+            }
+
+            if (featherRight) {
+              const g = pCtx.createLinearGradient(ow - f, 0, ow, 0);
+              g.addColorStop(0, 'rgba(0,0,0,1)');
+              g.addColorStop(1, 'rgba(0,0,0,0)');
+              pCtx.fillStyle = g;
+              pCtx.fillRect(ow - f, 0, f, oh);
+              pCtx.fillStyle = 'rgba(0,0,0,1)';
+              pCtx.fillRect(0, 0, ow - f, oh);
+            }
+
+            if (featherTop) {
+              const g = pCtx.createLinearGradient(0, 0, 0, f);
+              g.addColorStop(0, 'rgba(0,0,0,0)');
+              g.addColorStop(1, 'rgba(0,0,0,1)');
+              pCtx.fillStyle = g;
+              pCtx.fillRect(0, 0, ow, f);
+              pCtx.fillStyle = 'rgba(0,0,0,1)';
+              pCtx.fillRect(0, f, ow, oh - f);
+            }
+
+            if (featherBottom) {
+              const g = pCtx.createLinearGradient(0, oh - f, 0, oh);
+              g.addColorStop(0, 'rgba(0,0,0,1)');
+              g.addColorStop(1, 'rgba(0,0,0,0)');
+              pCtx.fillStyle = g;
+              pCtx.fillRect(0, oh - f, ow, f);
+              pCtx.fillStyle = 'rgba(0,0,0,1)';
+              pCtx.fillRect(0, 0, ow, oh - f);
+            }
+
+            pCtx.globalCompositeOperation = 'source-over';
+          }
+
+          ctx.drawImage(patchCanvas, origX, origY, origW, origH);
+        }
+
+        return outCanvas;
+      }
+
+      /**
+       * Calls Gemini 3.1 Flash Image API with exponential backoff and automatic ratio fallback.
+       */
+      async function callGeminiOutpaintAPI(base64Png, apiRatioName, userGuidance) {
+        const apiKey = ""; // Provided automatically by runtime environment
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+
+        const extraPrompt = userGuidance && userGuidance.trim()
+          ? `\nAdditional user direction for the expanded outer regions: "${userGuidance.trim()}".`
+          : '';
+
+        const systemInstructionText = [
+          'Perform seamless, photorealistic AI outpainting (external image expansion).',
+          'The provided input image contains an original photograph placed on a gray-and-white transparency checkerboard background.',
+          'Your task is to completely replace ALL gray-and-white checkerboard areas by naturally, coherently, and realistically extending the existing photograph outward to every edge of the canvas.',
+          'CRITICAL MANDATORY RULES:',
+          '1. DO NOT stretch, distort, warp, rescale, crop, shift, or modify ANY object, product, person, face, logo, or text inside the original photograph.',
+          '2. Preserve the original photograph in its exact position, scale, and proportions.',
+          '3. Match the exact lighting direction, color grading, lens depth-of-field, shadows, reflections, perspective, and textures of the original photo so the boundary is 100% invisible.',
+          '4. Leave ZERO gray-and-white checkerboard squares, borders, frames, or seams anywhere in the output image.',
+          extraPrompt,
+        ].join(' ');
+
+        const payload = {
+          contents: [
+            {
+              role: 'user',
+              parts: [
+                { text: systemInstructionText },
+                {
+                  inlineData: {
+                    mimeType: 'image/png',
+                    data: base64Png,
+                  },
+                },
+              ],
+            },
+          ],
+          generationConfig: {
+            responseModalities: ['IMAGE'],
+            imageConfig: {
+              aspectRatio: apiRatioName,
+            },
+          },
+        };
+
+        const delays = [1000, 2000, 4000, 8000];
+        let lastError = null;
+
+        for (let attempt = 0; attempt <= delays.length; attempt++) {
+          try {
+            const response = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+
+            if (!response.ok) {
+              const errText = await response.text().catch(() => '');
+              // Retry on rate limits or transient server errors
+              if ((response.status === 429 || response.status >= 500) && attempt < delays.length) {
+                await sleep(delays[attempt]);
+                continue;
+              }
+              const err = new Error(`API Error ${response.status}: ${errText}`);
+              err.status = response.status;
+              throw err;
+            }
+
+            const result = await response.json();
+            const part = result?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+
+            if (!part) {
+              throw new Error('لم يُرجع النموذج صورة صالحة. يرجى المحاولة مرة أخرى.');
+            }
+
+            const mimeType = part.inlineData.mimeType || 'image/png';
+            const imgDataUrl = `data:${mimeType};base64,${part.inlineData.data}`;
+            return await loadImageFromUrl(imgDataUrl);
+          } catch (err) {
+            lastError = err;
+            if (err.status === 400) throw err; // Let caller handle 400 fallback (e.g. ratio fallback)
+            if (attempt < delays.length) {
+              await sleep(delays[attempt]);
+            }
+          }
+        }
+
+        throw lastError || new Error('فشل الاتصال بخدمة التوليد الذكي.');
+      }
+
+      /**
+       * Expands a single preset end-to-end with automatic 21:9 -> 16:9 safety fallback.
+       */
+      async function generateExpansionForPreset(presetId) {
+        const preset = getPresetById(presetId);
+        const placement = getPlacement(presetId);
+        const guidance = dom.promptInput.value;
+
+        let pkg = buildOutpaintInputPackage(preset, state.sourceImage, placement, true);
+        let rawAiImg;
+
+        try {
+          rawAiImg = await callGeminiOutpaintAPI(pkg.base64Png, pkg.apiRatioName, guidance);
+        } catch (err) {
+          // If 21:9 was rejected with HTTP 400, seamlessly rebuild container for 16:9 and retry
+          if (pkg.apiRatioName === '21:9' && err.status === 400) {
+            pkg = buildOutpaintInputPackage(preset, state.sourceImage, placement, false);
+            rawAiImg = await callGeminiOutpaintAPI(pkg.base64Png, pkg.apiRatioName, guidance);
+          } else {
+            throw err;
+          }
+        }
+
+        const finalCanvas = composeFinalCanvas(
+          rawAiImg,
+          state.sourceImage,
+          pkg.layoutMeta,
+          state.pixelLock,
+          state.featherPx
+        );
+
+        const beforeDataUrl = renderBeforeReference(state.sourceImage, pkg.layoutMeta);
+        const finalDataUrl = finalCanvas.toDataURL('image/png');
+
+        state.results[presetId] = {
+          rawAiImg,
+          finalDataUrl,
+          beforeDataUrl,
+          targetW: preset.width,
+          targetH: preset.height,
+          layoutMeta: pkg.layoutMeta,
+          createdAt: Date.now(),
+        };
+      }
+
+      /**
+       * Re-composites all existing results instantly when user toggles Pixel-Lock or Feather slider
+       * (no new API call needed!).
+       */
+      function recompositeExistingResults() {
+        const keys = Object.keys(state.results);
+        if (keys.length === 0 || !state.sourceImage) return;
+
+        keys.forEach((presetId) => {
+          const item = state.results[presetId];
+          const canvas = composeFinalCanvas(
+            item.rawAiImg,
+            state.sourceImage,
+            item.layoutMeta,
+            state.pixelLock,
+            state.featherPx
+          );
+          item.finalDataUrl = canvas.toDataURL('image/png');
+        });
+
+        renderStage();
+        renderResultsGallery();
+      }
+
+      // =========================================================================
+      // 8. EXECUTION HANDLERS (Single & Batch Generation)
+      // =========================================================================
+      function setLoadingState(isLoading, title = '', subtitle = '', batchInfo = null) {
+        state.isGenerating = isLoading;
+        updateActionButtons();
+
+        if (isLoading) {
+          dom.loadingOverlay.classList.remove('hidden');
+          dom.loadingTitle.textContent = title;
+          dom.loadingSubtitle.textContent = subtitle;
+
+          if (batchInfo) {
+            dom.batchProgressWrap.classList.remove('hidden');
+            const pct = Math.round((batchInfo.current / batchInfo.total) * 100);
+            dom.batchProgressLabel.textContent = `جاري معالجة ${batchInfo.current} من ${batchInfo.total} (${batchInfo.label})`;
+            dom.batchProgressPercent.textContent = `${pct}%`;
+            dom.batchProgressBar.style.width = `${pct}%`;
+          } else {
+            dom.batchProgressWrap.classList.add('hidden');
+          }
+        } else {
+          dom.loadingOverlay.classList.add('hidden');
+        }
+      }
+
+      async function handleExpandCurrent() {
+        if (!state.sourceImage || state.isGenerating) return;
+        const preset = getActivePreset();
+
+        try {
+          setLoadingState(
+            true,
+            `جاري توسيع مقاس ${preset.width} × ${preset.height}...`,
+            'يتم بناء المشهد الخارجي بواقعية عالية مع الحفاظ التام على أبعاد الصورة الأصلية بدون تمطيط'
+          );
+
+          await generateExpansionForPreset(preset.id);
+
+          state.viewMode = 'result';
+          renderPresetsGrid();
+          renderStage();
+          renderResultsGallery();
+          showToast(`تم توسيع المقاس (${preset.width}×${preset.height}) بنجاح!`, 'success');
+        } catch (err) {
+          showToast(err.message || 'حدث خطأ أثناء التوسيع الذكي، يرجى المحاولة مرة أخرى.', 'error');
+        } finally {
+          setLoadingState(false);
+        }
+      }
+
+      async function handleExpandBatch() {
+        if (!state.sourceImage || state.isGenerating) return;
+        const selectedIds = PRESETS.filter((p) => state.batchSelected.has(p.id)).map((p) => p.id);
+        if (selectedIds.length === 0) {
+          showToast('يرجى تحديد مقاس واحد على الأقل للتوليد الجماعي.', 'warning');
+          return;
+        }
+
+        let successCount = 0;
+        let failCount = 0;
+
+        try {
+          for (let i = 0; i < selectedIds.length; i++) {
+            const presetId = selectedIds[i];
+            const preset = getPresetById(presetId);
+
+            setLoadingState(
+              true,
+              'جاري التوليد الجماعي لعدة مقاسات...',
+              `توسيع واقعي لمقاس ${preset.label} (${preset.width} × ${preset.height} px)`,
+              { current: i + 1, total: selectedIds.length, label: `${preset.width}×${preset.height}` }
+            );
+
+            try {
+              await generateExpansionForPreset(presetId);
+              successCount++;
+              renderPresetsGrid();
+              renderResultsGallery();
+            } catch (err) {
+              failCount++;
+            }
+          }
+
+          if (successCount > 0) {
+            // Focus on the first generated preset if current one wasn't generated
+            if (!state.results[state.activePresetId]) {
+              state.activePresetId = selectedIds.find((id) => state.results[id]) || state.activePresetId;
+            }
+            state.viewMode = 'result';
+            selectPreset(state.activePresetId);
+            showToast(
+              failCount === 0
+                ? `تم توليد جميع المقاسات (${successCount}) بنجاح ودقة كاملة!`
+                : `تم توليد ${successCount} مقاسات بنجاح وتعذّر ${failCount}.`,
+              failCount === 0 ? 'success' : 'warning'
+            );
+          } else {
+            showToast('تعذّر توليد المقاسات، يرجى المحاولة مجدداً.', 'error');
+          }
+        } finally {
+          setLoadingState(false);
+        }
+      }
+
+      // =========================================================================
+      // 9. EXPORT & DOWNLOAD (Exact Target Pixel Dimensions)
+      // =========================================================================
+      function downloadPresetResult(presetId) {
+        const item = state.results[presetId];
+        if (!item) return;
+
+        const mimeType = dom.exportFormatSelect.value || 'image/png';
+        const extMap = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
+        const ext = extMap[mimeType] || 'png';
+
+        const finalCanvas = composeFinalCanvas(
+          item.rawAiImg,
+          state.sourceImage,
+          item.layoutMeta,
+          state.pixelLock,
+          state.featherPx
+        );
+
+        const dataUrl = mimeType === 'image/png'
+          ? finalCanvas.toDataURL('image/png')
+          : finalCanvas.toDataURL(mimeType, 0.95);
+
+        const baseName = (state.sourceFileName || 'image').replace(/\.[^.]+$/, '');
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = `${baseName}_expanded_${item.targetW}x${item.targetH}.${ext}`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+
+      async function handleDownloadAll() {
+        const keys = Object.keys(state.results);
+        if (keys.length === 0) return;
+
+        showToast(`جاري تحميل ${keys.length} صور بالمقاسات الدقيقة...`, 'info');
+        for (let i = 0; i < keys.length; i++) {
+          downloadPresetResult(keys[i]);
+          await sleep(320);
+        }
+      }
+
+      // =========================================================================
+      // 10. IMAGE UPLOAD HANDLING
+      // =========================================================================
+      function handleFileSelected(file) {
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showToast('يرجى اختيار ملف صورة صالح (PNG, JPG, WebP).', 'error');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          try {
+            const img = await loadImageFromUrl(e.target.result);
+            state.sourceImage = img;
+            state.sourceFileName = file.name;
+            state.placements = {};
+            state.results = {};
+            state.viewMode = 'edit';
+
+            // Update Upload Card UI
+            dom.dropZoneEmpty.classList.add('hidden');
+            dom.dropZoneLoaded.classList.remove('hidden');
+            dom.sourceThumb.src = e.target.result;
+            dom.sourceFileName.textContent = file.name;
+            dom.sourceDimsText.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+            dom.originalMetaBadge.textContent = `${img.naturalWidth}×${img.naturalHeight}`;
+            dom.originalMetaBadge.classList.remove('hidden');
+
+            // Refresh active preset & placement
+            selectPreset(state.activePresetId);
+            renderResultsGallery();
+            showToast('تم رفع الصورة بنجاح! يمكنك سحبها لتعديل مكانها ثم بدء التوسيع الذكي.', 'success');
+          } catch (err) {
+            showToast('تعذّر قراءة الصورة المرفوعة، جرّب صورة أخرى.', 'error');
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function loadImageFromUrl(url) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error('Failed to load image'));
+          img.src = url;
+        });
+      }
+
+      function sleep(ms) {
+        return new Promise((r) => setTimeout(r, ms));
+      }
+
+      // =========================================================================
+      // 11. INTERACTIVE POINTER EVENTS (Drag Image + Split Comparison Slider)
+      // =========================================================================
+      function setupEditorCanvasDrag() {
+        const canvas = dom.editorCanvas;
+
+        canvas.addEventListener('pointerdown', (e) => {
+          if (!state.sourceImage || state.isGenerating) return;
+          canvas.setPointerCapture(e.pointerId);
+          const placement = getPlacement(state.activePresetId);
+          state.dragging = true;
+          state.dragStartClientX = e.clientX;
+          state.dragStartClientY = e.clientY;
+          state.dragStartPosX = placement.posX;
+          state.dragStartPosY = placement.posY;
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+          if (!state.dragging || !state.sourceImage) return;
+          const preset = getActivePreset();
+          const placement = getPlacement(preset.id);
+          const rect = canvas.getBoundingClientRect();
+          const { targetW, targetH, origW, origH } = computeImageRect(preset, state.sourceImage, placement);
+
+          const maxShiftX = targetW - origW;
+          const maxShiftY = targetH - origH;
+
+          const deltaDisplayX = e.clientX - state.dragStartClientX;
+          const deltaDisplayY = e.clientY - state.dragStartClientY;
+
+          const deltaTargetX = (deltaDisplayX / rect.width) * targetW;
+          const deltaTargetY = (deltaDisplayY / rect.height) * targetH;
+
+          if (maxShiftX > 1) {
+            placement.posX = Math.max(0, Math.min(1, state.dragStartPosX + deltaTargetX / maxShiftX));
+          }
+          if (maxShiftY > 1) {
+            placement.posY = Math.max(0, Math.min(1, state.dragStartPosY + deltaTargetY / maxShiftY));
+          }
+
+          drawEditorCanvas();
+        });
+
+        const endDrag = () => {
+          state.dragging = false;
+        };
+        canvas.addEventListener('pointerup', endDrag);
+        canvas.addEventListener('pointercancel', endDrag);
+      }
+
+      function setupComparisonSlider() {
+        const box = dom.compareContainer;
+        let sliding = false;
+
+        const updateFromEvent = (e) => {
+          const rect = box.getBoundingClientRect();
+          const pct = ((e.clientX - rect.left) / rect.width) * 100;
+          applyCompareSplit(pct);
+        };
+
+        box.addEventListener('pointerdown', (e) => {
+          sliding = true;
+          box.setPointerCapture(e.pointerId);
+          updateFromEvent(e);
+        });
+
+        box.addEventListener('pointermove', (e) => {
+          if (!sliding) return;
+          updateFromEvent(e);
+        });
+
+        const endSlide = () => {
+          sliding = false;
+        };
+        box.addEventListener('pointerup', endSlide);
+        box.addEventListener('pointercancel', endSlide);
+      }
+
+      // =========================================================================
+      // 12. EVENT LISTENERS WIRING
+      // =========================================================================
+      function bindEvents() {
+        // Upload triggers
+        const openPicker = () => dom.fileInput.click();
+        dom.headerUploadBtn.addEventListener('click', openPicker);
+        dom.stageUploadBtn.addEventListener('click', openPicker);
+        dom.dropZone.addEventListener('click', openPicker);
+
+        dom.fileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            handleFileSelected(e.target.files[0]);
+            dom.fileInput.value = '';
+          }
+        });
+
+        // Drag & Drop onto DropZone
+        ['dragenter', 'dragover'].forEach((ev) => {
+          dom.dropZone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            dom.dropZone.classList.add('border-indigo-400', 'bg-indigo-500/10');
+          });
+        });
+        ['dragleave', 'drop'].forEach((ev) => {
+          dom.dropZone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            dom.dropZone.classList.remove('border-indigo-400', 'bg-indigo-500/10');
+          });
+        });
+        dom.dropZone.addEventListener('drop', (e) => {
+          const file = e.dataTransfer?.files?.[0];
+          if (file) handleFileSelected(file);
+        });
+
+        // Batch Select All Toggle
+        dom.toggleSelectAllBtn.addEventListener('click', () => {
+          const allSelected = PRESETS.every((p) => state.batchSelected.has(p.id));
+          if (allSelected) {
+            state.batchSelected.clear();
+          } else {
+            PRESETS.forEach((p) => state.batchSelected.add(p.id));
+          }
+          renderPresetsGrid();
+        });
+
+        // Custom Size Accordion
+        dom.customPresetToggle.addEventListener('click', () => {
+          const hidden = dom.customSizeFields.classList.toggle('hidden');
+          dom.customChevron.style.transform = hidden ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+
+        dom.applyCustomSizeBtn.addEventListener('click', () => {
+          const w = Math.max(100, Math.min(4096, parseInt(dom.customWidthInput.value, 10) || 1600));
+          const h = Math.max(80, Math.min(4096, parseInt(dom.customHeightInput.value, 10) || 600));
+          dom.customWidthInput.value = w;
+          dom.customHeightInput.value = h;
+          state.customPreset = {
+            id: 'custom',
+            label: 'مقاس مخصص',
+            width: w,
+            height: h,
+            tag: `${w}×${h}`,
+            desc: 'مخصص',
+          };
+          delete state.placements['custom'];
+          selectPreset('custom');
+          showToast(`تم تفعيل المقاس المخصص: ${w} × ${h} px`, 'info');
+        });
+
+        // Scale Slider
+        dom.scaleSlider.addEventListener('input', () => {
+          const val = parseInt(dom.scaleSlider.value, 10);
+          dom.scaleValueLabel.textContent = `${val}%`;
+          const placement = getPlacement(state.activePresetId);
+          placement.scale = val / 100;
+          if (state.viewMode !== 'edit') {
+            state.viewMode = 'edit';
+            renderStage();
+          } else {
+            drawEditorCanvas();
+          }
+        });
+
+        // Reset Placement
+        dom.resetPlacementBtn.addEventListener('click', () => {
+          delete state.placements[state.activePresetId];
+          const placement = getPlacement(state.activePresetId);
+          const pct = Math.round(placement.scale * 100);
+          dom.scaleSlider.value = pct;
+          dom.scaleValueLabel.textContent = `${pct}%`;
+          state.viewMode = 'edit';
+          renderStage();
+        });
+
+        // Quick Align Buttons
+        dom.alignButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const align = btn.dataset.align;
+            const placement = getPlacement(state.activePresetId);
+            if (align === 'center') {
+              placement.posX = 0.5;
+              placement.posY = 0.5;
+            } else if (align === 'right') {
+              placement.posX = 1;
+            } else if (align === 'left') {
+              placement.posX = 0;
+            } else if (align === 'top') {
+              placement.posY = 0;
+            } else if (align === 'bottom') {
+              placement.posY = 1;
+            }
+
+            state.viewMode = 'edit';
+            renderStage();
+          });
+        });
+
+        // Pixel-Lock & Feather Controls (Real-time recomposite!)
+        dom.pixelLockCheckbox.addEventListener('change', () => {
+          state.pixelLock = dom.pixelLockCheckbox.checked;
+          dom.featherControlWrap.classList.toggle('opacity-40', !state.pixelLock);
+          dom.featherSlider.disabled = !state.pixelLock;
+          recompositeExistingResults();
+        });
+
+        dom.featherSlider.addEventListener('input', () => {
+          state.featherPx = parseInt(dom.featherSlider.value, 10);
+          dom.featherValueLabel.textContent = `${state.featherPx}px`;
+          recompositeExistingResults();
+        });
+
+        // View Mode Switcher
+        dom.modeResultBtn.addEventListener('click', () => {
+          if (state.results[state.activePresetId]) {
+            state.viewMode = 'result';
+            renderStage();
+          }
+        });
+        dom.modeEditBtn.addEventListener('click', () => {
+          state.viewMode = 'edit';
+          renderStage();
+        });
+
+        // Generation & Download Buttons
+        dom.expandCurrentBtn.addEventListener('click', handleExpandCurrent);
+        dom.regenerateCurrentBtn.addEventListener('click', handleExpandCurrent);
+        dom.expandBatchBtn.addEventListener('click', handleExpandBatch);
+        dom.downloadCurrentBtn.addEventListener('click', () => downloadPresetResult(state.activePresetId));
+        dom.downloadAllBtn.addEventListener('click', handleDownloadAll);
+
+        // Responsive redraw on window resize
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            renderStage();
+          }, 120);
+        });
+
+        setupEditorCanvasDrag();
+        setupComparisonSlider();
+      }
+
+      // =========================================================================
+      // 13. INITIALIZE APPLICATION
+      // =========================================================================
+      window.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        renderPresetsGrid();
+        selectPreset('banner_2732');
+      });
+    })();
+  </script>
+</body>
+</html>
